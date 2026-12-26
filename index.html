@@ -1358,7 +1358,7 @@ const CIELOM=(()=>{const m=newMesh(),k=M;M=m;for(let i=0;i<20;i++){const a=i/20*
 function horizonteGL(x,y,z,k,t){k=k===undefined?1:k;gl.uniform1f(U.uSkyK,k);if(k<=0)return;const r=REG[t||'cielo_n'];gl.uniform4f(U.uSkyR,r.u0,r.v0,r.u1-r.u0,r.v1-r.v0);if(!BCIE)BCIE=meshBuffer(CIELOM);gl.depthMask(false);drawBuf(BCIE,x,y,z);gl.depthMask(true)}
 // la luz roja de la antena de FM La Vuelta: prende y apaga siempre en el mismo rumbo. Va con los halos
 const ANT_A=(CIE_ANT+.5)/CIE_W*6.2832,ANT_Y=CIE_ALTO/216;
-function luzAntena(x,y,z,u,fogD,k){const v=(gt%2.4)<1.1?1:.12;gl.uniform1f(U.uFogD,0);billC(REG.halo,x+Math.sin(ANT_A)*58,y+ANT_Y*58,z-Math.cos(ANT_A)*58,2.6,[.95*v*(k||1),.1*v*(k||1),.08*v*(k||1)],u[0],u[1],u[2]);flushDyn();gl.uniform1f(U.uFogD,fogD)}
+function luzAntena(x,y,z,u,fogD,k){k=k===undefined?1:k;if(k<=0)return;flushDyn();const v=((gt%2.4)<1.1?1:.12)*k;gl.uniform1f(U.uFogD,0);billC(REG.halo,x+Math.sin(ANT_A)*58,y+ANT_Y*58,z-Math.cos(ANT_A)*58,2.6,[.95*v,.1*v,.08*v],u[0],u[1],u[2]);flushDyn();gl.uniform1f(U.uFogD,fogD)}
 // matrices (columna mayor)
 function perspective(fovy,asp,n,f){const t=1/Math.tan(fovy/2);return[t/asp,0,0,0,0,t,0,0,0,0,(f+n)/(n-f),-1,0,0,2*f*n/(n-f),0]}
 function viewMat(ex,ey,ez,yaw,pitch,out){const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch),fx=sy*cp,fy=sp,fz=-cy*cp,rx=cy,rz=sy,ux=-rz*fy,uy=rz*fx-rx*fz,uz=rx*fy;
