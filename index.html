@@ -1535,7 +1535,7 @@ function render(){if(!glOK)return;if(LEVEL>1)return LV().render();const eyeY=1.6
   gl.uniform3f(U.uDir,camO.f[0],camO.f[1],camO.f[2]);const fl=PL.flash&&PL.bat>0?(PL.bat<12?(Math.random()<.2?.3:.8):1):0;gl.uniform1f(U.uFlash,fl*dk);gl.uniform1f(U.uAff,.3);gl.uniform1f(U.uMode,0);gl.uniform1f(U.uDark,dk);gl.uniform1fv(U.uL,uLv);
   horizonteGL(PL.x,eyeY,PL.z);drawBuf(BW);if(train.on)drawBuf(BT,train.x,0,79.5);if(bus.on)drawBuf(BB,bus.x,0,6.4);
   // objetos que miran a cámara
-  for(const s of SPR){const c=lightAt(s.x,s.y+.5,s.z,tmpC);bill(REG[s.t],s.x,s.y,s.z,s.w,s.h,c)}
+  for(const s of SPR){const c=lightAt(s.x,s.y+.5,s.z,tmpC);bill(REG[s.t==='vela0'?'vela'+(((gt*9+s.x*7+s.z*3)|0)&1):s.t],s.x,s.y,s.z,s.w,s.h,c)}
   if(GUARD.fin){bill(REG.flores,44.55,.5,87.45,.27,.44,[.95,.9,.8]);for(const[x,z,k]of VELAS1)bill(REG['vela'+(((gt*9+x*7)|0)&1)],x,.5,z,.1*k,.22*k,[1.25,1.1,.8])}
   for(const b of BOL)if(!b.got){const c=lightAt(b.x,b.y+.3,b.z,tmpC);c[0]+=.25;c[1]+=.22;c[2]+=.15;bill(REG.boleto,b.x,b.y+.12+Math.sin(gt*3+b.x)*.03,b.z,.34,.34,c)}
   if(!gateOpen){const c=lightAt(62,1.5,48.6,tmpC);dynQuad([60,0,48],[62,0,48],[62,3,48],[60,3,48],REG.reja_c,c);dynQuad([62,0,48],[64,0,48],[64,3,48],[62,3,48],REG.reja,c)}
