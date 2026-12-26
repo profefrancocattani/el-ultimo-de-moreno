@@ -294,7 +294,7 @@ h2{font-family:var(--f-cartel);font-weight:900;font-size:1.75rem;line-height:1.0
       <p class="tapa">Las reglas del nivel 3 se leen cuando llegues. <button type="button">Leerlas igual</button></p>
       <h2>Nivel 3: la vuelta Moreno–Moreno</h2>
       <ul class="reglas">
-        <li><b>Perder es dar otra vuelta.</b> Volvés a tu asiento, saliendo de Moreno. Lo que llevás en el bolsillo viaja con vos; los pasajeros no se acuerdan de nada.</li>
+        <li><b>Perder es dar otra vuelta.</b> Volvés a tu asiento, saliendo de Moreno. Lo que llevás en el bolsillo viaja con vos; el tren no se acuerda de nada.</li>
         <li><b>Cuando viene la ronda, sentate y cerrá los ojos.</b> Mantené Espacio hasta que los pasos sigan de largo. Parado, despierto o espiando, te pica un boleto viejo. Sin boletos, otra vuelta.</li>
         <li><b>El boleto de hoy es un trámite.</b> Lo vende el boletero, que viaja en el furgón. Pide el sello fechador, que quedó en la boletería de Moreno, y $480 justos.</li>
         <li><b>En Moreno las puertas abren 25 segundos.</b> Alcanza para bajar a la boletería y volver. Si el tren se va sin vos, pasa de nuevo en una vuelta.</li>
@@ -867,7 +867,7 @@ const GENTE5={
 tex('p_sereno',32,72,g=>stander(g,GENTE5.sereno,false));tex('s_a1',32,44,g=>sitter(g,GENTE5.a1,false));
 for(const k of['a2','a3','ch1','ch2','ch3'])tex('p_'+k,32,72,g=>stander(g,GENTE5[k],false));
 for(const k of['a1','a2','a3','a4'])tex('p_'+k+'_b',32,72,g=>stander(g,GENTE5[k],true));
-for(const k of['f1_c','f2_c','f3_c']){tex('s_'+k,32,44,g=>sitter(g,GENTE5[k],false));tex('p_'+k,32,72,g=>stander(g,GENTE5[k],false));pasos('p_'+k)}
+for(const k of['f1_c','f2_c','f3_c']){tex('s_'+k,32,44,g=>sitter(g,GENTE5[k],false));tex('p_'+k,32,72,g=>stander(g,GENTE5[k],false));pasos('p_'+k);tex('p_'+k+'_b',32,72,g=>stander(g,GENTE5[k],true));pasos('p_'+k+'_b')}
 tex('n_38',48,16,g=>{R(g,0,0,48,16,'#0e1014');text(g,'38',24,5,'#ffb347',{align:'center'})});
 // lo que queda de los carteles del nivel 1. En el afiche, donde estaban los tres quedó el papel
 tex('af_fondo5',56,70,(g,w,h,r)=>{R(g,0,0,w,h,'#a79a92');for(let y=10;y<37;y++)for(let x=(y&1);x<w;x+=2)P(g,x,y,'#b39c98');for(let a=0;a<16;a++)ln(g,28,26,28+Math.cos(a/16*6.28)*30|0,26+Math.sin(a/16*6.28)*18|0,'#b8aa94');
@@ -1815,7 +1815,7 @@ function events(dt){const z=gZ[ix(PL.x/CS|0,PL.z/CS|0)];
   if(!EV.pa&&PL.x>57.8&&z===1){EV.pa=gt;Snd.sfx('pa');app={x:38,z:85.4,pose:0,kind:'anden',t:0}}
   if(EV.pa&&!EV.pa2&&gt-EV.pa>2.4){EV.pa2=1;say('DEL ALTOPARLANTE SE ENTIENDE SOLO EL FINAL: "...EXHIBIR EL BOLETO AL PERSONAL". PERSONAL NO HAY.',5)}
   if(app&&app.kind==='anden'&&EV.pa&&gt-EV.pa>1.4+2*.85+.3)app=null;
-  if(!EV.cp1&&PL.z>98.4&&z===2){checkpoint(1);spawnG(46,85,7);setObj('BUSCÁ LA PARADA DE LA PERLITA');notify('MICA UNM','SI PERDISTE EL TREN, TOMATE LA PERLITA. OJO QUE MUDARON LA PARADA.',[['VOY PARA ALLÁ. ¿VOS LLEGASTE?',()=>{MEM.mi='a';correo(10,'MICA UNM','A LA HORA DE SIEMPRE.')}],['ME SIGUE UNO CON GORRA.',()=>{MEM.mi='b';correo(7,'MICA UNM','NO LO DEJES DE MIRAR. Y NO ME PREGUNTES CÓMO SÉ.')}]])}
+  if(!EV.cp1&&PL.z>98.4&&z===2){checkpoint(1);spawnG(46,85,7);setObj('BUSCÁ LA PARADA DE LA PERLITA');notify('MICA UNM','SI PERDISTE EL TREN, TOMATE LA PERLITA. OJO QUE MUDARON LA PARADA.',[['VOY PARA ALLÁ. ¿VOS LLEGASTE?',()=>correo(10,'MICA UNM','A LA HORA DE SIEMPRE.',null,()=>{MEM.mi='a'})],['ME SIGUE UNO CON GORRA.',()=>correo(7,'MICA UNM','NO LO DEJES DE MIRAR. Y NO ME PREGUNTES CÓMO SÉ.',null,()=>{MEM.mi='b'})]])}
   if(!EV.ring&&EV.cp1&&PL.x>70&&z===2){EV.ring=1;const vy=viewYaw(),dx=50.2-PL.x,dz=99.4-PL.z,d=Math.hypot(dx,dz);Snd.sfx('ring',{pan:(dx*Math.cos(vy)+dz*Math.sin(vy))/d,c:(dx*Math.sin(vy)-dz*Math.cos(vy))/d,vol:.8})}
   if(!EV.cp2&&PL.x>88.4&&PL.z<90.5&&z===2){checkpoint(2);setObj('CRUZÁ EL TÚNEL')}
   if(!EV.black&&z===3&&PL.z<70.5){EV.black=1;preBlack=.8;Snd.sfx('buzz',{vol:.9})}
@@ -1841,7 +1841,7 @@ function events(dt){const z=gZ[ix(PL.x/CS|0,PL.z/CS|0)];
 function updPlay(dt){PL.time+=dt;movePlayer(dt);computeFlow();
   if(PL.flash){PL.bat-=dt*(100/125)*(G.lit?2.6:1);if(PL.bat<=0){PL.bat=0;PL.flash=false;say('EL CELULAR SE QUEDA SIN BATERÍA Y SE APAGA.')}}
   events(dt);if(state!=='play')return;updGuarda(dt);findNear();if(guardaPend&&state==='play'){guardaPend=false;tramo1()}}
-function update(dt){if(state!==stAnt){if(state==='end')terminado();else if(state==='caught')perdiste();else if(state==='intro')ficha(LEVEL);stAnt=state}
+function update(dt){if(state!==stAnt){if(state==='end')terminado();else if(state==='caught')perdiste();else if(state==='intro'){ficha(LEVEL);anotar()}stAnt=state}
   if(GUARD.op.lento&&escena())dt*=.7;gt+=dt;stT+=dt;if(shake>0)shake=Math.max(0,shake-dt);if(avisoT>0)avisoT-=dt;
   // en pausa los textos esperan
   if(state!=='pause'){if(objT>0)objT-=dt;if(cap&&(state!=='dialog'||cap.e>=cap.m)){cap.t-=dt;cap.e+=dt;if(capQ.length?cap.e>=cap.m:cap.t<=0)cap=capQ.shift()||null}
@@ -1903,7 +1903,7 @@ function drawPhone(){const x=VW-66,y=VH-45;box2(x,y,62,41,'#0e1220','#2a3350');t
   text(H,'LUZ',x+5,y+18,C_DIM);R(H,x+25,y+17,9,9,C_DIM);R(H,x+26,y+18,7,7,PL.flash?'#fff3c2':'#0e1220');text(H,b+'%',x+58,y+18,b>15?C_DIM:C_RED,{align:'right'});
   H.drawImage(REG.boleto.c,x+3,y+24);text(H,LEVEL>1?'X '+PL.boletos:PL.boletos+'/'+BOL.length,x+22,y+29,C_AMB)}
 // el celular: los mensajes van arriba a la derecha. Si se pueden contestar, las respuestas salen abajo, con su número
-function drawNotes(){const act=state==='play'?notes.find(n=>n.op):null;let ny=6;for(const n of notes){n.hit=null;if(franja&&franja.n===n)continue;const op=n===act,pd=touchOn?6:2,ls=n.vos&&act?[]:n.lines;let h=14+ls.length*10;if(op)h+=3+n.op.reduce((a,o)=>a+o.w.length*10+pd*2,0);if(n.vos)h+=5+n.vos.length*10+(n.no?10:0);
+function drawNotes(){const act=state==='play'?notes.find(n=>n.op):null;let ny=objT>0&&objective&&textW(dedo(objective))>224?18:6;for(const n of notes){n.hit=null;if(franja&&franja.n===n)continue;const op=n===act,pd=touchOn?6:2,ls=n.vos&&act?[]:n.lines;let h=14+ls.length*10;if(op)h+=3+n.op.reduce((a,o)=>a+o.w.length*10+pd*2,0);if(n.vos)h+=5+n.vos.length*10+(n.no?10:0);
     const x=VW-150+Math.round((1-n.a)*160);box2(x,ny,144,h,'#122033','#56a6d6');text(H,n.from,x+5,ny+4,C_CEL);ls.forEach((l,i)=>text(H,l,x+5,ny+15+i*10-1,C_TXT));let y=ny+13+ls.length*10;
     if(op){n.hit=[];R(H,x+4,y,136,1,'#2a4a6a');y+=2;n.op.forEach((o,i)=>{const hh=o.w.length*10+pd*2;if(touchOn)R(H,x+3,y+1,138,hh-2,'#1c3350');text(H,String(i+1),x+6,y+pd+1,C_AMB);o.w.forEach((l,j)=>text(H,l,x+17,y+pd+1+j*10,'#cfe6f5'));n.hit.push([y,y+hh]);y+=hh})}
     if(n.vos){R(H,x+4,y,136,1,'#2a4a6a');y+=4;const mal=n.no&&n.vt>1.1;n.vos.forEach((l,j)=>text(H,l,x+139,y+j*10,mal?C_DIM:'#cfe6f5',{align:'right'}));if(n.no)text(H,mal?'NO ENVIADO':'ENVIANDO...',x+139,y+n.vos.length*10,mal?C_RED:C_DIM,{align:'right'})}
@@ -1916,7 +1916,7 @@ function armarLetra(){let q=[],y=5;const nada=()=>{q=[];y=5},fila=(ls,c,fn,on,pm
   if(state==='title'){if(subM){fila([menuNiv(subM.n)],C_CEL);menu(subOps().map(m=>[m]),subM.sel,i=>{subM.sel=i;start()},4)}else menu(NOMN.map((m,i)=>[menuNiv(i+1),hayTramo(i+1)?'SEGUIR':'']),menuSel,i=>{menuSel=i;start()},5);const r=cabe('menu');if(r)return r;nada()}
   if(state==='title'||state==='intro'){fila(wrap('LA PALANCA CAMINA. EL DEDO SOBRE EL JUEGO GIRA LA VISTA.',30),C_DIM);return{k:'ayuda',q}}
   if(state==='pause'){if(histOn)return{k:'pausa',q};menu(PAUSA.map(([f])=>[f()]),pausaSel,pausaHace,6);const r=cabe('menu');if(r)return r;nada();return{k:'pausa',q}}
-  if(state==='dialog'&&dlg){fila([dlg.who||'EL SERENO'],C_CEL);if(dlg.lines)fila(wrap(dlg.lines[dlg.li],30),C_TXT);else dlg.opts.forEach((o,i)=>fila(wrap(o[0],29),i===dlg.sel?'#ffffff':'#b4bacb',()=>{dlg.sel=i;dlgAdvance()},i===dlg.sel));return cabe('dlg')}
+  if(state==='dialog'&&dlg){fila([dlg.who||'EL SERENO'],C_CEL);if(dlg.lines)fila(wrap(dedo(dlg.lines[dlg.li]),30),C_TXT);else dlg.opts.forEach((o,i)=>fila(wrap(o[0],29),i===dlg.sel?'#ffffff':'#b4bacb',()=>{dlg.sel=i;dlgAdvance()},i===dlg.sel));return cabe('dlg')}
   if(state!=='play'&&state!=='ending')return null;
   const n=notes.find(v=>v.op);if(n&&state==='play'){fila([n.from],C_CEL);fila(wrap(n.s,30),C_TXT);n.op.forEach((o,i)=>fila(wrap(o.l,29),'#cfe6f5',()=>responder(i)));const r=cabe('op',n);if(r)return r;nada()}
   if(cap){fila(wrap(cap.s,30),C_TXT);const r=cabe('cap');if(r)return r;nada()}
@@ -1925,6 +1925,8 @@ function armarLetra(){let q=[],y=5;const nada=()=>{q=[];y=5},fila=(ls,c,fn,on,pm
 function drawLetra(){R(LT,0,0,LW,LH,'#0b0d1c');if(!franja)return;for(const f of franja.q){if(f.fn){R(LT,2,f.y,LW-4,f.h,f.on?'#ffb347':'#2a3350');R(LT,3,f.y+1,LW-6,f.h-2,'#141b30')}f.ls.forEach((l,i)=>text(LT,l,f.fn?8:6,f.y+f.pd+1+i*10,f.c));if(f.d)text(LT,f.d,LW-8,f.y+f.pd+1,C_CEL,{align:'right'})}
   if(franja.k==='dlg'&&dlg&&dlg.lines&&(gt*2.5|0)&1)text(LT,'→',LW-12,LH-10,C_AMB)}
 const rotulo=()=>near.got===false?'LEVANTAR':(typeof near.label==='function'?near.label():near.label);
+// las ayudas del medio suben si el cuadro de texto tiene más de un renglón
+const yAy=()=>VH-68-(cap&&!(franja&&franja.k==='cap')?cap.lines.length:1)*10;
 function drawCap(){if(!cap||(franja&&franja.k==='cap'))return;const h=cap.lines.length*10+8,y=VH-h-50;H.fillStyle='rgba(5,6,12,.78)';H.fillRect(14,y,VW-28,h);cap.lines.forEach((l,i)=>text(H,l,VW/2,y+5+i*10,C_TXT,{align:'center'}))}
 const DLR=()=>touchOn?18:11; // con el dedo, los renglones para elegir son más altos
 function drawHUD(){franja=letraOn?armarLetra():null;dibujarHUD();if(letraOn)drawLetra()}
@@ -1938,13 +1940,13 @@ function dibujarHUD(){H.clearRect(0,0,VW,VH);
   if(objT>0&&objective)text(H,objective,8,8,objT<1&&((gt*10|0)&1)?C_DIM:C_AMB,{outline:true});
   drawPhone();if(two)LL.hud();if(avisoT>0&&state==='play')text(H,avisoS,8,objT>0&&objective?(LEVEL===3?43:32):LEVEL===1?20:LEVEL===3?31:20,avisoT<.5?'#4a5266':C_DIM,{outline:true});
   drawNotes();
-  if(state==='dialog'&&dlg){if(!(franja&&franja.k==='dlg')){const fr=DLR(),dl=dlg.lines?wrap(dlg.lines[dlg.li],46):null,bh=dl?Math.max(44,24+dl.length*10):22+dlg.opts.length*fr,y=VH-bh-6;box2(20,y,VW-90,bh,'#0c0e16','#56a6d6');text(H,dlg.who||'EL SERENO',26,y+5,C_CEL);
+  if(state==='dialog'&&dlg){if(!(franja&&franja.k==='dlg')){const fr=DLR(),dl=dlg.lines?wrap(dedo(dlg.lines[dlg.li]),46):null,bh=dl?Math.max(44,24+dl.length*10):22+dlg.opts.length*fr,y=VH-bh-6;box2(20,y,VW-90,bh,'#0c0e16','#56a6d6');text(H,dlg.who||'EL SERENO',26,y+5,C_CEL);
     if(dl){dl.forEach((l,i)=>text(H,l,26,y+17+i*10,C_TXT));if((gt*2.5|0)&1)text(H,touchOn?'→':'E',VW-80,y+bh-11,C_AMB)}
     else dlg.opts.forEach((o,i)=>{const s=i===dlg.sel,yy=y+15+i*fr;if(s||touchOn)R(H,23,yy,VW-96,fr-1,s?'#1c2a44':'#131826');text(H,(i+1)+'. '+o[0],26,yy+(fr-7)/2,s?'#ffffff':C_DIM)})}}
   else{drawCap();
     if(near&&state==='play'){const lb=rotulo(),tc=touchOn?'USAR':'E',k0=textW(tc)+11,w=textW(lb)+k0+5;box2((VW-w)/2|0,VH-40,w,13,'#0c0e16','#ffb347');text(H,tc,((VW-w)/2|0)+5,VH-37,C_AMB);text(H,lb,((VW-w)/2|0)+k0,VH-37,C_TXT)}}
-  if(!two&&state==='play'&&G.on&&dg>.3&&!EV.usedBack&&!G.seen&&ayuda('1esp'))text(H,'ESPACIO: MIRAR HACIA ATRÁS',VW/2,VH/2+42,(gt*4|0)&1?C_AMB:C_DIM,{align:'center',outline:true});
-  if(!two&&blackT>0&&!PL.flash&&ayuda('1luz'))text(H,'F: LINTERNA',VW/2,VH/2+30,(gt*4|0)&1?C_DIM:'#3a4050',{align:'center'});
+  if(!two&&state==='play'&&G.on&&dg>.3&&!EV.usedBack&&!G.seen&&ayuda('1esp'))text(H,'ESPACIO: MIRAR HACIA ATRÁS',VW/2,yAy(),(gt*4|0)&1?C_AMB:C_DIM,{align:'center',outline:true});
+  if(!two&&blackT>0&&!PL.flash&&ayuda('1luz'))text(H,'F: LINTERNA',VW/2,yAy()-12,(gt*4|0)&1?C_DIM:'#3a4050',{align:'center'});
   if(state==='caught'&&two)LL.drawCaught();
   else if(state==='caught'){H.fillStyle='rgba(20,0,2,'+clamp(stT*2,0,.92)+')';H.fillRect(0,0,VW,VH);const f=REG.guarda_cara.c,s=clamp(.6+stT*1.6,.6,2.1),w=96*s,j=stT<.5?rnd(-3,3):0;H.drawImage(f,(VW-w)/2+j,(VH-w)/2-18+j,w,w);
     if(stT>.9){text(H,'TE PICÓ EL BOLETO',VW/2,VH-58,C_RED,{align:'center',scale:2,outline:true});if(stT>1.6&&((gt*2.2|0)&1))text(H,'ENTER: VOLVER A '+CPS[PL.cp].name,VW/2,VH-30,C_TXT,{align:'center',outline:true})}}
@@ -1965,7 +1967,7 @@ function drawPausa(){H.fillStyle='rgba(5,6,12,.9)';H.fillRect(0,0,VW,VH);const m
   if(glCaido)text(H,'SE CORTÓ EL 3D. ESPERÁ UN MOMENTO.',VW/2,abajo?132:200,C_RED,{align:'center'});else if(objective)text(H,objective,VW/2,abajo?132:200,C_AMB,{align:'center'});if(!abajo)text(H,touchOn?'TOCÁ UNA OPCIÓN':'↑ ↓ Y ENTER, O CLIC',VW/2,217,C_DIM,{align:'center'})}
 function drawHist(){H.fillStyle='rgba(5,6,12,.95)';H.fillRect(0,0,VW,VH);text(H,'TEXTOS ANTERIORES',VW/2,9,C_AMB,{align:'center'});
   const rows=[];for(let i=LOG.length-1;i>=0&&rows.length<17;i--){const e=LOG[i],ls=wrap((e.from?e.from+': ':'')+e.t,58);for(let j=ls.length-1;j>=0;j--)rows.unshift({l:ls[j],c:e.from?C_CEL:C_TXT,gap:j===0})}
-  let y=24;for(const r of rows.slice(-17)){if(r.gap&&y>24)y+=3;text(H,r.l,14,y,r.c);y+=10}
+  const vis=rows.slice(-17);while(vis.length&&!vis[0].gap)vis.shift();let y=24;for(const r of vis){if(r.gap&&y>24)y+=3;text(H,r.l,14,y,r.c);y+=10}
   if(!LOG.length)text(H,'TODAVÍA NO HAY NADA.',VW/2,110,C_DIM,{align:'center'});
   if((gt*2.2|0)&1)text(H,(touchOn?'TOCÁ':'H O ENTER')+(histDe==='pausa'?': VOLVER':': SEGUIR'),VW/2,VH-10,C_TXT,{align:'center'})}
 // cartel de estación: letras blancas sobre celeste
@@ -2498,8 +2500,8 @@ function people(dt){const d=W.dona,p=W.pibe,rem=S2[W.seg]-W.s;
 // lo que pasa en cada tramo
 function script(dt){const e=W.ev,rem=S2[W.seg]-W.s,g=W.gaze;W.segT+=dt;if(W.kickT>0)W.kickT-=dt;
   if(W.seg===0){
-    if(!e.a1&&W.ph==='run'&&W.segT>4){e.a1=1;say('EL COLECTIVO ARRANCA ANTES DE QUE TE AGARRES. EL GUARDA NO TE PIDIÓ LA SUBE.')}
-    if(!e.a2&&g.n>=1&&g.ph==='idle'){e.a2=1;notify('MICA UNM','¿CÓMO QUE TE TOMASTE EL 311? SI A ESTA HORA NO CIRCULA. ¿SEGURO QUE ERA LA PERLITA?',[['NO SÉ, PERO YA ESTOY ARRIBA.',()=>{MEM.mi='c';correo(9,'MICA UNM','ENTONCES NO TE DUERMAS, QUE ESE PASA DOS VECES POR EL MISMO LUGAR.')}],['LO MANEJA EL GUARDA DE LA ESTACIÓN.',()=>{MEM.mi='d';correo(9,'MICA UNM','NO LO MIRES POR EL ESPEJO. A MÍ ME MIRÓ.')}]]);setObj('BAJATE EN TRUJUI: ES LA TERCERA PARADA')}
+    if(!e.a1&&W.ph==='run'&&W.segT>4){e.a1=1;say('TODAVÍA NO TE AGARRASTE DEL CAÑO Y EL COLECTIVO YA AGARRÓ UN POZO. AL GUARDA, EN EL ESPEJO, NO SE LE MUEVE LA GORRA.')}
+    if(!e.a2&&g.n>=1&&g.ph==='idle'){e.a2=1;notify('MICA UNM','¿CÓMO QUE TE TOMASTE EL 311? SI A ESTA HORA NO CIRCULA. ¿SEGURO QUE ERA LA PERLITA?',[['NO SÉ, PERO YA ESTOY ARRIBA.',()=>correo(9,'MICA UNM','ENTONCES NO TE DUERMAS, QUE ESE PASA DOS VECES POR EL MISMO LUGAR.',null,()=>{MEM.mi='c'})],['LO MANEJA EL GUARDA DE LA ESTACIÓN.',()=>correo(9,'MICA UNM','NO LO MIRES POR EL ESPEJO. A MÍ ME MIRÓ.',null,()=>{MEM.mi='d'})]]);setObj('BAJATE EN TRUJUI: ES LA TERCERA PARADA')}
     if(!e.a3&&rem<95){e.a3=1;say('LLEGÁS A LAS CATONAS, LA PRIMERA PARADA. EN EL REFUGIO ESPERA UNA SEÑORA CON UNA BOLSA.')}}
   else if(W.seg===1){
     if(!e.b1&&W.dona.met){e.b1=1;setObj('BAJATE EN TRUJUI: FALTAN DOS PARADAS')}
@@ -2514,7 +2516,7 @@ function script(dt){const e=W.ev,rem=S2[W.seg]-W.s,g=W.gaze;W.segT+=dt;if(W.kick
   // mamá pide que el tupper viaje a la vista. Si no le contestás, escribe igual
   if(!e.tu&&(W.seg===1||W.seg===2)&&W.ph==='run'&&W.segT>5&&g.ph==='idle'&&g.next>3&&!cap&&!notes.length){e.tu=1;W.tuT=3.4;notify('MAMÁ','EL TUPPER LO TRAÉS, ¿NO?',[['EN LA MOCHILA, MA.'],['SÍ, MA. ¿POR?']])}
   if(W.tuT>0&&!notes.some(n=>n.op)){W.tuT-=dt;if(W.tuT<=0){if(W.tu===0){W.tu=1;W.tuT=3;notify('MAMÁ','EN LA MOCHILA SE RAYA. CUANDO TE SIENTES, SACALO.')}}}
-  if(W.tuV>0){W.tuV-=dt;if(W.sit>=0){const s=SEATS[W.tuS],dx=s.x-.3-PL.x,dz=s.z-PL.z,a=Math.atan2(dx,-dz)-PL.yaw,q=Math.min(1,dt*6);PL.yaw+=Math.atan2(Math.sin(a),Math.cos(a))*q;PL.pitch+=(-.55-PL.pitch)*q}}
+  if(W.tuV>0){W.tuV-=dt;const m=W.tuV>.8&&W.sit>=0,q=Math.min(1,dt*6);if(m){const s=SEATS[W.tuS],dx=s.x-.3-PL.x,dz=s.z-PL.z,a=Math.atan2(dx,-dz)-PL.yaw;PL.yaw+=Math.atan2(Math.sin(a),Math.cos(a))*q}PL.pitch+=((m?-.55:0)-PL.pitch)*q}
   if(W.tu===1&&W.tuT<=0&&W.sit>=0&&W.seg<4&&!cap&&g.ph!=='look')sacarTup();
   // los tramos se repiten y él se da cuenta: la sede del club pasa cada tres
   const calmo=!cap&&g.ph==='idle'&&g.next>3&&(G.danger||0)<.15&&W.v>5;
@@ -2556,7 +2558,7 @@ function findNear2(){near=null;const vy=viewYaw(),fx=Math.sin(vy),fz=-Math.cos(v
   if(W.sit>=0)near=STAND;else{const i=nearSeat();if(i>=0){SIT.i=i;near=SIT}}}
 function interact2(){if(state!=='play'||!near)return;if(near===SIT)return sitDown(SIT.i);if(near===STAND)return standUp();Snd.sfx('ui');if(near.text)say(near.text);if(near.fn)near.fn()}
 function sacarTup(){const s=SEATS[W.sit],i=SEATS.findIndex((q,k)=>q.k===s.k&&Math.abs(q.x-s.x)<.1&&Math.abs(q.z-s.z)<.9&&!occ(k));if(i<0)return;
-  W.tu=2;W.tuS=i;W.tuV=1.6;MEM.tup=1;Snd.sfx('pick');say('SACÁS EL TUPPER, COMO PIDIÓ MAMÁ. VIAJA EN EL ASIENTO DE AL LADO, DERECHITO. MEJOR QUE VOS.',5.2)}
+  W.tu=2;W.tuS=i;W.tuV=2.4;MEM.tup=1;Snd.sfx('pick');say('SACÁS EL TUPPER, COMO PIDIÓ MAMÁ. VIAJA EN EL ASIENTO DE AL LADO, DERECHITO. MEJOR QUE VOS.',5.2)}
 function bellAct(){Snd.sfx('bell');if(W.led)say('LA PARADA YA ESTÁ PEDIDA.',2.2);else{if(W.seg===2)W.ev.rang=1;say('SUENA LA CHICHARRA, PERO EL CARTEL DE "PARADA SOLICITADA" NO SE PRENDE.',3.4)}}
 function pickBag(){const b=W.bag;if(W.dona.st==='sit'){b.st='held';W.hasBag=true;Snd.sfx('pick');say('LA BOLSA DE LA SEÑORA PESA COMO SI LLEVARA LADRILLOS.',3);setObj('LLEVALE LA BOLSA A LA SEÑORA')}
   else{b.st='gone';PL.boletos++;Snd.sfx('pick');say('ES LA BOLSA QUE DEJÓ LA SEÑORA. ADENTRO HAY UN TERMO, UN TEJIDO Y UN BOLETO VIEJO.',4.5)}}
@@ -2567,7 +2569,7 @@ function donaOpts(){const o=[],d=W.dona;
   o.push(['¿QUIÉNES SON LOS DEL FONDO?',()=>['ESOS NO SUBIERON EN NINGUNA PARADA.','LOS CONOCÉS PORQUE TE MIRAN DE FRENTE AUNQUE ESTÉS ATRÁS DE ELLOS.','NO LES HABLES. ALUMBRALES LA CARA Y VAS A VER CÓMO SE VUELVEN AL FONDO.']]);
   o.push(['¿ESTE PARA EN TRUJUI?',()=>['PARAR, PARA DONDE ÉL QUIERE. YO BAJO EN MAYOR DEL PINO.','VOS TOCÁ EL TIMBRE IGUAL, QUE A VECES SE ACUERDA.']]);
   if(W.bag.st==='floor')o.push(['SE LE FUE LA BOLSA AL FONDO.',()=>['¿ME LA ALCANZÁS? YO PARA EL FONDO NO VOY NI LOCA.']]);
-  if(W.hasBag)o.push(['ACÁ TIENE SU BOLSA.',()=>{W.hasBag=false;W.bag.st='lap';d.tip=true;PL.boletos++;Snd.sfx('pick');setObj('EN LA ÚLTIMA PARADA, BAJÁ POR ATRÁS');return['GRACIAS, NENE. ME SOBRA UN BOLETO DE LOS VIEJOS, LLEVATELO VOS.','ESCUCHAME BIEN: ADELANTE NO ABRE NUNCA, PERO EN LA ÚLTIMA ABRE ATRÁS, UN RATITO.','BAJÁ ATRÁS DE ALGUIEN QUE RESPIRE.']}]);
+  if(W.hasBag)o.push(['ACÁ TIENE SU BOLSA.',()=>{W.hasBag=false;W.bag.st='lap';d.tip=true;PL.boletos++;Snd.sfx('pick');setObj('EN LA ÚLTIMA PARADA, BAJÁ POR ATRÁS');return['GRACIAS, NENE. ME SOBRA UN BOLETO DE LOS VIEJOS, LLEVATELO VOS.','ESCUCHAME BIEN: ADELANTE ABRE PARA SUBIR, NOMÁS. PARA BAJAR ESPERÁ LA ÚLTIMA PARADA, QUE AHÍ ABRE ATRÁS, UN RATITO.','BAJÁ ATRÁS DE ALGUIEN QUE RESPIRE.']}]);
   o.push(['CHAU.',()=>null]);return o}
 function pibeAct(){const p=W.pibe;mirarA(SEATS[p.seat]);if(!p.awake){p.shakes++;if(p.shakes<2){say('TIENE LOS AURICULARES AL MANGO Y NO TE ESCUCHA. PROBÁ SACUDIRLO.',3.2);return}p.awake=true;openDlg('EL PIBE DE LOS AURICULARES',['¿EH? ¿YA ESTAMOS EN DERQUI?'],pibeOpts,pibeEnd);return}
   openDlg('EL PIBE DE LOS AURICULARES',['¿QUÉ PASA, FLACO?'],pibeOpts,pibeEnd)}
@@ -2698,12 +2700,12 @@ function hud2(){const g=W.gaze,cx=VW/2;
       else if(open&&W.stare&&ayuda('2mir'))text(H,'NO LO MIRES',cx,34,bl?C_RED:C_TXT,{align:'center',outline:true})}}
   // ayudas: algo se acerca y no lo estás viendo
   if(state==='play'&&(G.danger||0)>.3){let f=null;for(const q of W.F)if(q.on&&q.stun<=0&&q.rev<=0&&!q.seen&&(!f||rel(fpos(q).x,fpos(q).z).d<rel(fpos(f).x,fpos(f).z).d))f=q;
-    if(f){const q=rel(fpos(f).x,fpos(f).z),bl=(gt*4|0)&1;if(q.c<.6&&!EV.usedBack){if(ayuda('2esp'))text(H,'ESPACIO: MIRAR HACIA ATRÁS',cx,VH/2+42,bl?C_AMB:C_DIM,{align:'center',outline:true})}else if(q.c>=.6&&!PL.flash&&PL.bat>0&&!litZone(fpos(f).x)&&ayuda('2luz'))text(H,'F: LINTERNA',cx,VH/2+42,bl?C_AMB:C_DIM,{align:'center',outline:true})}}}
+    if(f){const q=rel(fpos(f).x,fpos(f).z),bl=(gt*4|0)&1;if(q.c<.6&&!EV.usedBack){if(ayuda('2esp'))text(H,'ESPACIO: MIRAR HACIA ATRÁS',cx,yAy(),bl?C_AMB:C_DIM,{align:'center',outline:true})}else if(q.c>=.6&&!PL.flash&&PL.bat>0&&!litZone(fpos(f).x)&&ayuda('2luz'))text(H,'F: LINTERNA',cx,yAy(),bl?C_AMB:C_DIM,{align:'center',outline:true})}}}
 function drawIntro2(){const a=clamp(1-(stT-2.8)/.8,0,1);H.fillStyle='rgba(5,6,12,'+a+')';H.fillRect(0,0,VW,VH);
   if(stT<3.2){plate('RAMAL 311',VW/2,56,3);text(H,'NIVEL 2 · EL RECORRIDO',VW/2,112,C_AMB,{align:'center'});if(stT>.7)text(H,'01:38 · MORENO, TRUJUI, CUARTEL V',VW/2,130,C_TXT,{align:'center'});
     if(stT>1.5)text(H,PL.boletos>1?'TE QUEDAN '+PL.boletos+' BOLETOS VIEJOS':PL.boletos===1?'TE QUEDA 1 BOLETO VIEJO':'NO TE QUEDA NINGÚN BOLETO',VW/2,146,C_DIM,{align:'center'})}}
 function drawCaught2(){H.fillStyle='rgba(20,0,2,'+clamp(stT*2,0,.92)+')';H.fillRect(0,0,VW,VH);const k=W.caughtBy,j=stT<.5?rnd(-3,3):0;let a,b;
-  if(k==='mirada'){const sc=clamp(.6+stT*1.6,.6,2.1),w=96*sc;H.drawImage(REG.guarda_cara.c,(VW-w)/2+j,(VH-w)/2-18+j,w,w);a='TE PICÓ EL BOLETO';b='PARADO Y SIN BOLETO NO SE VIAJA'}
+  if(k==='mirada'){const sc=clamp(.6+stT*1.6,.6,2.1),w=96*sc;H.drawImage(REG.guarda_cara.c,(VW-w)/2+j,(VH-w)/2-18+j,w,w);a='TE PICÓ EL BOLETO';b=W.sit>=0?'SENTADO Y SIN BOLETO, NO SE LO MIRA':'PARADO Y SIN BOLETO NO SE VIAJA'}
   else if(k==='falso'){const sc=clamp(2+stT*3.2,2,4.8);H.drawImage(REG['s_'+(W.caughtWho||'f1')+'_r'].c,0,0,32,22,(VW-32*sc)/2+j,(VH-22*sc)/2-26+j,32*sc,22*sc);a='NO ERA UN PASAJERO';b='CUANDO NO LOS MIRÁS, SE ARRIMAN'}
   else{a=k==='paso'?'TE PASASTE':'SE CERRÓ LA PUERTA';b=k==='paso'?'SI NADIE TOCA EL TIMBRE, EL 311 NO PARA':'EL 311 SIGUE VIAJE CON VOS ADENTRO'}
   if(stT>.9){text(H,a,VW/2,VH-64,C_RED,{align:'center',scale:2,outline:true});text(H,b,VW/2,VH-43,C_DIM,{align:'center',outline:true});if(stT>1.6&&((gt*2.2|0)&1))text(H,'ENTER: VOLVER A '+DESDE[SNAP.w.seg],VW/2,VH-27,C_TXT,{align:'center',outline:true})}}
@@ -2976,7 +2978,7 @@ function loop(a,b,kind){if(state!=='play'&&state!=='dialog')return;dlg=null;stat
 function restart(){const L=W.loop;if(!L)return;W.loop=null;
   if(L.kind==='miss'){W.s=W.tgt-130;W.v=CRUISE;W.ph='run';W.miss=-1}
   else{W.base=W.tgt;W.tgt+=LAP;W.lap++;lapReset();W.s=W.base+8;W.v=4;W.ph='run';W.miss=-1;W.doorO=false;W.door=0;seatDefault();
-    say(W.ev.lp?'OTRA VEZ SALIENDO DE MORENO. VUELTA '+W.lap+'.':'ESTÁS EN TU ASIENTO, SALIENDO DE MORENO. NADIE SE ACUERDA DE NADA. VOS SÍ, Y LO QUE LLEVÁS EN EL BOLSILLO TAMBIÉN.',W.ev.lp?3:6);W.ev.lp=1}
+    say(W.ev.lp?'OTRA VEZ SALIENDO DE MORENO. VUELTA '+W.lap+'.':'ESTÁS EN TU ASIENTO, SALIENDO DE MORENO, COMO SI NO HUBIERA PASADO NADA. EN EL BOLSILLO SIGUE TODO LO QUE JUNTASTE.',W.ev.lp?3:6);W.ev.lp=1}
   W.fin=null;W.cabT=false;W.peek=0;notes=[];dlg=null;shake=0;G.danger=0;state='play';stT=0;goalSoon();if(L.kind!=='miss')vuelta()}
 const goalSoon=()=>{objective='';goal()};
 
@@ -3010,7 +3012,7 @@ function closeDoors(){if(!W.doorO)return;W.doorO=false;Snd.sfx('tdoor',{vol:W.ou
   if(PL.z<.82&&PL.z>-.85&&DOORS.some(c=>Math.abs(PL.x-c)<.6)){if(PL.z<-.3){PL.z=-.6;W.out=true}else{PL.z=.84;W.out=false}}}
 function depart(){W.base=W.tgt;W.tgt+=LAP;W.lap++;lapReset();W.ph='run';W.kick=.5;
   if(W.out){W.miss=0;say('LAS PUERTAS SE CIERRAN CON VOS EN EL ANDÉN. LAS PUERTAS AUTOMÁTICAS NO NEGOCIAN.',4.2)}else{W.miss=-1;if(W.lap>1)goalSoon();vuelta()}}
-const KIDG='EN EL ANDÉN 1, EL DE TU MOCHILA CORRE EL ÚLTIMO TREN TAPÁNDOSE LOS OÍDOS. SE LE CAE EL CELULAR Y LAS PUERTAS SE CIERRAN.',KID=['EN EL ANDÉN 1, EL DE TU MOCHILA CORRE EL ÚLTIMO TREN A ONCE. SE LE CAE EL CELULAR. LAS PUERTAS SE CIERRAN.','OTRA VEZ ÉL. ESTA VEZ LLEGA A TIEMPO. FRENA A LEER UN MENSAJE. LAS PUERTAS SE CIERRAN. ES EL MENSAJE DE MAMÁ.','LLEGA CON TIEMPO DE SOBRA. SE AGACHA A ATARSE LOS CORDONES. LAS PUERTAS AUTOMÁTICAS NO NEGOCIAN.','ESTA VEZ NI CORRE. MIRA EL TREN IRSE COMO QUIEN YA LO VIO.'];
+const KIDG='EN EL ANDÉN 1, EL DE TU MOCHILA CORRE EL ÚLTIMO TREN TAPÁNDOSE LOS OÍDOS. SE LE CAE EL CELULAR Y LAS PUERTAS SE CIERRAN.',KID=['EN EL ANDÉN 1, EL DE TU MOCHILA CORRE EL ÚLTIMO TREN A ONCE. SE LE CAE EL CELULAR Y LAS PUERTAS SE CIERRAN.','OTRA VEZ ÉL. AHORA LLEGA A TIEMPO, PERO FRENA A LEER UN MENSAJE Y SE LE CIERRAN LAS PUERTAS. ES EL MENSAJE DE MAMÁ.','LLEGA CON TIEMPO DE SOBRA. SE AGACHA A ATARSE LOS CORDONES. LAS PUERTAS AUTOMÁTICAS NO NEGOCIAN.','ESTA VEZ NI CORRE. MIRA EL TREN IRSE COMO QUIEN YA LO VIO.'];
 function arrive(){W.s=W.tgt;W.v=0;W.ph='stop';W.dw=0;W.inT=0;
   if(W.lap>0){const n=++W.p.arr;W.ot={x:2,v:0,on:true,go:false,t:0};W.kid={on:true,x:34,z:6.3,tx:[10,13,15,24][Math.min(n,4)-1],sp:n>=4?1.4:4.4,back:true,run:true,gone:false};W.gh.on=false}}
 function dwell(dt){W.dw+=dt;const t=W.dw,first=W.lap===0,e=W.lev,p=W.p;
@@ -3018,7 +3020,7 @@ function dwell(dt){W.dw+=dt;const t=W.dw,first=W.lap===0,e=W.lev,p=W.p;
   if(first){if(!W.out)W.inT+=dt;else W.inT=0;if(W.inT>1.4&&W.doorO)closeDoors();if(!W.doorO&&e.od&&W.inT>3.2)depart();return}
   W.ot.t+=dt;if(W.ot.t>4.5)W.ot.go=true;
   if(t>2.2&&!e.kid){e.kid=1;say(p.arr===1&&MEM.grito?KIDG:KID[Math.min(p.arr,4)-1],5.6)}
-  if(t>8.6&&!e.pad){e.pad=1;if(!W.ev.padua){W.ev.padua=1;if(!W.out)say('ANUNCIARON PADUA, PERO EL CARTEL DEL ANDÉN DICE MORENO. EL PIBE: -A PADUA NO LLEGÓ NUNCA NADIE.',5.4)}
+  if(t>8.6&&!e.pad2){e.pad2=1;if(!W.ev.padua){W.ev.padua=1;if(!W.out)say('ANUNCIARON PADUA, PERO EL CARTEL DEL ANDÉN DICE MORENO. EL PIBE: -A PADUA NO LLEGÓ NUNCA NADIE.',5.4)}
     if(p.tram&&!p.sello&&!p.boleto&&!W.out)setObj('BAJÁ, QUE EL SELLO ESTÁ EN LA BOLETERÍA')}
   if(t>T_STOP&&W.doorO)closeDoors();if(t>T_STOP+1.9)depart()}
 function trainStep(dt){if(W.kick>0)W.kick-=dt;
@@ -3054,9 +3056,9 @@ function script(dt){if(W.ph==='open')return opening(dt);if(W.lap<1||W.out)return
   // es siempre el mismo mensaje. Las dos primeras vueltas todavía se lo contestás
   if(W.t>6&&on('ma'))notify('MAMÁ','¿YA ESTÁS EN EL TREN? AVISÁ CUANDO LLEGUES.',l===1?[[MEM.ma1==='m'?'AHORA SÍ, MA.':'SÍ, MA.',()=>correo(9,'MAMÁ','TE ESPERO LEVANTADA.')],['CREO QUE SÍ.',()=>correo(9,'MAMÁ','¿CÓMO QUE CREÉS? ¿ESTÁS O NO ESTÁS?')]]:l===2?[['YA TE DIJE QUE SÍ.',()=>correo(9,'MAMÁ','A MÍ NO ME DIJISTE NADA, Y MIRÁ QUE ESTOY CON EL TELÉFONO EN LA MANO DESDE HOY.')],['¿QUÉ HORA TENÉS VOS?',()=>correo(9,'MAMÁ','SON LAS CUATRO Y PICO. ¿POR QUÉ PREGUNTÁS?')]]:null);
   if(l===1&&W.t>10&&on('g1'))goal();
-  if(l===2&&W.t>3&&on('carg'))say(MEM.carg===false&&!W.p.gave&&!W.ev.pib?'REVISÁS LA MOCHILA Y HAY UN CARGADOR QUE NO ES TUYO.':'REVISÁS LA MOCHILA Y EL CARGADOR DEL PIBE ESTÁ OTRA VEZ AHÍ. EL TREN NO SE ACUERDA DE NADA.',5);
+  if(l===2&&W.t>3&&on('carg'))say(MEM.carg===false&&!W.p.gave&&!W.ev.pib?'REVISÁS LA MOCHILA Y HAY UN CARGADOR QUE NO ES TUYO.':!W.p.gave?'REVISÁS LA MOCHILA Y EL CARGADOR DEL PIBE SIGUE AHÍ. '+(MEM.carg===false?'YA TE LO RECLAMÓ UNA VEZ.':'HABÍAS QUEDADO EN DEVOLVÉRSELO AL BAJAR DEL 311.'):'REVISÁS LA MOCHILA Y EL CARGADOR DEL PIBE ESTÁ OTRA VEZ AHÍ. EL TREN NO SE ACUERDA DE NADA.',5);
   if(l===2&&W.t>42&&on('sube'))notify('SUBE','TU SALDO ES -$480. CARGÁ PARA SEGUIR VIAJANDO.');
-  if(l===3&&W.t>22&&on('mica'))notify('MICA UNM','¿LLEGASTE?',[['NO.',()=>{MEM.mi='e';correo(6,'MICA UNM','AH.')}],['ESTOY LLEGANDO.',()=>{MEM.mi='f';correo(6,'MICA UNM','SIEMPRE ESTÁS LLEGANDO.')}]]);
+  if(l===3&&W.t>22&&on('mica'))notify('MICA UNM','¿LLEGASTE?',[['NO.',()=>correo(6,'MICA UNM','AH.',null,()=>{MEM.mi='e'})],['ESTOY LLEGANDO.',()=>correo(6,'MICA UNM','SIEMPRE ESTÁS LLEGANDO.',null,()=>{MEM.mi='f'})]]);
   if(l>=4&&W.t>42&&on('tp'))notify('GRUPO TP FINAL','YO PUEDO HACER LA CARÁTULA.');
   if(l===1&&u>190&&on('dem'))pa('"...CIRCULA CON DEMORA. LA DEMORA ES DE CERO MINUTOS, DESDE HACE BASTANTE".',5.6);
   if(u>330&&on('pdr'))pa('"ESTACIÓN PASO DEL REY. ESTA FORMACIÓN NO SE DETIENE EN PASO DEL REY'+(l>=3?'. TAMPOCO EN LAS DEMÁS".':'".'),5.4);
@@ -3162,9 +3164,9 @@ const SIT={label:'SENTARSE',i:-1},STAND={label:'PARARSE'};
 function pibeTalk(){const l=W.lap,s=SEATS[NPC.pibe.seat];mirarA(s.x,s.z);
   openDlg('EL PIBE DE LOS AURICULARES',[l<=1?(W.ev.pib?'¿QUÉ PASA, FLACO?':MEM.carg===false?'¿VOS OTRA VEZ? FIJATE EN LA MOCHILA, FLACO, QUE TENÉS MI CARGADOR.':'¿VOS OTRA VEZ? ¿Y MI CARGADOR?'):l===2?'DE VOS ME ACUERDO. DEL CARGADOR, NO.':l===3?'YA VAS TRES VUELTAS. YO EN LA TERCERA TODAVÍA PREGUNTABA.':l<5?'¿OTRA VEZ VOS?':l<8?'A ESTA ALTURA TRAETE EL MATE.':'YA SOS DEL TREN, EH.'],pibeOpts,null);W.ev.pib=1}
 function pibeOpts(){const o=[],p=W.p;
-  if(!W.pibeGiven)o.push(['TOMÁ, TU CARGADOR.',()=>{W.pibeGiven=true;p.gave++;Snd.sfx('pick');return p.gave===1?(MEM.carg===false?['-EN EL 311 NO TE PEDÍ NADA.','YO TAMPOCO TE LO DI, Y MIRÁ DÓNDE ESTABA.']:['YA ERA HORA, FLACO. LO TENÉS DESDE EL 311.','NO ME LO PIERDAS DE NUEVO.']):p.gave===2?['¿OTRO? ¿CUÁNTOS TENÉS?','PARA MÍ QUE ES EL MISMO.']:['DEJÁ, QUE YA TENGO '+(p.gave-1)+' Y NO CARGA NI UNO.']}]);
+  if(!W.pibeGiven)o.push(['TOMÁ, TU CARGADOR.',()=>{W.pibeGiven=true;p.gave++;Snd.sfx('pick');return p.gave===1?(MEM.carg===false?['-EN EL 311 NO TE PEDÍ NADA.','YO TAMPOCO TE LO DI, Y MIRÁ DÓNDE ESTABA.']:[W.lap===2?'¿LO TENÍAS VOS? YO YA LO DABA POR PERDIDO.':'YA ERA HORA, FLACO. LO TENÉS DESDE EL 311.',W.lap===2?'GRACIAS, FLACO. A VER CUÁNTO ME DURA.':'A VER CUÁNTO ME DURA.']):p.gave===2?['¿OTRO? ¿CUÁNTOS TENÉS?','PARA MÍ QUE ES EL MISMO.']:['DEJÁ, QUE YA TENGO '+(p.gave-1)+' Y NO CARGA NI UNO.']}]);
   o.push(['¿QUÉ TREN ES ESTE?',()=>['ES EL QUE NO FIGURA. SALE DE MORENO Y LLEGA A MORENO.','YO ESTOY VOLVIENDO DE BAILAR DESDE 2023.']]);
-  o.push(['¿ESTE LLEGA A PADUA?',()=>['A PADUA NO LLEGÓ NUNCA NADIE.','ANUNCIAR, ANUNCIAN.']]);
+  o.push(['¿ESTE LLEGA A PADUA?',()=>['LLEGAR, NO LLEGA. PERO ANUNCIARLO, LO ANUNCIAN SIEMPRE.']]);
   o.push(['¿POR QUÉ SIEMPRE SON LAS 00:47?',()=>['ES POR TU BOLETO.',p.boleto?'ESE QUE TENÉS AHÍ, PERO SIN PICAR NO VALE.':'EL QUE NO TENÉS. PREGUNTÁ EN EL FURGÓN, ALLÁ AL FONDO.']]);
   if(p.boleto)o.push(['¿Y EL GUARDA?',()=>['ESTÁ EN EL REFRIGERIO. TIENE VEINTE MINUTOS, POR CONVENIO.','-PERO SI SON SIEMPRE LAS 00:47.','POR ESO.']]);
   else o.push(['¿CÓMO ZAFO DEL GUARDA?',()=>['TE SENTÁS Y CERRÁS LOS OJOS: ESPACIO, Y NO SOLTÁS HASTA QUE PASE.','PARADO NO VALE. Y SI ESPIÁS, TE PICA.']]);
@@ -3197,7 +3199,7 @@ function bolOpts(){const o=[],p=W.p;
   else{if(p.plata===500)o.push(['TENGO QUINIENTOS.',()=>['TE DIJE JUSTO, QUE NO TENGO CAMBIO.','-SON VEINTE PESOS.','SON VEINTE PESOS QUE NO TENGO.']]);
     o.push(['¿QUÉ ME FALTABA?',()=>[p.sello?'EL SELLO YA LO TRAJISTE.':'EL SELLO FECHADOR. ESTÁ EN LA VENTANILLA DE LA BOLETERÍA, EN MORENO.',p.plata===480?'LA PLATA YA LA VEO.':p.sello?'FALTAN LOS CUATROCIENTOS OCHENTA. JUSTOS.':'Y CUATROCIENTOS OCHENTA PESOS. JUSTOS.']])}
   o.push(['¿CON QUIÉN JUEGA AL TRUCO?',()=>['CON LOS DEL COCHE DE AL LADO, QUE NO CANTAN NUNCA.','CON ESA CARA, DEBEN TENER SIEMPRE EL ANCHO DE ESPADAS.']]);
-  o.push(['¿Y EL PERRO?',()=>['SE LLAMA ROCCO. EN LA CHAPITA DICE: "SI LO ENCUENTRA, NO LO BAJE".','SABE POR DÓNDE VIENE EL GUARDA, PERO GRATIS NO TRABAJA.']]);
+  o.push(['¿Y EL PERRO?',()=>['SE LLAMA ROCCO. SUBIÓ UN DÍA Y SE QUEDÓ A CUIDARME EL DESCANSO.','CONVIDALE ALGO Y TE AVISA POR DÓNDE VIENE EL GUARDA.']]);
   o.push(['¿POR QUÉ SIEMPRE SON LAS 00:47?',()=>['PORQUE HAY PARO.','DE QUÉ, NO AVISARON.']]);
   o.push(['CHAU.',()=>null]);return o}
 function roccoAct(){const p=W.p;if(p.rocco)return say('MUEVE LA COLA. DESPUÉS MIRA PARA LA COLA DEL TREN Y GRUÑE BAJITO.',3.6);
@@ -3262,7 +3264,7 @@ function interact3(){if(state!=='play'||!near)return;if(near===SIT)return sitDow
 function finStep(dt){const f=W.fin;if(!f)return;f.t+=dt;mirarA(43.2,1.4,1.25);
   if(f.t>1.3&&!W.cabT){W.cabT=true;Snd.sfx('door')}
   if(f.t>2.9&&!f.dlg){f.dlg=true;openDlg('EL GUARDA',['(LA PUERTA SE ABRE. ESTÁ SENTADO, CON LA TAPA DEL TERMO EN UNA MANO Y LA PLANILLA EN LA OTRA.)','(EN LA PLANILLA QUEDA UNA SOLA LÍNEA SIN TILDAR: "PASAJERO DEL SALDO".)','(SE PARA Y LEVANTA LA PICADORA. ESTA VEZ NO DICE POR FAVOR.)','(TE ACORDÁS DE MAMÁ: "SI ALGUIEN TE PIDE EL BOLETO, NO SE LO DES".)'],finOpts,finEnd)}}
-function finOpts(){const o=[],f=W.fin;
+function finOpts(){const o=[],f=W.fin;f.op=1;
   o.push(['DARLE EL BOLETO DE HOY.',()=>{f.res='win';dlg.close=true;return['(MIRA EL BOLETO. MIRA LA PLANILLA. TE MIRA A VOS.)']}]);
   if(PL.boletos>0)o.push(['DARLE UN BOLETO VIEJO.',()=>{f.res='old';PL.boletos--;dlg.close=true;return['(LO PICA SIN MIRARLO. ESE NO ERA.)']}]);
   o.push(['CERRAR LOS OJOS.',()=>{f.res='eyes';dlg.close=true;return['(PARADO NO CUENTA.)']}]);
@@ -3285,7 +3287,7 @@ function endUpd(dt){const E=W.end,t=stT,on=(n,tt,fn)=>{if(t>tt&&!E.e[n]){E.e[n]=
       if(E.tm){const m=E.tm;if(u>1.4&&m.z<.95)m.z=Math.min(.95,m.z+1.1*dt)}
       ev('c1',1.8,()=>say('EN PASO DEL REY SUBE EL HOMBRE DEL TERMO. MIRA EL ANDÉN, MIRA EL TREN: -PARÓ.',4.4));
       ev('c2',6.6,()=>say('EL PIBE: -UH, PARÓ. BUENO, AHORA SÍ, DAME MI CARGADOR.',3.8));
-      ev('c3',10.8,()=>say('ABRÍS LA MOCHILA. HAY APUNTES Y UN CARGADOR. SE LO DISTE EN CADA VUELTA Y SIGUE ACÁ.',4.6));
+      ev('c3',10.8,()=>say(W.p.gave?'ABRÍS LA MOCHILA. HAY APUNTES Y UN CARGADOR. YA SE LO DEVOLVISTE Y SIGUE ACÁ.':'ABRÍS LA MOCHILA. HAY APUNTES Y EL CARGADOR. HACE VARIAS VUELTAS QUE SE LO ESTÁS POR DEVOLVER.',4.6));
       ev('c4',15.8,()=>notify('MAMÁ','¿YA ESTÁS EN EL TREN?'));
       ev('c5',17.8,()=>say('-SÍ, MA.',1.9));
       ev('c6',19.8,()=>notify('MAMÁ','¿Y EL TUPPER?'));
@@ -3332,7 +3334,7 @@ function trainDyn(F){const p=W.p,u=W.s-W.base,r=W.Rd,v=W.Vd,E=W.end;
   for(const c of DOORS){const w=.6*(1-W.door*.9),ci=dim(litAt(c,1,.4,t3),.6);
     for(const[a,b,reg,rg2]of[[c-.6,c-.6+w,PZ,PD],[c+.6-w,c+.6,PD,PZ]]){dynQuad([F+a,0,0],[F+b,0,0],[F+b,2,0],[F+a,2,0],reg,ci);dynQuad([F+b,0,0],[F+a,0,0],[F+a,2,0],[F+b,2,0],rg2,EXT)}}
   if(W.cabOpen<.5){const x=F+41.95;dynQuad([x,0,1],[x,0,1.8],[x,2,1.8],[x,2,1],REG.t_pcab,dim(litAt(41.5,1.2,1.4,t3),.8))}
-  else{const g=E?stT>4.8:!(dlg&&dlg.who==='EL GUARDA'&&(dlg.li>=2||!dlg.lines));
+  else{const g=E?stT>4.8:W.fin&&W.fin.op?!!(dlg&&dlg.lines&&/SE SIENTA/.test(dlg.lines[dlg.li])):!(dlg&&dlg.who==='EL GUARDA'&&(dlg.li>=2||!dlg.lines));
     if(g)bill(REG.t_gsent,F+43.35,0,1.4,1,1.4,litAt(43.2,1.2,1.4,t3));else bill(REG.guarda1,F+42.75,0,1.4,.86,2.12,dim(litAt(43,1.2,1.4,t3),.9));
     if(E&&stT>4.8)bill(REG.t_gorra,F+44.1,1.5,.6,.5,.33,litAt(43.6,1.6,.8,t3))}
   {const x=F+11.94,reg=W.ph==='stop'?REG.t_led_o:W.lap<=1&&u<170?REG.t_led_d:u<U_PDR+40?REG.t_led_p:u<950?REG.t_led_m:REG.t_led_a;dynQuad([x,2.04,.6],[x,2.04,2.2],[x,2.24,2.2],[x,2.24,.6],reg,ONE)}
@@ -3400,7 +3402,7 @@ function hud3(){const r=W.Rd,cx=VW/2,p=W.p,u=W.s-W.base,bl=(gt*5|0)&1;
   // el bolsillo
   let ix=6;const icon=(reg,s)=>{H.drawImage(reg.c,ix,VH-22);if(s)text(H,s,ix+18,VH-17,C_AMB,{outline:true});ix+=s?24+textW(s):20};
   if(p.boleto)icon(REG.i_hoy,'HOY');if(p.sello)icon(REG.i_sello);if(p.plata)icon(REG.i_plata,'$'+p.plata);if(p.alfajor)icon(REG.i_alfa);if(p.lint)icon(REG.i_lint);if(W.knee)icon(W.knee==='lint'?REG.i_lint:REG.i_pilas,'¿?');
-  if(W.ph==='stop'&&W.lap>0&&W.doorO){const n=Math.max(0,Math.ceil(T_STOP-W.dw));text(H,'PUERTAS: '+n,cx,8,n<8&&bl?C_RED:C_AMB,{align:'center',outline:true})}
+  if(W.ph==='stop'&&W.lap>0&&W.doorO){const n=Math.max(0,Math.ceil(T_STOP-W.dw));text(H,'PUERTAS: '+n,cx,objT>0&&objective&&textW(dedo(objective))>146?31:8,n<8&&bl?C_RED:C_AMB,{align:'center',outline:true})}
   if(state==='play'&&W.out&&p.tram&&!p.sello&&!p.selloDado&&!p.boleto){const q=rel(17,-6.9);if(q.d>2.2)text(H,(q.c>.8?'↑ ':q.pan<0?'← ':'→ ')+'BOLETERÍA: '+Math.round(q.d)+' M',cx,20,C_AMB,{align:'center',outline:true})}
   // la ronda
   if(state==='play'&&!W.out&&(r.ph==='warn'||r.ph==='stand'||(r.ph==='walk'&&!r.passed))){const d=Math.abs(r.x-PL.x),close=r.ph!=='warn'&&d<6,s=W.sit<0?'SENTATE (C)':W.eyes<.8?(close?'¡CERRÁ LOS OJOS! MANTENÉ ESPACIO':'CUANDO LLEGUE, CERRÁ LOS OJOS (ESPACIO)'):'';
@@ -3408,7 +3410,7 @@ function hud3(){const r=W.Rd,cx=VW/2,p=W.p,u=W.s-W.base,bl=(gt*5|0)&1;
     if(p.rocco&&ayuda('3roc'))text(H,'ROCCO GRUÑE: VIENE A '+Math.round(d)+' M',cx,37,C_DIM,{align:'center',outline:true})}
   // en el coche sin luz, algo se arrima
   if(state==='play'&&(G.danger||0)>.3&&!W.out&&coach(PL.x)==='S'){let f=null;for(const q of W.Fo)if(q.stun<=0&&!q.seen&&(!f||rel(fpos(q).x,fpos(q).z).d<rel(fpos(f).x,fpos(f).z).d))f=q;
-    if(f){const q=rel(fpos(f).x,fpos(f).z);if(q.c<.6&&!EV.usedBack){if(ayuda('3esp'))text(H,'ESPACIO: MIRAR HACIA ATRÁS',cx,VH/2+42,bl?C_AMB:C_DIM,{align:'center',outline:true})}else if(q.c>=.6&&!PL.flash&&PL.bat>0&&ayuda('3luz'))text(H,'F: LINTERNA',cx,VH/2+42,bl?C_AMB:C_DIM,{align:'center',outline:true})}}
+    if(f){const q=rel(fpos(f).x,fpos(f).z);if(q.c<.6&&!EV.usedBack){if(ayuda('3esp'))text(H,'ESPACIO: MIRAR HACIA ATRÁS',cx,yAy(),bl?C_AMB:C_DIM,{align:'center',outline:true})}else if(q.c>=.6&&!PL.flash&&PL.bat>0&&ayuda('3luz'))text(H,'F: LINTERNA',cx,yAy(),bl?C_AMB:C_DIM,{align:'center',outline:true})}}
   // párpados
   if(W.eyes>.02){const h=Math.ceil(W.eyes*VH/2)+1;R(H,0,0,VW,h,'#020205');R(H,0,VH-h,VW,h,'#020205');
     if(W.eyes>.9){text(H,'OJOS CERRADOS',cx,VH/2-36,'#3a4050',{align:'center'});if(r.ph==='stand')text(H,'NO LOS ABRAS',cx,VH/2-24,(gt*3|0)&1?'#7a3038':'#3a4050',{align:'center'})}}
@@ -3706,7 +3708,7 @@ const MICA_DIJO={a:['-TE PREGUNTÉ SI HABÍAS LLEGADO Y ME PUSISTE QUE A LA HORA
 function micaTalk(){mirarA(-86,4.7);openDlg('MICA',[W.ev.mica?'¿TE OLVIDASTE ALGO MÁS?':'¿VOS QUÉ HACÉS ACÁ? ¿NO ESTABAS EN EL TREN?'],()=>{const o=[];
     // el que vibra es tu celular, con ella adelante y el suyo apagado
     o.push(['ME ESTUVISTE ESCRIBIENDO TODA LA NOCHE.',()=>{if(W.ev.micaD)return['EL MÍO SIGUE APAGADO. ¿QUÉ TE PONE?','-QUE ANDA CERCA.','ENTONCES HABLÁ BAJITO.'];
-      W.ev.micaD=1;dlg.cue=[2,()=>notify('MICA UNM','¿CON QUIÉN HABLÁS?')];
+      W.ev.micaD=1;dlg.cue=[2,()=>notify(MU(),'¿CON QUIÉN HABLÁS?')];
       return['¿YO? SI ESTOY SIN BATERÍA DESDE LAS OCHO. MIRÁ.','(TE MUESTRA EL CELULAR. LA PANTALLA ESTÁ NEGRA.)','(VIBRA EL TUYO.)','ATENDÉ. DEBE SER TU VIEJA.'].concat(MICA_DIJO[MEM.mi]||[])}]);
     o.push(['VOY AL GALPÓN DEL 311. ME OLVIDÉ UN TUPPER.',()=>{const r=['¿A ESTA HORA? MIRÁ QUE MI VIEJO MANEJÓ EL 311 VEINTE AÑOS.','DECÍA QUE DE NOCHE, AHÍ ADENTRO, CUANDO PARPADEA LA LUZ HAY QUE QUEDARSE QUIETO.','QUE ERA POR RESPETO, DECÍA. A QUIÉN, NO ME LO CONTÓ NUNCA.'];if(!W.ev.micaB){W.ev.micaB=1;PL.boletos++;Snd.sfx('pick');r.push('TOMÁ, QUE ERA DE ÉL. (TE DA UN BOLETO VIEJO.)')}return r}]);
     o.push(['¿VOS QUÉ ESPERÁS?',()=>['EL PRIMERO, QUE PASA A LAS CUATRO Y DOCE.','-ESE ES EL TREN.','ACÁ TODO PASA A LAS CUATRO Y DOCE.']]);
@@ -3719,7 +3721,7 @@ function tucuTalk(){const u=W.tu;mirarA(u.x,u.z);openDlg('EL TUCU',[W.ev.tucu?'�
     o.push(['CHAU.',()=>null]);return o},()=>{if(W.ev.tucuT&&u.st==='surt'){u.st='walk';u.pi=0;say('EL TUCU CUELGA EL MATE DEL SURTIDOR Y SALE CAMINANDO PARA EL FONDO.',3.4);setObj(listo()?'ANDÁ AL PORTÓN DEL ALAMBRADO: EL TUCU TE ABRE':'CERRÁ LOS DOS COCHES QUE TIENEN LUZ ADENTRO')}});W.ev.tucu=1}
 function donaTalk(){mirarA(23,15,1);openDlg('LA SEÑORA DE LA BOLSA',[W.ev.dona?'DEJAME DORMIR, NENE.':'(ABRE UN OJO.) AH, SOS VOS, NENE. YO ACÁ DUERMO MEJOR QUE EN CASA: ACÁ NADIE SE MUEVE.'],()=>{const o=[];
     o.push(['¿QUÉ ES LO QUE ANDA POR EL GALPÓN?',()=>['ESO NO MIRA, NENE. ESO NOTA.','Y LA LUZ TAMBIÉN CUENTA: SI LA MOVÉS, TE NOTA. ASÍ QUE APAGÁ ESO O NO GIRES.','SI TE NOTA, QUEDATE DURO, QUE VIENE, BUSCA UN RATO Y SE VA.']]);
-    if(!W.ev.donaB)o.push(['¿LE QUEDA ALGÚN BOLETO VIEJO?',()=>{W.ev.donaB=1;PL.boletos++;Snd.sfx('pick');return[MEM.perd?'VENDER, VENDO. Y LO DE LA BOLSA YA ESTÁ, NO SE HABLA MÁS.':MEM.bolsa==='q'?'VENDER, VENDO. Y COMO YA ME DEBÉS UNA BOLSA, UNA DEUDA MÁS NO SE NOTA.':'VENDER, VENDO. PERO A VOS TE DEBO UNA BOLSA.','TOMÁ. AL DE LA PICADORA LE GUSTAN: SI LE DAS UNO, TE CAMINA ADELANTE.']}]);
+    if(!W.ev.donaB)o.push(['¿LE QUEDA ALGÚN BOLETO VIEJO?',()=>{W.ev.donaB=1;PL.boletos++;Snd.sfx('pick');return[MEM.perd?'VENDER, VENDO. Y LO DE LA BOLSA YA ESTÁ, NO SE HABLA MÁS.':MEM.bolsa==='q'?'VENDER, VENDO. Y COMO YA ME DEBÉS UNA BOLSA, UNA DEUDA MÁS NO SE NOTA.':MEM.bolsa==='no'?'VENDER, VENDO. PERO ESTE TE LO FÍO, NENE, QUE YO ACÁ VINE A ESPERAR LA BOLSA QUE QUEDÓ EN EL 311.':'VENDER, VENDO. PERO A VOS TE DEBO UNA BOLSA.','TOMÁ. AL DE LA PICADORA LE GUSTAN: SI LE DAS UNO, TE CAMINA ADELANTE.']}]);
     o.push(['CHAU.',()=>null]);return o},null);W.ev.dona=1}
 function guardAct(){const g=W.gd;if(g.hired)return say('VA CAMINANDO ADELANTE TUYO. CUANDO ÉL FRENE, FRENÁ VOS TAMBIÉN.',3);
   if(W.part===2&&!W.ev.tucuT)return say('ES EL GUARDA, DE CIVIL Y SIN GORRA, CON LA PICADORA COLGADA DEL CINTO. TODAVÍA NO AGARRA NADA: MIRA PARA EL SURTIDOR.',4.6);
@@ -3747,7 +3749,7 @@ const IT=[
  Object.assign({x:-50.4,z:2.4,r:2.8},mira('UN 311 FUERA DE SERVICIO. EN EL ÚLTIMO ASIENTO HAY UNO SENTADO. NO GIRA LA CABEZA.')),
  {x:-7,z:-3.5,r:2,label:'ESCUCHAR',fn:()=>{Snd.sfx('handie');say('LA GARITA ESTÁ VACÍA Y EL MATE, TIBIO. LA RADIO INSISTE: -INTERNO 47, ¿ME COPIA? INTERNO 47.',4.6)}},
  Object.assign({x:.4,z:-9,r:2.2},lee('"CHOFER: FICHE AL ENTRAR. AL SALIR, SI SALE".')),
- {x:11,z:-14.8,r:1.8,label:'MIRAR',fn:()=>{if(W.ev.fich)return say('EL RELOJ DE FICHAR. TODAS LAS TARJETAS MARCAN ENTRADA. NINGUNA, SALIDA.',4);W.ev.fich=1;PL.boletos++;Snd.sfx('pick');say('EL RELOJ DE FICHAR. TODAS LAS TARJETAS MARCAN ENTRADA. NINGUNA, SALIDA. ENTRE DOS TARJETAS QUEDÓ UN BOLETO VIEJO.',5)}},
+ {x:11,z:-14.8,r:1.8,label:'MIRAR',fn:()=>{if(W.ev.fich)return say('EN EL RELOJ DE FICHAR TODAS LAS TARJETAS MARCAN ENTRADA. SALIDA, NI UNA.',4);W.ev.fich=1;PL.boletos++;Snd.sfx('pick');say('EN EL RELOJ DE FICHAR TODAS LAS TARJETAS MARCAN ENTRADA. SALIDA, NI UNA. ENTRE DOS QUEDÓ UN BOLETO VIEJO.',5)}},
  Object.assign({x:12.7,z:-14.8,r:1.8},lee('"DÍAS SIN NOVEDAD: 0". ABAJO HAY MARCAS DE TIZA BORRADA. MUCHAS.')),
  Object.assign({x:37,z:-5,r:2.4},mira('EL LUGAR DEL INTERNO 47 ESTÁ VACÍO. LA MANCHA DE ACEITE ES VIEJA.')),
  {x:33,z:-13.3,r:2,label:()=>W.ev.tucuT&&!W.ev.c27?'CERRAR':'MIRAR',fn:cerrar(0)},{x:47,z:10.2,r:2,label:()=>W.ev.tucuT&&!W.ev.c14?'CERRAR':'MIRAR',fn:cerrar(1)},
@@ -3771,7 +3773,7 @@ const IN=[
  Object.assign({x:87.1,z:7.7,r:1.9},mira('BANDERÍN DE FIN DE VÍA. EL PARTIDO VA 0 A 0, SUSPENDIDO A LOS 47. POR ESO NO DEJAN TOCAR LA TELE.')),
  Object.assign({x:81.3,z:7.7,r:1.9},mira('FOTO DEDICADA DE LOS DEL FONDO: "GRACIAS POR EL AGUANTE". SALIERON LOS TRES DE ESPALDAS.')),
  {x:86.4,z:-2,r:1.9,label:'USAR',fn:()=>{Snd.sfx('handie');if(W.ev.base)return say('-INTERNO 47, ¿ME COPIA? NO VOLVÉS A APRETAR EL BOTÓN.',3.4);W.ev.base=1;say('LA RADIO DE CONTROL: -INTERNO 47, ¿ME COPIA? APRETÁS EL BOTÓN: -EL TUCU NO VA A CONTESTAR. -COPIADO. ¿QUIÉN CUBRE EL 47?',6.4)}},
- Object.assign({x:81,z:-7.6,r:2},mira('"OBJETOS OLVIDADOS": UN PARAGUAS, UNA DENTADURA, UN TROMBÓN, UNA CHAPA CON EL NÚMERO 52. DE TAPAS DE TUPPER, NI NOTICIAS.')),
+ Object.assign({x:81,z:-7.6,r:2},mira('EN LA CAJA DE OBJETOS OLVIDADOS HAY UN PARAGUAS, UNA DENTADURA, UN TROMBÓN Y UNA CHAPA DE CHOFER. DE TAPAS DE TUPPER, NI NOTICIAS.')),
  Object.assign({x:89.6,z:-2,r:2.2},lee('"HOY: MILANESAS", TACHADO. ABAJO: "HOY NO HAY".')),
  {x:78.8,z:-5,r:1.6,label:'SALIR',fn:exitCant}];
 const N_MICA={label:'HABLAR',fn:micaTalk},N_TUCU={label:'HABLAR',fn:tucuTalk},N_DONA={label:'HABLAR',fn:donaTalk},N_GD={label:()=>W.gd.hired?'MIRAR':PL.boletos>0?'DARLE UN BOLETO':'MIRAR',fn:guardAct},N_TUCU2={label:'HABLAR',fn:()=>say(listo()?'EL TUCU, CON EL BALDE: -ANDÁ AL PORTÓN DEL MEDIO, QUE TE ABRO.':'EL TUCU, CON EL BALDE: -¿YA CERRASTE EL 27 Y EL 14, LOS QUE TIENEN LUZ? DALE, PIBE, QUE NO DOY ABASTO.',3.6)},N_ROC={label:'ACARICIAR',fn:()=>say(W.rk.lie?'ROCCO ESTÁ DURO, CON LAS OREJAS PARA ATRÁS. NO MUEVE NI LA COLA.':'ROCCO TE MIRA. DESPUÉS MIRA PARA EL FONDO DE LA CALLE.',3)};
@@ -3791,10 +3793,10 @@ function script(dt){const p=W.part,x=PL.x,c=W.cr;W.t+=dt;
     at('m2',x>-128,()=>notify('MICA UNM','EL GALPÓN ES DERECHO POR ESA CALLE. YO ANDO CERCA.'));
     at('a2',x>-79&&!W.ev.mica,()=>notify('MICA UNM','¿NO LA VAS A SALUDAR?'));
     at('m3',x>-70,()=>notify('MAMÁ','TRAELO EN LA MANO, QUE EN LA MOCHILA SE RAYA.'));
-    at('m4',x>-58&&W.ev.mica,()=>notify('MICA UNM','AVISAME CUANDO LLEGUES.',[['¿CON QUÉ BATERÍA ME ESCRIBÍS?',()=>correo(5,'MICA UNM','CON LA TUYA.',null,()=>{PL.bat=Math.min(PL.bat,Math.max(25,PL.bat-10))})],['(AGENDARLA COMO "OTRA MICA".)',()=>{MEM.otra=1;correo(5,MU(),'LA OTRA ES ELLA.')}]]));
+    at('m4',x>-58&&W.ev.mica,()=>notify('MICA UNM','AVISAME CUANDO LLEGUES.',!W.ev.micaD?[['ME LO ACABÁS DE DECIR.',()=>correo(5,'MICA UNM','¿YO? RECIÉN TE ESCRIBO.')]]:[['¿CON QUÉ BATERÍA ME ESCRIBÍS?',()=>correo(5,'MICA UNM','CON LA TUYA.',null,()=>{PL.bat=Math.min(PL.bat,Math.max(25,PL.bat-10))})],['(AGENDARLA COMO "OTRA MICA".)',()=>{MEM.otra=1;correo(5,MU(),'LA OTRA ES ELLA.')}]]));
     at('fo',x>-21,()=>{W.fore={t:0,z:-5};W.rk.stay=5;Snd.sfx('buzz',{vol:.5});say('ROCCO SE SIENTA. EN EL PORTÓN, ALGO ALTO CRUZA DE LADO A LADO. EL FAROL SE APAGA.',5)});
     if(W.fore){const f=W.fore;f.t+=dt;f.z+=2.6*dt;uL4[6]=f.t<2.6?(Math.random()<.5?1:.15):0;if(f.z>11)W.fore.done=true}
-    if(x>1.2){setPart(2);c.on=true;c.x=58;c.z=0;c.node=12;c.next=40;W.fore=null;uL4[6]=0;say('EL GALPÓN ESTÁ LLENO DE 311 APAGADOS. AL FONDO HAY UNA VENTANA CON LUZ Y, EN EL ALFÉIZAR, UN TUPPER DADO VUELTA. LO RECONOCÉS DESDE ACÁ.',6.4);setObj('LLEGÁ A LA VENTANA CON LUZ, AL FONDO');snap(PARTES[1])}}
+    if(x>1.2){setPart(2);c.on=true;c.x=58;c.z=0;c.node=12;c.next=40;W.fore=null;uL4[6]=0;say('EL GALPÓN ESTÁ LLENO DE 311 APAGADOS. AL FONDO HAY UNA VENTANA CON LUZ Y, ATRÁS DEL VIDRIO, UN TUPPER DADO VUELTA. LO RECONOCÉS DESDE ACÁ.',6.4);setObj('LLEGÁ A LA VENTANA CON LUZ, AL FONDO');snap(PARTES[1])}}
   else if(p===2){
     at('p2',W.t>2&&x>17,()=>{c.next=Math.min(c.next,.1)});
     // el celular vibra, y lo que se mueve se nota. Se puede silenciar
@@ -3822,7 +3824,7 @@ function endUpd(dt){const E=W.end,t=stT,on=(n,tt,fn)=>{if(t>tt&&!E.e[n]){E.e[n]=
   else{E.fade=t>43?clamp((t-43)/1.2,0,1):clamp(1-(t-14.1)/1.2,0,1);
     on('d',15.4,()=>say('TU CASA. YA CLAREA.',2.4));
     on('ga',16.3,()=>Snd.sfx('gallo',{vol:1.5,pan:-.35}));on('gb',21.6,()=>Snd.sfx('gallo',{vol:.8,pan:.5}));on('gc',30.4,()=>Snd.sfx('gallo',{vol:1.1,pan:.15}));
-    on('e',18.4,()=>say('MAMÁ ABRE CON LA CADENA PUESTA. MIRA EL TUPPER, MIRA AL PERRO, VUELVE AL TUPPER. A VOS NO.',5));
+    on('e',18.4,()=>say('MAMÁ ABRE CON LA CADENA PUESTA. MIRA EL TUPPER, MIRA AL PERRO Y VUELVE AL TUPPER. A VOS NO TE MIRA.',5));
     on('f',23.4,()=>say('-¿Y LA TAPA?',2.8));
     if(t>26.6)PL.yaw+=(PI-PL.yaw)*Math.min(1,dt*2.2);
     on('g',27,()=>say('EN LA VEREDA DE ENFRENTE ESTÁ MICA. TE SALUDA CON UNA MANO Y TIENE LA OTRA VACÍA.',4.6));
@@ -4142,6 +4144,8 @@ function cruzo(){W.ev.cruzo=1;setObj('');
 function guardStep(dt){const g=W.gd,dx=g.tx-g.x,dz=g.tz-g.z,d=Math.hypot(dx,dz),sp=1.6*dt;g.mv=d>.05;if(d<=sp){g.x=g.tx;g.z=g.tz}else{g.x+=dx/d*sp;g.z+=dz/d*sp}}
 // los del fondo: detrás suyo en la calle, después de largo hasta sus bancos
 const CAM=[[41,0],[23,0],[20.5,0],[9.5,0],[5,1.4]],ASIENTO=[[-13.5,3.05],[-21.5,3.05],[-30.5,3.05]];
+// pasan por al lado: el primero por la izquierda y los otros dos por la derecha; contra una pared, todos por el lado libre. Siempre a 80 cm
+const carril=f=>PL.z+(Math.abs(PL.z)>4.6?-Math.sign(PL.z):f.i?1:-1)*.8,aparte=f=>{const x=f.x-PL.x,z=f.z-PL.z;if(f.p<4&&Math.hypot(x,z)<.8)f.z=PL.z+(z<0?-1:1)*Math.sqrt(.64-x*x)};
 function fondoStep(dt){const sc=W.sc;
   if(sc==='steps'){if(W.eco>0){W.eco-=dt;if(W.eco<=0){const vy=viewYaw();Snd.sfx('step',{k:'asfalto',vol:1.25,pan:Math.cos(vy),c:Math.sin(vy)})}}
     at('nd',PL.x<66.5,()=>notify(MU(),'NO TE DES VUELTA.'));
@@ -4157,11 +4161,11 @@ function fondoStep(dt){const sc=W.sc;
     if(PL.x<48){W.sc='pasan';W.F.forEach((f,i)=>{f.st='pasa';f.t=.6+i*.35;f.p=0});G.danger=0;
       W.paso=0;say('SE FRENAN DONDE EMPIEZA LA LUZ.',2.4)}}
   // pasan sin una palabra, solo los pasos. Se cuenta cuando el último ya quedó adelante
-  if(W.sc==='pasan'&&!W.ev.paso){W.paso=(W.paso||0)+dt;if(W.paso>12||W.F.every(f=>f.st==='sent'||f.x<PL.x-1.4)){W.ev.paso=1;say('PASARON SIN TOCARME. EL DEL TROMBÓN OLÍA A COLONIA.',4);if(!W.ev.d14&&PL.x>39)setObj('SEGUÍ HASTA LA ESTACIÓN')}}
-  for(const f of W.F){if(f.st!=='pasa')continue;if(f.t>0){f.t-=dt;f.mv=false;continue}const T=f.p<CAM.length?CAM[f.p]:ASIENTO[f.i];let tx=T[0],tz=T[1]+(f.p<4?(f.i-1)*.7:0);
-    if(f.p<2&&Math.abs(PL.x-f.x)<3)tz=PL.z+(PL.z>0?-1.5:1.5)*(f.i===1?1:f.i?1.5:.6);
+  if(W.sc==='pasan'&&!W.ev.paso){W.paso=(W.paso||0)+dt;if(W.paso>12||W.F.every(f=>f.t<=0&&(f.st==='sent'||f.x<PL.x-1.4))){W.ev.paso=1;say('PASARON SIN TOCARME. EL DEL TROMBÓN OLÍA A COLONIA.',4);if(!W.ev.d14&&PL.x>39)setObj('SEGUÍ HASTA LA ESTACIÓN')}}
+  for(const f of W.F){if(f.st!=='pasa')continue;if(f.t>0){f.t-=dt;const z=carril(f)-f.z;f.mv=f.t<.45&&Math.abs(z)>.05;if(f.t<.45)f.z+=z*Math.min(1,dt*9);aparte(f);continue}const T=f.p<CAM.length?CAM[f.p]:ASIENTO[f.i];let tx=T[0],tz=T[1]+(f.p<4?(f.i-1)*.7:0);
+    if(f.p<2&&Math.abs(PL.x-f.x)<3)tz=carril(f);
     const dx=tx-f.x,dz=tz-f.z,d=Math.hypot(dx,dz),sp=(W.ev.paso?2.4:3.9)*dt;f.mv=true;
-    f.ps=(f.ps||f.i*.24)+sp;if(f.ps>.78){f.ps=0;const ax=f.x-PL.x,az=f.z-PL.z,q=Math.hypot(ax,az)||1,vy=viewYaw();if(q<15)Snd.sfx('step',{k:f.x>22?'asfalto':'duro',vol:.95*(1-q/15),pan:(ax*Math.cos(vy)+az*Math.sin(vy))/q,c:(ax*Math.sin(vy)-az*Math.cos(vy))/q})}if(d<=sp||(f.p<CAM.length&&Math.abs(dx)<.3)){f.p++;if(f.p>CAM.length){f.st='sent';f.x=T[0];f.z=T[1];f.mv=false}}else{f.x+=dx/d*sp;f.z+=dz/d*sp}}}
+    f.ps=(f.ps||f.i*.24)+sp;if(f.ps>.78){f.ps=0;const ax=f.x-PL.x,az=f.z-PL.z,q=Math.hypot(ax,az)||1,vy=viewYaw();if(q<15)Snd.sfx('step',{k:f.x>22?'asfalto':'duro',vol:.95*(1-q/15),pan:(ax*Math.cos(vy)+az*Math.sin(vy))/q,c:(ax*Math.sin(vy)-az*Math.cos(vy))/q})}if(d<=sp||(f.p<CAM.length&&Math.abs(dx)<.3)){f.p++;if(f.p>CAM.length){f.st='sent';f.x=T[0];f.z=T[1];f.mv=false}}else{f.x+=dx/d*sp;f.z+=dz/d*sp;aparte(f)}}}
 function susto(){W.sc='retro';W.rt=0;W.away=0;W.gap=1.25;W.gx=PL.x+1.25;W.lock=false;W.turn=null;PL.yaw=PI/2;PL.look=0;PL.pitch=0;W.F.forEach((f,i)=>{f.st='tras';f.x=PL.x+1.25+(i===1?0:.28);f.z=PL.z+(i-1)*.62});
   Snd.sfx('sting');shake=.7;notes=[];capQ.length=0;setObj('');snap('LA CALLE');ya('NO LES SAQUES LA VISTA. CAMINÁ PARA ATRÁS (S), HASTA LA LUZ.',6)}
 
@@ -4216,14 +4220,14 @@ function gestos(dt){
     if(!b.hecho){if(W.eyes>.8){b.c+=dt;if(Math.floor(b.c/.42)!==Math.floor((b.c-dt)/.42))Snd.sfx('coin');if(b.c>=3.6){b.hecho=1;Snd.sfx('pick')}}
       else{if(b.c>.4)Snd.sfx('ui');b.c=0;at('hdo',b.t>10,()=>setObj('CERRÁ LOS OJOS: MANTENÉ ESPACIO HASTA QUE TERMINE'))}}
     else if(W.eyes<.3&&!W.ev.dona){W.ev.dona=1;W.ev.hdo=1;W.bolsa=true;pagar();W.off.hall=W.t;setObj('');
-      say(MEM.bolsa==='q'?'ABRO LOS OJOS Y TENGO UNA BOLSA EN LA RODILLA. ES LA DEL 311, YA VACÍA. UN TUPPER AGUANTA.':'ABRO LOS OJOS Y TENGO UNA BOLSA EN LA RODILLA. ES LA QUE ME DEBÍA, Y UN TUPPER AGUANTA.',5.4);luego(6,'ELLA YA SE DURMIÓ, ESTA VEZ DE VERDAD. SE APAGAN LOS TUBOS DEL HALL.',4.6);deudas()}}
+      say(MEM.bolsa==='q'?'ABRO LOS OJOS Y TENGO UNA BOLSA EN LA RODILLA. ES LA DEL 311, YA VACÍA. UN TUPPER AGUANTA.':MEM.bolsa==='no'?'ABRO LOS OJOS Y TENGO UNA BOLSA EN LA RODILLA. ES LA QUE DABA VUELTAS EN EL 311, QUE AL FINAL PASÓ. UN TUPPER AGUANTA.':'ABRO LOS OJOS Y TENGO UNA BOLSA EN LA RODILLA. ES LA QUE ME DEBÍA, Y UN TUPPER AGUANTA.',5.4);luego(6,'ELLA YA SE DURMIÓ, ESTA VEZ DE VERDAD. SE APAGAN LOS TUBOS DEL HALL.',4.6);deudas()}}
   const g=W.gw;if(g){g.t+=dt;at('hgw',g.t>10,()=>setObj('SENTATE EN EL ÚLTIMO BANCO: AL QUE ESTÁ PARADO NO LE PICA'));
     g.f-=dt;if(g.f<=0){g.f=rnd(2.6,4.2);g.p=.5}if(g.p>0)g.p-=dt;if(g.f<0.6)Snd.sfx('buzz',{vol:.25})}}
 
 // ---------- hablar, leer, devolver
 const lee=t=>({label:'LEER',text:t}),mira=t=>({label:'MIRAR',text:t});
 function figura(){if(W.tapa||W.g47)return;
-  if(!W.chapa){W.ev.pedida=1;setObj('LE FALTA LA CHAPA. BUSCALA EN LA CANTINA, AL FONDO');return say('EN LA CANTINA HABÍA UNA CAJA DE OBJETOS OLVIDADOS. ANOCHE LA VI DE PASO, PORQUE NO ESTABA PARA ANDAR REVISANDO.',5)}
+  if(!W.chapa){W.ev.pedida=1;setObj('LE FALTA LA CHAPA. BUSCALA EN LA CANTINA, AL FONDO');return say('LE PIDO LA TAPA Y NO LA SUELTA. EN EL PECHO LE FALTA LA CHAPA. EN LA CANTINA HABÍA UNA CAJA DE OBJETOS OLVIDADOS.',5)}
   W.g47={t:0,k:0};W.quieto=0;Snd.sfx('buzz',{vol:.6})}
 function tucu(){if(W.ev.tucu)return say('EL 38 ESTÁ APAGADO, CON EL TUCU AL VOLANTE.',3);
   if(!W.chapa&&!W.tapa)return say('EL TUCU ESTÁ AL VOLANTE DEL 38, CON LA CAMISA SECA. LAS LLAVES SON DE ÉL, PERO TODAVÍA LAS NECESITO PARA ENTRAR A LA CANTINA.',5.4);
@@ -4241,7 +4245,7 @@ function pibe(){if(W.ev.pibe2)return say('TIENE LOS OJOS ABIERTOS Y NO ME ESCUCH
       luego(6.2,'YO ESCUCHO CUMBIA ARRIBA DEL 311 NOMÁS. EN CASA NO SE PUEDE, PORQUE MI VIEJA CANTA ENCIMA.',5);deudas()}})}
 function dona(){if(W.ev.dona)return say('DUERME CON LA BOCA ABIERTA. EN EL COMEDOR DE CUARTEL V HAY UNA QUE DUERME ASÍ, SENTADA, TODOS LOS MARTES.',5);
   mirarA(10.7,8.4,1);openDlg('LA SEÑORA DE LA BOLSA',[W.gdo?'SENTATE, NENE. Y NO MIRES.':'(ABRE UN OJO.) AH, SOS VOS. TE ESTABA GUARDANDO EL LUGAR.'],()=>{const o=[];
-    o.push(['VENGO A PAGARLE LO QUE ME FIÓ.',()=>{if(!W.gdo)W.gdo={t:0,c:0,hecho:0};dlg.close=true;return['BUENO, SENTATE ACÁ AL LADO, NENE.','Y NO MIRES, QUE LA PLATA SE CUENTA A OSCURAS.']}]);
+    o.push(['VENGO A ARREGLAR CUENTAS, DOÑA.',()=>{if(!W.gdo)W.gdo={t:0,c:0,hecho:0};dlg.close=true;return['BUENO, SENTATE ACÁ AL LADO, NENE.','Y NO MIRES, QUE LA PLATA SE CUENTA A OSCURAS.']}]);
     o.push(['¿QUÉ LUGAR?',()=>['EL ÚLTIMO BANCO DEL ANDÉN.','PERO NO TE VAYAS A SENTAR TODAVÍA, NENE.']]);
     o.push(['CHAU.',()=>null]);return o},()=>{})}
 function deudas(){W.gu=W.ev.pibe2&&W.ev.dona?'EL ANDÉN':'LA DÁRSENA 14';if(W.ev.pibe2&&W.ev.dona)luego(11.5,'TE QUEDA EL GUARDA, EN LA PUNTA DEL ANDÉN',0,'>')}
@@ -4328,9 +4332,9 @@ function script(dt){W.t+=dt;const x=PL.x;cola(dt);if(W.gu&&!W.lock&&!W.seat&&!W.
     if(W.sc==='pre'&&x<70){W.sc='steps';Snd.sfx('growl',{vol:.5});ya('ROCCO SE ECHA. POR CADA PASO MÍO SUENA OTRO ATRÁS, CON MIS ZAPATOS.')}
     at('m2',x<26&&W.sc==='pasan',()=>notify('MAMÁ','TE LLAMO Y NO DA TONO. LA LLAVE TE LA DEJÉ DONDE SIEMPRE.',NS('ESTOY EN LA ESTACIÓN, MA.'),true));
     at('d14',x<37&&W.sc==='pasan',()=>{setObj('DEVOLVÉ LO QUE DEBÉS');W.gu='LA DÁRSENA 14'});
-    at('d14b',x<33&&W.ev.paso&&!cap,()=>say('LA DÁRSENA 14. DE ACÁ SALGO TODOS LOS DÍAS.',3.4));
+    at('d14b',x<33&&x>24&&W.ev.paso&&!cap,()=>say('LA DÁRSENA 14. DE ACÁ SALGO TODOS LOS DÍAS.',3.4));
     at('m3',x<13&&!W.fin&&!W.gw,()=>notify('MAMÁ','TU HERMANA DEJÓ LA BICI EN EL PASILLO. NO TE LA LLEVES PUESTA.'));
-    at('and',x<6&&!W.fin,()=>say('LOS BANCOS DEL ANDÉN TIENEN LA PINTURA DESCASCARADA Y EN LA PUNTA ESTÁ EL GUARDA. EL RELOJ DICE 00:47. EL SEGUNDERO SE MUEVE, PERO LA HORA NO.'));
+    at('and',x<6&&!W.fin,()=>say('LOS BANCOS DEL ANDÉN TIENEN LA PINTURA DESCASCARADA. EN LA PUNTA, AL LADO DEL ÚLTIMO, ESTÁ EL GUARDA.'));
     at('m4',x<-26&&!W.fin&&!W.gw,()=>notify('MAMÁ','LA ABUELA PREGUNTA SI CENASTE. LE DIJE QUE SÍ.'));
     // mientras decide: su voz y mamá, alternados y lentos
     if(W.dw>=0){W.dw+=dt;at('w1',W.dw>10,()=>say('EL VAGÓN ESTÁ VACÍO. JUSTO HOY HABÍA ASIENTO DEL LADO DE LA VENTANILLA.',4.6));
@@ -4472,9 +4476,9 @@ function render5(){const E=W.end,T=W.tr,M=W.zone==='M',f=W.fin,sh=shake>0?shake*
   const pc=clamp((54-PL.x)/5,0,1);
   for(const q of W.F){if(q.st==='off'||vacio)continue;const n='f'+(q.i+1);
     if(q.st==='sent'){if(uM[6+q.i]<.3)sombra('s_'+n+'_c',q.x,q.z,1,1.36,0,fijo?1.5:1);else spr(REG['s_'+n+'_c'],q.x,0,q.z,1,1.36,pers(q.x,2.4))}
-    else{const comun=q.st==='pasa'||((Math.sin(gt*23+q.i*2.1)*.5+.5)<pc);spr(anda('p_'+n+(comun?'_c':''),q.mv,q.i),q.x,0,q.z,.765,1.72,q.st==='tras'?[.5,.52,.58]:pers(q.x,q.z))}
+    else{const comun=q.st==='pasa'||((Math.sin(gt*23+q.i*2.1)*.5+.5)<pc);spr(anda('p_'+n+(comun?'_c':'')+(q.st==='pasa'&&q.x<PL.x?'_b':''),q.mv,q.i),q.x,0,q.z,.765,1.72,q.st==='tras'?[.5,.52,.58]:pers(q.x,q.z))}
     // el del trombón ya pasó a buscarlo por la cantina
-    if(q.i===2&&q.st!=='tras'&&!(q.st==='sent'&&uM[8]<.3)){const s=q.st==='sent',c=pers(q.x,q.z),k=s?.7:.12;bill(REG.trombon,q.x+camRX*k-camO.f[0]*.08,s?.47:.72,q.z+camRZ*k-camO.f[2]*.08,.8,.31,[c[0]*1.3+.05,c[1]*1.3+.05,c[2]*1.3+.04])}}
+    if(q.i===2&&q.st!=='tras'&&!(q.st==='sent'&&uM[8]<.3)){const s=q.st==='sent',c=pers(q.x,q.z),k=s?.7:.12;bill(REG.trombon,s?q.x+.78:q.x+camRX*k-camO.f[0]*.08,s?.36:.72,s?3.22:q.z+camRZ*k-camO.f[2]*.08,.8,.31,[c[0]*1.3+.05,c[1]*1.3+.05,c[2]*1.3+.04])}}
   // los demás: aparecen debajo de cada tubo que se apaga
   if(!vacio)for(let i=0;i<W.rev;i++){const m=fijo?1.5*(f.ph===1&&i===W.rev-1?1+1.4*clamp(1-(f.t-CLAC_T0-i*CLAC_DT)/1.2,0,1):1):1;for(const a of CLAC[i])sombra(a[0],a[1],a[2],a[3],a[4],a[5],m)}
   if(ex<12){const m=W.mica;if(!(T.st==='ido')&&!(E&&E.k==='B'&&E.e.pz))bill(REG[m.arm?'p_mica_s':'p_mica'],MICA[0],0,MICA[1],.765,1.72,dim(la(-22,1.2,-9.6),m.on?1.15:.8))}
@@ -4504,7 +4508,7 @@ function render5(){const E=W.end,T=W.tr,M=W.zone==='M',f=W.fin,sh=shake>0?shake*
 // ---------- capa 2D
 function hud5(){const bl=(gt*5|0)&1,cx=VW/2-30;
   // lo que debe: se tacha a medida que lo devuelve
-  const D=W.zone==='G'?[['LLAVES',W.ev.tucu],['CHAPA',W.tapa,W.ev.pedida||W.chapa]]:W.ev.d14&&!W.fin?[['CARGADOR',W.ev.pibe2],['LO FIADO',W.ev.dona],['BOLETOS',!!W.gw]]:[];let x=8;const y=objT>0&&objective?20:8;
+  const D=W.zone==='G'?[['LLAVES',W.ev.tucu],['CHAPA',W.tapa,W.ev.pedida||W.chapa]]:W.ev.d14&&!W.fin?[['CARGADOR',W.ev.pibe2],['LA CUENTA',W.ev.dona],['BOLETOS',!!W.gw]]:[];let x=8;const y=objT>0&&objective?20:8;
   if(D.length){text(H,'DEBÉS',x,y,C_DIM,{outline:true});x+=textW('DEBÉS')+8}for(const[s,ok,vis]of D){if(vis===false||vis===0)continue;text(H,s,x,y,ok?'#4a5266':C_TXT,{outline:true});if(ok)R(H,x-1,y+3,textW(s)+2,1,C_DIM);x+=textW(s)+9}
   let ix=6;const icon=(reg,s)=>{H.drawImage(reg.c,ix,VH-22);if(s)text(H,s,ix+18,VH-17,C_AMB,{outline:true});ix+=s?24+textW(s):20};
   if(W.zone==='G'&&!W.ev.tucu)icon(REG.llave);if(W.chapa)icon(REG.i_chapa);if(W.tapa)icon(REG.i_tapa);if(W.zone==='M'&&!W.ev.pibe)icon(REG.i_carg);if(W.bolsa)icon(REG.i_bolsa);

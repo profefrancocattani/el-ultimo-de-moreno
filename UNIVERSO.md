@@ -46,12 +46,12 @@ Lo que hacés queda en `MEM`, viaja de un nivel al otro y se guarda con cada tra
 | Dato | Qué pasó | Dónde vuelve |
 |---|---|---|
 | `ma1` | N1: a Mamá le dijiste la verdad (`v`) o que ya habías salido (`m`). | Mensajes de Mamá en N1, N2 y N3. |
-| `mi` | Qué le contestaste a Mica (N1 a N3): `a` a `f`, una letra por respuesta. `1` en partidas viejas. | N4: ella tiene el celular sin batería desde las ocho, y le repetís lo último que te contestó la otra (`MICA_DIJO`). |
+| `mi` | Qué le contestaste a Mica (N1 a N3): `a` a `f`, una letra por respuesta. Se anota cuando llega la respuesta de ella. `1` en partidas viejas. | N4: ella tiene el celular sin batería desde las ocho, y le repetís lo último que te contestó la otra (`MICA_DIJO`). |
 | `otra` | N4: agendaste a la que escribe como "Otra Mica". | Cambia el remitente en N4 y N5 (`MU()`). |
 | `tup` | N2: sacaste el tupper y viajó en el asiento de al lado. | Se va en la luneta del 311. N3: "Quedó en el 311. Sin una raya." |
 | `grito` | N3: le gritaste al de tu mochila que no corriera. | Corre igual. Vuelve en la vuelta 1 del tren y en el final del banco. |
 | `carg` | N2: el pibe te prestó el cargador, o no. | N3: te lo reclama igual, con otra frase. |
-| `bolsa` | N2: devolviste la bolsa (`dev`), te la quedaste (`q`) o siguió viaje (`no`). | N3: la linterna va de regalo si la devolviste. N4 y N5: de qué deuda habla la señora. |
+| `bolsa` | N2: devolviste la bolsa (`dev`), te la quedaste (`q`) o siguió viaje (`no`). | N3: la linterna va de regalo si la devolviste. N4 y N5: de qué deuda habla la señora, o si la bolsa sigue dando vueltas en el 311. |
 | `perd` | N3: le pediste perdón por la bolsa y te la perdonó. | N4: ya no te la cobra. |
 | `gd` | N4: el guarda caminó adelante por un boleto. | N5: cuando abre el galpón. |
 
