@@ -1,77 +1,215 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>El Último de Moreno</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=IBM+Plex+Sans+Condensed:wght@400;600&display=swap">
+<meta name="description" content="Juego de terror y humor seco en el conurbano bonaerense. Son las 00:47, el último tren a Once ya se fue y queda La Perlita. Diez minutos a pie. Alguien más salió de la estación atrás tuyo.">
+<meta name="theme-color" content="#0a0c16">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_AR">
+<meta property="og:title" content="El Último de Moreno">
+<meta property="og:description" content="Son las 00:47, el último tren a Once ya se fue y queda La Perlita. Diez minutos a pie. Alguien más salió de la estación atrás tuyo. Se juega en el navegador.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Cpath fill='%23e6e9ee' d='M1 2h14v12H1z'/%3E%3Cpath fill='%230e1014' d='M2 3h12v3H2zM2 13h12v2H2z'/%3E%3Cpath fill='%23ffb347' d='M4 4h2v1H4zM7 4h2v1H7zM10 4h2v1h-2z'/%3E%3Cpath fill='%235e8d86' d='M3 7h10v3H3z'/%3E%3Cpath fill='%2356a6d6' d='M1 11h14v1H1z'/%3E%3C/svg%3E">
 <style>
-/* Un cartel de estación arriba, la pantalla al centro, la ficha del viaje abajo. Un solo mundo visual: andén de madrugada. */
+/* La página es la pared de una estación de barrio: arriba la mitad crema y la mitad celeste con el juego enmarcado,
+   abajo el paredón de ladrillo con los afiches. Las tramas (--t-*) las pinta el juego con sus propias texturas. */
 :root{
   color-scheme:dark;
-  --noche:#07080f; --anden:#11141f; --riel:#262c40; --papel:#e6e9ee; --niebla:#8b93a8;
-  --celeste:#56a6d6; --sodio:#ffb347; --alarma:#d6344a;
+  --noche:#07080f; --anden:#11141f; --riel:#3a4364; --papel:#e6e9ee; --niebla:#aab2c6;
+  --celeste:#56a6d6; --sodio:#ffb347; --alarma:#d6344a; --oro:#e0ae3a; --fondo:#1c2b58;
   --f-cartel:'Big Shoulders Display','Arial Narrow','Haettenschweiler',Impact,sans-serif;
   --f-texto:'IBM Plex Sans Condensed','Arial Narrow','Segoe UI',system-ui,sans-serif;
+  --b:14px; --w:900px;
 }
-*{box-sizing:border-box}
-body{background:var(--noche);color:var(--papel);font-family:var(--f-texto);font-size:17px;line-height:1.5;padding-inline:16px;padding-block:20px 44px}
-.wrap{max-width:1180px;margin-inline:auto;display:flex;flex-direction:column;gap:18px}
-.cab{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px}
-h1{font-family:var(--f-cartel);font-weight:900;font-size:clamp(1.9rem,5vw,3rem);line-height:1;margin:0;color:#fff;background:var(--celeste);border:3px solid #f0f4f6;padding:.18em .5em .12em;letter-spacing:.06em;text-transform:uppercase;text-wrap:balance}
-.sub{margin:0;color:var(--sodio);text-transform:uppercase;letter-spacing:.14em;font-size:.82rem;font-weight:600}
-.stage{position:relative;align-self:center;max-width:100%;background:#000;border:2px solid var(--riel);box-shadow:0 0 0 6px #000,0 0 0 8px var(--riel);display:flex;flex-direction:column;align-items:center;justify-content:center}
-.screen{position:relative;width:100%;max-width:100%;aspect-ratio:384/240}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{background:var(--noche);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;color:var(--papel);font-family:var(--f-texto);font-size:17px;line-height:1.5}
+.simbolos{position:absolute;width:0;height:0;overflow:hidden}
+/* ---------- la pared pintada */
+.pared{position:relative;isolation:isolate;overflow:hidden;padding:10px max(16px,env(safe-area-inset-right,0px)) 34px max(16px,env(safe-area-inset-left,0px));padding-top:calc(10px + env(safe-area-inset-top,0px));border-bottom:10px solid #b98f1f;box-shadow:0 0 0 0 #000}
+.pared::before,.pared::after{content:"";position:absolute;left:0;right:0;z-index:-2}
+.pared::before{top:0;height:58%;background:#d6cdb0 var(--t-crema,none)}
+.pared::after{top:58%;bottom:0;background:#5fa6cc var(--t-celeste,none);border-top:8px solid #f0ece0;box-shadow:inset 0 -22px 0 #2f4a5c}
+.noche{position:absolute;inset:0;z-index:-1;background:radial-gradient(70% 60% at 50% 0,rgba(255,170,60,.2),rgba(255,170,60,0)),radial-gradient(90% 85% at 50% 36%,rgba(7,9,20,.3) 40%,rgba(7,9,20,.8) 100%)}
+.frente{position:relative;width:calc(var(--w) + 2*var(--b));max-width:100%;margin-inline:auto;display:grid;grid-template-columns:1fr auto 1fr;grid-template-areas:"son tit pan" "mar mar mar" "pis pis pis" "rec rec rec";gap:12px 14px;align-items:center}
+.titulo{grid-area:tit;display:flex;align-items:center;justify-content:center;gap:8px;min-width:0}
+.titulo svg{width:112px;height:43px;flex:none}
+.titulo svg:first-child{transform:scaleX(-1)}
+h1{font-family:var(--f-cartel);font-weight:900;font-size:clamp(1.55rem,4.4vw,2.05rem);line-height:1;margin:0;color:#fff;background:#24698f;border:3px solid #f0f4f6;outline:3px solid #0b0d1c;padding:.16em .5em .1em;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+/* ---------- el marco */
+.marco{grid-area:mar;position:relative;justify-self:center;padding:var(--b);background:var(--fondo);box-shadow:0 0 0 3px #0b0d1c,inset 0 0 0 3px var(--oro),inset 0 0 0 5px #96551c,inset 0 0 0 8px var(--fondo),inset 0 0 0 9px #c8322a,0 12px 0 3px rgba(5,6,12,.5);max-width:100%}
+.marco>svg{position:absolute;pointer-events:none;overflow:visible}
+.esq{width:112px;height:112px;top:-21px;left:-21px}
+.esq.d{left:auto;right:-21px;transform:scaleX(-1)}
+.esq.a{top:auto;bottom:-21px;transform:scaleY(-1)}
+.esq.d.a{transform:scale(-1,-1)}
+.lado{width:76px;height:320px;top:50%;margin-top:-160px;right:calc(100% - 12px)}
+.lado.d{right:auto;left:calc(100% - 12px);transform:scaleX(-1)}
+.sin-lados .lado{display:none}
+.stage{position:relative;z-index:1;max-width:100%;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.screen{position:relative;width:var(--w);max-width:100%;aspect-ratio:384/240}
 .screen canvas{position:absolute;inset:0;width:100%;height:100%;display:block;image-rendering:crisp-edges;image-rendering:pixelated;touch-action:none;outline:none}
 #hud{cursor:crosshair}
-#hud:focus-visible{box-shadow:0 0 0 2px var(--sodio)}
-.stage:fullscreen{width:100vw;height:100vh;border:0;box-shadow:none}
-.bar{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}
-.bar button{font:inherit;font-size:.95rem;font-weight:600;color:var(--papel);background:var(--anden);border:2px solid var(--riel);padding:6px 12px;cursor:pointer;display:inline-flex;gap:8px;align-items:center}
-.bar button:hover{border-color:var(--sodio)}
-.bar button:focus-visible{outline:2px solid var(--sodio);outline-offset:2px}
-.hint{color:var(--niebla);font-size:.92rem}
-kbd{font-family:var(--f-texto);font-weight:600;font-size:.85em;color:var(--noche);background:var(--papel);border-bottom:3px solid var(--niebla);padding:1px 7px;white-space:nowrap}
-.ficha{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:22px 30px;border-top:2px solid var(--riel);padding-top:20px}
-@media(min-width:1000px){.ficha{grid-template-columns:repeat(2,1fr)}.ficha>.ultimo{grid-column:1/-1}.ficha>.ultimo .reglas{display:grid;grid-template-columns:repeat(2,1fr);gap:9px 30px}}
-.ficha>div{min-width:0}
-h2{font-family:var(--f-cartel);font-weight:700;font-size:1.5rem;letter-spacing:.08em;text-transform:uppercase;color:var(--celeste);margin:0 0 8px}
-.ficha p{margin:0 0 10px;max-width:60ch}
-.teclas{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;margin:0;align-items:baseline}
-.teclas dt{display:flex;flex-wrap:wrap;gap:4px}
-.teclas dd{margin:0}
+#hud:focus-visible{box-shadow:0 0 0 3px var(--sodio)}
+.jugando #hud:focus-visible{box-shadow:none}
+.stage:fullscreen{width:100vw;height:100vh;max-width:none}
+.stage:-webkit-full-screen{width:100vw;height:100vh;max-width:none}
+/* ---------- botones y ayuda */
+.bar{display:contents}
+.bar button{font:inherit;font-size:.95rem;font-weight:600;line-height:1.2;color:var(--papel);background:var(--anden);border:2px solid var(--oro);outline:3px solid #0b0d1c;min-height:44px;padding:6px 14px;cursor:pointer;display:inline-flex;gap:8px;align-items:center;justify-content:center;touch-action:manipulation}
+.bar button:hover{background:#26304f}
+.bar button:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 2px #0b0d1c}
+#bSnd{grid-area:son;justify-self:start}
+#bFull{grid-area:pan;justify-self:end}
+@media(min-width:1000px){.bar button{white-space:nowrap}}
+@media(min-width:1300px){.titulo svg{width:84px}#bSnd{margin-left:78px}#bFull{margin-right:78px}}
+@media(min-width:1600px){.titulo svg{width:112px}#bSnd{margin-left:96px}#bFull{margin-right:96px}}
+.hint{grid-area:pis;justify-self:center;color:var(--papel);background:rgba(9,11,22,.86);padding:6px 14px;font-size:.95rem;text-align:center;text-wrap:balance}
+.dedo{display:none}
+.tactil .dedo{display:inline}.tactil .raton{display:none}
+kbd{font-family:var(--f-texto);font-weight:600;font-size:.85em;color:#0b0d1c;background:#e6e9ee;border:1px solid #8b93a8;border-bottom-width:3px;padding:1px 7px;white-space:nowrap}
+/* ---------- el recorrido: los cinco niveles, como el cartel de arriba de las puertas */
+.recorrido{grid-area:rec;justify-self:stretch;list-style:none;margin:2px 0 0;padding:14px 18px 12px;display:grid;grid-template-columns:repeat(5,1fr);background:#f0f4f6;color:#15181f;border:3px solid #24698f;outline:3px solid #0b0d1c;position:relative}
+.recorrido li{position:relative;padding-top:26px;text-align:center;line-height:1.15;font-weight:600}
+.recorrido li::before{content:"";position:absolute;top:7px;left:0;right:0;height:6px;background:#24698f}
+.recorrido li:first-child::before{left:50%}.recorrido li:last-child::before{right:50%}
+.recorrido li::after{content:"";position:absolute;top:1px;left:calc(50% - 9px);width:18px;height:18px;border-radius:50%;background:#f0f4f6;border:5px solid #24698f}
+.recorrido li:last-child::after{background:#b0241f;border-color:#b0241f}
+.recorrido span{display:block;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:#1f5a7c}
+/* ---------- controles para el dedo */
+.touch{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;background:var(--anden);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none}
+.pad{width:132px;height:132px;border-radius:50%;border:3px solid var(--oro);background:var(--noche);display:flex;align-items:center;justify-content:center;touch-action:none;flex:none}
+.pad i{width:52px;height:52px;border-radius:50%;background:var(--niebla);display:block;pointer-events:none}
+.tb{display:grid;grid-template-columns:66px 80px;gap:8px 10px;align-items:center;justify-items:center}
+.tb button{font:inherit;font-weight:600;font-size:.82rem;line-height:1;color:#0b0d1c;border:0;border-radius:50%;width:64px;height:64px;padding:0;touch-action:none}
+.tb button:focus-visible{outline:3px solid #fff}
+#tUse{background:var(--sodio);width:80px;height:80px} #tLuz{background:var(--papel)} #tBack{background:var(--celeste)} #tSit{background:#a8dc8a}
+/* ---------- el paredón */
+.afiches{position:relative;padding:30px max(16px,env(safe-area-inset-right,0px)) 64px max(16px,env(safe-area-inset-left,0px));padding-bottom:calc(64px + env(safe-area-inset-bottom,0px));background:linear-gradient(rgba(9,8,16,.7),rgba(9,8,16,.6) 50%,rgba(9,8,16,.78)),#73342c var(--t-ladrillo,none);overflow:hidden}
+.prohibido{width:fit-content;max-width:100%;margin:0 auto 30px;padding:8px 26px 6px;background:#d9d5c6;color:#1a1a1e;font-family:var(--f-cartel);font-weight:900;font-size:clamp(1.6rem,6vw,2.7rem);line-height:1;letter-spacing:.07em;text-transform:uppercase;text-align:center;clip-path:polygon(1% 8%,6% 0,31% 5%,58% 0,83% 4%,99% 0,100% 34%,99% 71%,100% 96%,71% 100%,44% 95%,17% 100%,0 94%,1% 58%)}
+.prohibido small{display:block;font-size:.5em;font-weight:700;letter-spacing:.12em;margin-top:.15em;color:#9c1c18}
+.ficha{max-width:1180px;margin-inline:auto;columns:2 430px;column-gap:36px}
+.af{--p:#e8e2c8;--t:#1c1a18;--a:#9c1c18;--g:.45deg;position:relative;isolation:isolate;break-inside:avoid;margin:0 0 36px;padding:22px 26px 26px;color:var(--t)}
+.af::before,.af::after{content:"";position:absolute;transform:rotate(var(--g))}
+.af::before{inset:0;z-index:-1;background:var(--p) var(--t-papel,none);clip-path:polygon(0 .6%,9% 0,24% .5%,41% 0,63% .6%,82% 0,100% .4%,99.6% 17%,100% 38%,99.4% 61%,100% 83%,99.5% 99.6%,78% 100%,59% 99.3%,37% 100%,16% 99.4%,0 100%,.5% 77%,0 52%,.6% 29%)}
+.af::after{inset:7px -6px -8px 7px;z-index:-2;background:rgba(4,4,10,.55)}
+.arte{display:block;width:100%;height:auto;margin:0 0 16px;image-rendering:crisp-edges;image-rendering:pixelated}
+h2{font-family:var(--f-cartel);font-weight:900;font-size:1.75rem;line-height:1.05;letter-spacing:.05em;text-transform:uppercase;color:var(--a);margin:0 0 10px;text-wrap:balance}
+.af p{margin:0 0 10px}
+.voz{font-family:var(--f-cartel);font-weight:700;font-size:1.35rem;line-height:1.15;letter-spacing:.03em;text-wrap:balance}
+.af .voz{margin:0 0 16px}
 .reglas{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
-.reglas b{color:var(--sodio);font-weight:600}
-.nota{color:var(--niebla);font-size:.92rem}
-.touch{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 14px;background:var(--anden);user-select:none;-webkit-user-select:none;touch-action:none}
-.pad{width:120px;height:120px;border-radius:50%;border:2px solid var(--riel);background:var(--noche);display:flex;align-items:center;justify-content:center;touch-action:none;flex:none}
-.pad i{width:48px;height:48px;border-radius:50%;background:var(--niebla);display:block;pointer-events:none}
-.tb{display:grid;grid-template-columns:auto auto;gap:8px;align-items:center}
-.tb button{font:inherit;font-weight:600;font-size:.8rem;color:var(--noche);border:0;border-radius:50%;width:62px;height:62px;touch-action:none}
-#tUse{background:var(--sodio);grid-row:span 2;width:74px;height:74px} #tLuz{background:var(--papel)} #tBack{background:var(--celeste)}
-@media (pointer:coarse) and (orientation:landscape){.touch{position:absolute;left:0;right:0;bottom:0;background:none;opacity:.6}}
+.reglas b{color:var(--a);font-weight:600}
+.teclas{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;margin:0;align-items:baseline}
+.teclas dt{display:flex;flex-wrap:wrap;gap:4px;font-weight:600}
+.teclas dd{margin:0}
+.tactil .cel{order:-1}
+.nota{font-size:.95rem}
+/* cada afiche con su imprenta */
+.af-est{--p:#f0f4f6;--t:#15181f;--a:#1f5a7c;--g:0deg;border:4px solid #24698f;padding-top:18px}
+.af-est::before{clip-path:none}
+.af-fm{--p:#1a1028;--t:#f3ecfa;--a:#ffe14a;--g:-.5deg}
+.af-fm .nota{color:#8fd6ff}
+/* los de fondo oscuro muestran el papel en el borde */
+.af-fm::after,.af-fondo::after,.af-fin::after{inset:-4px -5px -6px -4px;background:#b9b09c;transform:rotate(calc(var(--g)*.6));clip-path:polygon(0 1%,13% 0,31% .6%,52% 0,71% .5%,88% 0,100% .5%,99.7% 23%,100% 46%,99.6% 70%,100% 99%,83% 100%,61% 99.5%,40% 100%,19% 99.5%,.4% 100%,0 81%,.5% 55%,0 31%)}
+.af-chata{--p:#c49a62;--t:#1f150b;--a:#680f0b;--g:.6deg}
+.af-chata .arte{width:78%;margin-inline:auto}
+.af-chata .voz{text-transform:uppercase}
+.af-fondo{--p:#15101c;--t:#f1ebf3;--a:#ffe14a;--g:-.4deg}
+.af-tito{--p:#dcd8c9;--t:#1b1b20;--a:#a01d18;--g:.35deg}
+.af-tito h2,.af-tito .voz{color:#234a8c}
+.af-fin{--p:#1d5679;--t:#fff;--a:#ffe14a;--g:-.55deg}
+.af-santa{--p:#f4f1e6;--t:#1c1a18;--a:#8a3310;--g:.25deg;column-span:all;margin:36px 0 0;display:grid;grid-template-columns:minmax(150px,230px) 1fr;gap:0 30px;border:0;padding:26px 30px 30px}
+.af-santa .arte{margin:0;grid-row:1/span 3}
+.af-santa .voz{color:#24598a}
+.af-santa .reglas{display:grid;grid-template-columns:repeat(2,1fr);gap:9px 30px;align-content:start}
+/* ---------- celular parado: el juego de borde a borde */
+@media(max-width:700px){
+  :root{--b:3px}
+  .pared{padding-inline:0;padding-top:calc(8px + env(safe-area-inset-top,0px));padding-bottom:36px}
+  .frente{grid-template-columns:1fr 1fr;grid-template-areas:"tit tit" "mar mar" "son pan" "pis pis" "rec rec";gap:10px}
+  .marco{box-shadow:0 0 0 1px #0b0d1c,inset 0 0 0 2px var(--oro)}
+  .marco>svg{display:none}
+  .titulo svg{width:56px;height:22px}
+  .bar button{justify-self:stretch;margin-inline:12px 0}#bFull{margin-inline:0 12px}
+  .hint,.recorrido{margin-inline:12px}
+  .recorrido{grid-template-columns:1fr;padding:12px 16px}
+  .recorrido li{text-align:left;padding:7px 0 7px 34px;display:flex;gap:10px;align-items:baseline}
+  .recorrido li::before,.recorrido li:first-child::before,.recorrido li:last-child::before{left:6px;right:auto;top:0;bottom:0;width:6px;height:auto}
+  .recorrido li:first-child::before{top:50%}.recorrido li:last-child::before{bottom:50%}
+  .recorrido li::after{left:0;top:calc(50% - 9px)}
+  .recorrido span{min-width:4.6em}
+  .afiches{padding-inline:12px}
+  .af{padding:18px 18px 22px;margin-bottom:28px}
+  .af-santa{grid-template-columns:1fr}
+  .af-santa .arte{width:62%;margin:0 auto 16px;grid-row:auto}
+  .af-santa .reglas{grid-template-columns:1fr}
+}
+/* ---------- celular acostado: el juego ocupa toda la altura y los controles van a los costados */
+.acostado .pared{padding:0 0 30px}
+.acostado .frente{width:100%;grid-template-columns:1fr;grid-template-areas:"mar" "tit" "pis" "rec";gap:0 0}
+.acostado .marco{width:100%;padding:0;box-shadow:none;background:#05060c}
+.acostado .marco>svg{display:none}
+.acostado .stage{width:100%;height:var(--alto,100vh)}
+.acostado .titulo{margin:16px 0 12px}
+.acostado .recorrido{margin:14px 16px 0}
+.acostado .touch{position:absolute;inset:0;background:none;pointer-events:none;align-items:flex-end;padding:0 max(5px,env(safe-area-inset-right,0px)) 12px max(5px,env(safe-area-inset-left,0px))}
+.acostado .pad,.acostado .tb{pointer-events:auto}
+.acostado .pad{width:104px;height:104px}.acostado .pad i{width:44px;height:44px}
+.acostado .tb{grid-template-columns:104px;gap:7px}
+.acostado .tb button{width:clamp(44px,15.5vh,60px);height:clamp(44px,15.5vh,60px)}.acostado .tb #tUse{width:clamp(54px,19vh,76px);height:clamp(54px,19vh,76px)}
+.acostado .bar button{white-space:normal;position:absolute;top:8px;z-index:2;width:98px;margin:0;padding:4px 6px;font-size:.82rem}
+.acostado #bSnd{left:max(8px,env(safe-area-inset-left,0px))}.acostado #bFull{right:max(8px,env(safe-area-inset-right,0px))}
+.acostado #bFull kbd,.tactil #bFull kbd{display:none}
+@media(prefers-reduced-motion:no-preference){.bar button{transition:background .15s}}
+@media print{.pared{display:none}}
 </style>
-<div class="wrap">
-  <header class="cab">
-    <h1>El Último de Moreno</h1>
-    <p class="sub">Nivel 1 · La parada &nbsp;/&nbsp; Nivel 2 · El recorrido &nbsp;/&nbsp; Nivel 3 · El andén &nbsp;/&nbsp; Nivel 4 · El tupper &nbsp;/&nbsp; Nivel 5 · La tapa</p>
-  </header>
+</head>
+<body>
+<svg class="simbolos" aria-hidden="true" focusable="false"><symbol id="f-esq" viewBox="0 0 130 130"><g id="f-e1"><g transform="translate(34 20)rotate(-24.1)"><path d="M0 0C5.5 -7.5 15.4 -7.5 22 0C15.4 7.5 5.5 7.5 0 0Z" fill="#3f8a4a" stroke="#0b0d1c" stroke-width="2.6" paint-order="stroke"/><path d="M2.6 0L18.9 0M6.6 0L11 -4.1M11 0L15 -3.4" fill="none" stroke="#b6e49a" stroke-width="1.1"/></g><circle cx="95.1" cy="7.6" r="2.4" fill="#e0ae3a" stroke="#0b0d1c" stroke-width="2.4" paint-order="stroke"/><path d="M26 25.7Q30.9 25.2 33.4 24.9Q35.9 24.7 38.4 24.5Q40.8 24.2 43.3 24.1Q45.8 23.9 48.3 24Q50.7 24.2 53.2 24.4Q55.7 24.5 58.1 24.7Q60.6 24.9 63 25.1Q65.4 25.3 67.9 25.4Q70.3 25.5 72.7 25.6Q75.1 25.7 77.5 25.6Q79.8 25.6 82.2 25.3Q84.5 25.1 86.7 24.6Q89 24.1 91.1 23.3Q93.1 22.5 94.9 21.3Q96.7 20 98.1 18.4Q99.4 16.8 100 14.8Q100.6 12.9 100.2 11Q99.8 9.1 98.5 7.9Q97.2 6.6 95.4 6.6Q93.7 6.7 92.8 8Q91.9 9.3 92.7 10.6Q93.5 11.8 94.7 11.3Q96 10.8 95.4 9.7L94.8 8.6L95.5 6.5Q98.1 12 95.2 13.1Q92.3 14.2 90.7 11.6Q89 8.9 90.7 6.4Q92.5 3.8 95.5 3.7Q98.6 3.5 100.8 5.5Q103 7.5 103.7 10.4Q104.4 13.2 103.7 16Q103 18.7 101.3 21Q99.6 23.2 97.5 24.9Q95.3 26.5 92.8 27.6Q90.4 28.7 87.9 29.4Q85.4 30.1 82.8 30.5Q80.3 30.9 77.7 31.1Q75.2 31.3 72.7 31.3Q70.2 31.4 67.7 31.4Q65.2 31.4 62.7 31.3Q60.2 31.3 57.8 31.2Q55.3 31.1 52.9 31.1Q50.4 31 48 30.9Q45.5 30.9 43.1 30.5Q40.7 30.2 38.2 29.9Q35.8 29.6 33.3 29.2Q30.9 28.9 28.4 28.6L26 28.3Z" fill="#e0ae3a" stroke="#0b0d1c" stroke-width="3" stroke-linejoin="round" paint-order="stroke"/><path d="M31.8 28Q36.9 28.3 39.5 28.5Q42.1 28.7 44.7 28.9Q47.2 29.1 49.7 29.2Q52.1 29.3 54.5 29.4Q57 29.5 59.4 29.6Q61.8 29.7 64.3 29.8Q66.7 29.8 69.1 29.9Q71.5 29.9 74 29.9Q76.4 29.9 78.8 29.7Q81.2 29.6 83.7 29.2Q86.1 28.9 88.4 28.3Q90.8 27.6 93 26.6Q95.2 25.6 97.2 24.2Q99.2 22.7 100.6 20.8Q102.1 18.8 102.7 16.4Q103.3 14 102.8 11.6Q102.2 9.2 100.4 7.6Q98.6 5.9 96.2 6Q93.8 6 92.5 7.9Q91.1 9.9 92.3 11.8Q93.5 13.7 95.6 12.8L97.6 12" fill="none" stroke="#96551c" stroke-width="1.3"/><path d="M30.3 26.2Q35 26.1 37.3 26Q39.7 26 42.1 26Q44.4 25.9 46.9 26Q49.4 26.2 51.8 26.3Q54.3 26.5 56.8 26.6Q59.3 26.8 61.8 26.9Q64.2 27 66.7 27.1Q69.2 27.2 71.7 27.3Q74.2 27.3 76.6 27.2Q79.1 27.1 81.6 26.8Q84 26.5 86.4 26Q88.8 25.4 91.1 24.5Q93.4 23.5 95.4 22.1Q97.4 20.7 98.9 18.8Q100.5 16.9 101.1 14.6Q101.8 12.2 101.3 9.9Q100.8 7.6 99 6Q97.3 4.4 94.9 4.5Q92.5 4.6 91.2 6.5Q90 8.5 91.2 10.5Q92.4 12.5 94.5 11.7L96.6 10.9" fill="none" stroke="#ffe9a8" stroke-width="1.3" stroke-linecap="round"/><circle cx="80.4" cy="25.1" r="1.8" fill="#56a6d6" stroke="#0b0d1c" stroke-width="2.4" paint-order="stroke"/><path d="M57.6 26.4Q60.6 23.2 62.4 22Q64.2 20.8 66.2 19.8Q68.2 18.9 70.3 18.2Q72.4 17.5 74.7 17.2Q77 16.9 79.4 17.5Q81.7 18.2 83 20.4Q84.2 22.7 82.2 24.2L80.3 25.8L80.5 24.3Q82.2 22.7 81.4 21.5Q80.6 20.2 78.9 19.9Q77.1 19.6 75.2 20Q73.4 20.4 71.5 21.2Q69.7 22.1 67.9 23.1Q66.1 24.1 64.3 25.1Q62.5 26.1 60.4 26.8L58.4 27.6Z" fill="#56a6d6" stroke="#0b0d1c" stroke-width="3" stroke-linejoin="round" paint-order="stroke"/><path d="M62.3 25.5Q66 23.4 67.9 22.4Q69.7 21.4 71.7 20.5Q73.6 19.7 75.6 19.3Q77.7 18.9 79.7 19.3Q81.7 19.8 82.7 21.5L83.7 23.2" fill="none" stroke="#2a5f8a" stroke-width="1.3"/><path d="M60.9 23.9Q64.5 21.6 66.4 20.7Q68.3 19.8 70.4 19Q72.4 18.3 74.5 18Q76.6 17.6 78.7 18.2Q80.7 18.7 81.8 20.5L82.9 22.3" fill="none" stroke="#d8f0ff" stroke-width="1.3" stroke-linecap="round"/></g><use href="#f-e1" transform="matrix(0 1 1 0 0 0)"/><g transform="translate(26 26)"><g fill="#c8322a" stroke="#0b0d1c" stroke-width="3" paint-order="stroke"><circle cx="0" cy="-7.8" r="6.2"/><circle cx="7.4" cy="-2.4" r="6.2"/><circle cx="4.6" cy="6.3" r="6.2"/><circle cx="-4.6" cy="6.3" r="6.2"/><circle cx="-7.4" cy="-2.4" r="6.2"/></g><g fill="#c8322a"><circle cx="0" cy="-7.8" r="6.2"/><circle cx="7.4" cy="-2.4" r="6.2"/><circle cx="4.6" cy="6.3" r="6.2"/><circle cx="-4.6" cy="6.3" r="6.2"/><circle cx="-7.4" cy="-2.4" r="6.2"/></g><g fill="#ff9a7a"><circle cx="-1.3" cy="-10.4" r="2.6"/><circle cx="7.1" cy="-4.3" r="2.6"/><circle cx="3.9" cy="5.6" r="2.6"/><circle cx="-6.5" cy="5.6" r="2.6"/><circle cx="-9.7" cy="-4.3" r="2.6"/></g><circle r="4.2" fill="#ffe14a" stroke="#6a1420" stroke-width="1.2"/></g></symbol><symbol id="f-lado" viewBox="0 0 76 320"><g id="f-l1"><g transform="translate(48 122)rotate(-125.5)"><path d="M0 0C6.5 -8.8 18.2 -8.8 26 0C18.2 8.8 6.5 8.8 0 0Z" fill="#3f8a4a" stroke="#0b0d1c" stroke-width="2.6" paint-order="stroke"/><path d="M3.1 0L22.4 0M7.8 0L13 -4.9M13 0L17.7 -4" fill="none" stroke="#b6e49a" stroke-width="1.1"/></g><circle cx="10.6" cy="60.1" r="2.8" fill="#e0ae3a" stroke="#0b0d1c" stroke-width="2.4" paint-order="stroke"/><path d="M54.5 150.1Q53.7 145.2 53.3 142.8Q52.9 140.4 52.5 137.9Q52 135.5 51.6 133.1Q51.2 130.7 50.8 128.3Q50.4 125.8 50 123.4Q49.6 121 49.3 118.6Q49.1 116.1 48.9 113.7Q48.7 111.3 48.5 108.9Q48.2 106.4 48 104Q47.7 101.6 47.4 99.2Q47.1 96.8 46.8 94.4Q46.4 92 46 89.6Q45.6 87.2 45.2 84.9Q44.7 82.5 44.1 80.2Q43.6 77.9 42.9 75.6Q42.2 73.3 41.4 71.1Q40.6 68.9 39.7 66.8Q38.7 64.7 37.5 62.7Q36.4 60.7 35 58.9Q33.6 57.1 32 55.5Q30.4 54 28.6 52.7Q26.7 51.5 24.7 50.7Q22.7 49.9 20.6 49.6Q18.5 49.3 16.4 49.7Q14.4 50 12.6 51Q10.8 52.1 9.6 53.7Q8.4 55.3 8.1 57.2Q7.8 59.1 8.5 60.8Q9.2 62.6 10.8 63.6Q12.3 64.5 14.1 64.2Q15.8 64 16.8 62.5Q17.8 61.1 17.2 59.5Q16.6 57.9 15 57.6Q13.4 57.4 12.6 58.7L11.8 60.1L9.4 60.1Q12.5 54.9 15.5 55.4Q18.5 55.9 19.6 58.8Q20.7 61.6 19.1 64.2Q17.4 66.7 14.5 67.3Q11.5 67.8 8.9 66.3Q6.4 64.8 5.2 62.1Q4 59.4 4.4 56.5Q4.8 53.6 6.4 51.2Q8.1 48.9 10.5 47.4Q12.9 45.9 15.7 45.3Q18.4 44.7 21.2 45Q23.9 45.2 26.5 46.2Q29.1 47.1 31.4 48.5Q33.7 49.9 35.6 51.7Q37.6 53.5 39.3 55.5Q41 57.6 42.4 59.7Q43.8 61.9 45 64.2Q46.2 66.6 47.2 68.9Q48.1 71.3 49 73.7Q49.8 76.1 50.5 78.5Q51.2 81 51.8 83.4Q52.4 85.9 52.9 88.3Q53.4 90.8 53.9 93.2Q54.4 95.7 54.8 98.1Q55.2 100.6 55.6 103Q55.9 105.5 56.3 107.9Q56.6 110.4 57 112.8Q57.3 115.3 57.6 117.7Q57.8 120.2 57.9 122.7Q57.9 125.2 57.9 127.6Q57.9 130.1 57.9 132.6Q57.9 135.1 57.9 137.5Q57.8 140 57.8 142.5Q57.7 145 57.6 147.4L57.5 149.9Z" fill="#e0ae3a" stroke="#0b0d1c" stroke-width="3" stroke-linejoin="round" paint-order="stroke"/><path d="M56.6 146.1Q56.5 141.4 56.4 139.1Q56.3 136.8 56.2 134.4Q56.1 132.1 56 129.7Q55.9 127.4 55.7 125Q55.6 122.7 55.3 120.2Q55 117.8 54.8 115.3Q54.5 112.8 54.1 110.4Q53.8 107.9 53.5 105.4Q53.1 103 52.8 100.5Q52.4 98 52 95.6Q51.5 93.1 51.1 90.7Q50.6 88.3 50 85.8Q49.4 83.4 48.8 81Q48.1 78.6 47.4 76.2Q46.6 73.9 45.7 71.6Q44.8 69.2 43.7 67Q42.6 64.8 41.2 62.7Q39.9 60.5 38.4 58.6Q36.8 56.7 35 55Q33.2 53.3 31.1 51.9Q29 50.5 26.7 49.6Q24.4 48.8 21.9 48.5Q19.5 48.2 17 48.6Q14.6 49.1 12.5 50.3Q10.4 51.5 8.9 53.5Q7.5 55.4 7.1 57.8Q6.7 60.2 7.7 62.4Q8.6 64.6 10.6 65.8Q12.7 67 15 66.6Q17.4 66.1 18.6 64.1Q19.9 62.1 19 59.8Q18.2 57.6 15.9 57.2L13.5 56.8" fill="none" stroke="#96551c" stroke-width="1.3"/><path d="M55 144.3Q54.5 139.1 54.2 136.6Q53.9 134.1 53.7 131.5Q53.4 129 53.1 126.4Q52.8 123.9 52.5 121.4Q52.2 118.9 52 116.4Q51.8 114 51.5 111.6Q51.3 109.2 51 106.7Q50.7 104.3 50.4 101.9Q50.1 99.5 49.8 97.1Q49.5 94.7 49.1 92.3Q48.7 89.9 48.3 87.5Q47.8 85.1 47.3 82.7Q46.8 80.3 46.2 78Q45.6 75.6 44.8 73.3Q44.1 71 43.2 68.7Q42.3 66.5 41.3 64.3Q40.2 62.1 39 60Q37.7 58 36.2 56.1Q34.7 54.2 32.9 52.5Q31.1 50.9 29.1 49.5Q27 48.2 24.8 47.4Q22.5 46.6 20.1 46.3Q17.6 46.1 15.3 46.5Q12.9 47 10.8 48.3Q8.7 49.6 7.3 51.6Q5.9 53.6 5.6 56Q5.2 58.4 6.2 60.7Q7.2 63 9.2 64.2Q11.3 65.5 13.7 65.1Q16.1 64.7 17.4 62.7Q18.7 60.7 17.9 58.5Q17.1 56.3 14.8 56L12.5 55.6" fill="none" stroke="#ffe9a8" stroke-width="1.3" stroke-linecap="round"/><circle cx="19.4" cy="95.9" r="2.4" fill="#e0ae3a" stroke="#0b0d1c" stroke-width="2.4" paint-order="stroke"/><path d="M52.3 112.8Q47.9 110.2 45.8 108.9Q43.6 107.5 41.8 105.8Q39.9 104.2 38.1 102.5Q36.3 100.8 34.5 99.2Q32.6 97.6 30.7 96.2Q28.8 94.7 26.8 93.7Q24.7 92.6 22.6 92.3Q20.5 91.9 18.6 92.5Q16.8 93.1 16 94.7Q15.3 96.2 16.3 97.2Q17.3 98.3 17.9 97.3L18.5 96.3L20.3 95.5Q17.1 100.6 14.8 98.5Q12.6 96.3 13.7 93.5Q14.9 90.6 17.6 89.5Q20.4 88.4 23.2 88.7Q26 89 28.5 90.1Q31 91.1 33.2 92.5Q35.4 93.9 37.5 95.4Q39.5 96.9 41.5 98.5Q43.5 100.1 45.4 101.7Q47.3 103.3 49 105.2Q50.6 107.2 52.1 109.2L53.7 111.2Z" fill="#e0ae3a" stroke="#0b0d1c" stroke-width="3" stroke-linejoin="round" paint-order="stroke"/><path d="M50.1 109.7Q46.8 106.8 44.8 105.1Q42.9 103.5 41 101.8Q39 100.1 37.1 98.5Q35.1 96.9 32.9 95.4Q30.8 94 28.5 92.9Q26.2 91.8 23.7 91.4Q21.2 91 18.9 91.8Q16.5 92.6 15.5 94.8Q14.5 97 16.1 98.5L17.8 100" fill="none" stroke="#96551c" stroke-width="1.3"/><path d="M48.5 107.9Q44.5 104.2 42.6 102.6Q40.8 101 38.9 99.4Q37 97.8 35.1 96.3Q33.2 94.8 31.2 93.4Q29.1 92 26.9 91Q24.7 90 22.3 89.7Q19.8 89.4 17.6 90.3Q15.3 91.2 14.4 93.5Q13.4 95.7 15.1 97.3L16.8 98.9" fill="none" stroke="#ffe9a8" stroke-width="1.3" stroke-linecap="round"/><circle cx="26.9" cy="124.3" r="2" fill="#56a6d6" stroke="#0b0d1c" stroke-width="2.4" paint-order="stroke"/><path d="M51.7 142.8Q46.9 142.2 44.5 141.7Q42.1 141.3 39.9 140.5Q37.7 139.6 35.4 138.8Q33.1 138 30.8 137Q28.5 136 26.3 134.7Q24.1 133.4 22.3 131.3Q20.6 129.3 20.2 126.4Q19.8 123.6 22.1 121.8Q24.4 119.9 26.1 122.2L27.7 124.5L26 124Q24.6 122.1 23.5 123.1Q22.4 124.1 22.7 125.9Q23.1 127.7 24.6 129.2Q26 130.6 28 131.6Q30 132.6 32.2 133.3Q34.4 134 36.7 134.6Q39 135.3 41.4 135.9Q43.7 136.5 45.9 137.5Q48.1 138.6 50.2 139.9L52.3 141.2Z" fill="#56a6d6" stroke="#0b0d1c" stroke-width="3" stroke-linejoin="round" paint-order="stroke"/><path d="M48.3 141.4Q44 140.1 41.7 139.4Q39.4 138.6 37 137.8Q34.7 137 32.4 136.1Q30.1 135.2 28 134Q25.8 132.8 24.2 131Q22.5 129.2 22.1 126.9Q21.7 124.5 23.3 123L25 121.5" fill="none" stroke="#2a5f8a" stroke-width="1.3"/><path d="M46.8 139.6Q42 137.8 39.8 137.2Q37.5 136.5 35.3 135.8Q33 135.1 30.8 134.3Q28.6 133.5 26.6 132.4Q24.5 131.3 22.9 129.6Q21.3 127.9 21 125.6Q20.7 123.3 22.4 121.9L24.1 120.5" fill="none" stroke="#d8f0ff" stroke-width="1.3" stroke-linecap="round"/></g><use href="#f-l1" transform="matrix(1 0 0 -1 0 320)"/><g transform="translate(42 160)rotate(180)"><path d="M0 0C7.5 -10.2 21 -10.2 30 0C21 10.2 7.5 10.2 0 0Z" fill="#3f8a4a" stroke="#0b0d1c" stroke-width="2.6" paint-order="stroke"/><path d="M3.6 0L25.8 0M9 0L15 -5.6M15 0L20.4 -4.6" fill="none" stroke="#b6e49a" stroke-width="1.1"/></g><g transform="translate(56 160)"><g fill="#c8322a" stroke="#0b0d1c" stroke-width="3" paint-order="stroke"><circle cx="0" cy="-9" r="7.2"/><circle cx="8.6" cy="-2.8" r="7.2"/><circle cx="5.3" cy="7.3" r="7.2"/><circle cx="-5.3" cy="7.3" r="7.2"/><circle cx="-8.6" cy="-2.8" r="7.2"/></g><g fill="#c8322a"><circle cx="0" cy="-9" r="7.2"/><circle cx="8.6" cy="-2.8" r="7.2"/><circle cx="5.3" cy="7.3" r="7.2"/><circle cx="-5.3" cy="7.3" r="7.2"/><circle cx="-8.6" cy="-2.8" r="7.2"/></g><g fill="#ff9a7a"><circle cx="-1.5" cy="-12" r="3"/><circle cx="8.2" cy="-5" r="3"/><circle cx="4.5" cy="6.5" r="3"/><circle cx="-7.5" cy="6.5" r="3"/><circle cx="-11.2" cy="-5" r="3"/></g><circle r="4.8" fill="#ffe14a" stroke="#6a1420" stroke-width="1.2"/></g></symbol><symbol id="f-rama" viewBox="0 -3 140 54"><g transform="translate(20 26)rotate(28.6)"><path d="M0 0C6 -8.2 16.8 -8.2 24 0C16.8 8.2 6 8.2 0 0Z" fill="#3f8a4a" stroke="#0b0d1c" stroke-width="2.6" paint-order="stroke"/><path d="M2.9 0L20.6 0M7.2 0L12 -4.5M12 0L16.3 -3.7" fill="none" stroke="#b6e49a" stroke-width="1.1"/></g><g transform="translate(72 24)rotate(-43)"><path d="M0 0C4.5 -6.1 12.6 -6.1 18 0C12.6 6.1 4.5 6.1 0 0Z" fill="#3f8a4a" stroke="#0b0d1c" stroke-width="2.6" paint-order="stroke"/><path d="M2.2 0L15.5 0M5.4 0L9 -3.4M9 0L12.2 -2.8" fill="none" stroke="#b6e49a" stroke-width="1.1"/></g><circle cx="89.8" cy="4.8" r="2.4" fill="#e0ae3a" stroke="#0b0d1c" stroke-width="2.4" paint-order="stroke"/><path d="M14.1 22.8Q19 22.8 21.5 22.8Q23.9 22.8 26.4 22.8Q28.9 22.8 31.3 22.8Q33.8 22.9 36.2 23Q38.7 23.1 41.1 23.4Q43.5 23.7 45.9 24Q48.3 24.3 50.8 24.5Q53.2 24.8 55.6 25Q58 25.2 60.4 25.4Q62.8 25.6 65.2 25.7Q67.6 25.8 69.9 25.7Q72.3 25.7 74.6 25.5Q77 25.3 79.3 24.9Q81.5 24.5 83.7 23.8Q85.9 23.2 87.9 22.1Q89.9 21.1 91.6 19.7Q93.2 18.3 94.5 16.6Q95.7 14.8 96.2 12.8Q96.7 10.8 96.3 8.8Q96 6.9 94.7 5.4Q93.5 3.9 91.6 3.5Q89.8 3.2 88.3 4.1Q86.8 5.1 86.7 6.8Q86.6 8.5 88 9.3Q89.4 10.1 90.5 9Q91.5 8 90.6 6.9L89.6 5.8L89.9 3.9Q93.7 8.4 91.5 10.4Q89.4 12.5 86.8 11Q84.2 9.5 84.4 6.5Q84.5 3.5 87 1.8Q89.4 .2 92.3 .7Q95.2 1.2 97.2 3.4Q99.1 5.5 99.7 8.2Q100.3 11 99.7 13.7Q99.1 16.5 97.7 18.8Q96.2 21.1 94.2 22.9Q92.2 24.7 89.9 26Q87.6 27.3 85.1 28.2Q82.7 29.1 80.2 29.6Q77.7 30.2 75.1 30.5Q72.6 30.8 70.1 30.9Q67.6 31.1 65.1 31.1Q62.6 31.1 60.1 31Q57.6 31 55.2 30.9Q52.7 30.8 50.2 30.6Q47.8 30.5 45.3 30.3Q42.9 30.1 40.4 29.9Q38 29.8 35.6 29.4Q33.2 29 30.7 28.6Q28.3 28.1 25.9 27.6Q23.5 27.2 21.1 26.7Q18.7 26.2 16.3 25.7L13.9 25.2Z" fill="#e0ae3a" stroke="#0b0d1c" stroke-width="3" stroke-linejoin="round" paint-order="stroke"/><path d="M19.6 25.3Q24.7 26.1 27.3 26.4Q29.8 26.8 32.3 27.1Q34.8 27.5 37.3 27.8Q39.8 28.1 42.2 28.3Q44.6 28.5 47 28.7Q49.5 28.9 51.9 29.1Q54.3 29.3 56.7 29.4Q59.1 29.5 61.5 29.6Q63.9 29.7 66.4 29.7Q68.8 29.7 71.2 29.6Q73.6 29.5 76 29.2Q78.4 29 80.8 28.5Q83.2 28 85.5 27.1Q87.7 26.3 89.9 25.1Q92 24 93.8 22.3Q95.6 20.7 97 18.7Q98.3 16.6 98.8 14.2Q99.3 11.8 98.8 9.4Q98.3 7 96.7 5.2Q95.1 3.4 92.7 2.9Q90.3 2.4 88.3 3.7Q86.3 5 86.1 7.3Q86 9.6 88 10.7Q89.9 11.9 91.5 10.3L93.1 8.7" fill="none" stroke="#96551c" stroke-width="1.3"/><path d="M18.3 23.8Q23 24 25.3 24.2Q27.7 24.3 30 24.5Q32.4 24.7 34.8 24.8Q37.2 25 39.6 25.3Q42.1 25.5 44.5 25.8Q47 26 49.4 26.3Q51.9 26.5 54.3 26.7Q56.8 26.9 59.3 27Q61.7 27.2 64.2 27.2Q66.6 27.3 69.1 27.2Q71.6 27.2 74 26.9Q76.5 26.7 78.9 26.3Q81.3 25.8 83.6 25Q86 24.3 88.1 23.1Q90.3 22 92.2 20.4Q94 18.9 95.4 16.9Q96.7 14.8 97.3 12.5Q97.9 10.2 97.4 7.8Q97 5.4 95.4 3.7Q93.8 1.9 91.4 1.5Q89.1 1 87.1 2.4Q85.2 3.7 85.1 6Q84.9 8.4 86.9 9.6Q89 10.8 90.6 9.2L92.2 7.7" fill="none" stroke="#ffe9a8" stroke-width="1.3" stroke-linecap="round"/><circle cx="78.3" cy="42.1" r="2" fill="#56a6d6" stroke="#0b0d1c" stroke-width="2.4" paint-order="stroke"/><path d="M54.3 24.3Q58.9 25.1 61.2 25.7Q63.4 26.2 65.6 27Q67.7 27.7 70 28.4Q72.2 29.1 74.4 29.9Q76.7 30.7 78.9 32Q81.1 33.2 82.7 35.4Q84.2 37.6 83.7 40.3Q83.1 43.1 80.3 42.9L77.6 42.7L79 41.6Q81.5 41.7 81.7 40.1Q81.9 38.5 80.7 37Q79.5 35.5 77.5 34.6Q75.6 33.7 73.4 33.1Q71.2 32.5 69 32Q66.7 31.5 64.4 30.9Q62.1 30.4 59.9 29.4Q57.7 28.4 55.7 27.1L53.7 25.7Z" fill="#56a6d6" stroke="#0b0d1c" stroke-width="3" stroke-linejoin="round" paint-order="stroke"/><path d="M59.1 27.6Q63.7 29.4 65.9 30Q68.1 30.6 70.3 31.1Q72.5 31.7 74.7 32.4Q76.9 33 78.9 34Q80.9 35.1 82.3 36.9Q83.6 38.6 83.2 40.8L82.8 42.9" fill="none" stroke="#2a5f8a" stroke-width="1.3"/><path d="M57.7 26Q62 27.4 64.2 28.1Q66.5 28.8 68.8 29.4Q71.1 30.1 73.3 30.8Q75.6 31.5 77.7 32.7Q79.8 33.8 81.2 35.6Q82.7 37.5 82.3 39.7L81.9 41.9" fill="none" stroke="#d8f0ff" stroke-width="1.3" stroke-linecap="round"/><g transform="translate(14 24)"><g fill="#c8322a" stroke="#0b0d1c" stroke-width="3" paint-order="stroke"><circle cx="0" cy="-6.6" r="5.3"/><circle cx="6.3" cy="-2" r="5.3"/><circle cx="3.9" cy="5.3" r="5.3"/><circle cx="-3.9" cy="5.3" r="5.3"/><circle cx="-6.3" cy="-2" r="5.3"/></g><g fill="#c8322a"><circle cx="0" cy="-6.6" r="5.3"/><circle cx="6.3" cy="-2" r="5.3"/><circle cx="3.9" cy="5.3" r="5.3"/><circle cx="-3.9" cy="5.3" r="5.3"/><circle cx="-6.3" cy="-2" r="5.3"/></g><g fill="#ff9a7a"><circle cx="-1.1" cy="-8.8" r="2.2"/><circle cx="6" cy="-3.6" r="2.2"/><circle cx="3.3" cy="4.7" r="2.2"/><circle cx="-5.5" cy="4.7" r="2.2"/><circle cx="-8.2" cy="-3.6" r="2.2"/></g><circle r="3.5" fill="#ffe14a" stroke="#6a1420" stroke-width="1.2"/></g></symbol></svg>
+<main>
+<div class="pared"><div class="noche"></div>
+  <div class="frente" id="frente">
+    <div class="titulo"><svg aria-hidden="true"><use href="#f-rama"/></svg><h1>El Último de Moreno</h1><svg aria-hidden="true"><use href="#f-rama"/></svg></div>
 
-  <div class="stage" id="stage">
-    <div class="screen" id="screen">
-      <canvas id="gl" width="384" height="240"></canvas>
-      <canvas id="hud" width="384" height="240" tabindex="0" aria-label="Juego El Último de Moreno. Se juega con teclado y mouse."></canvas>
+    <div class="marco" id="marco">
+      <svg class="lado" aria-hidden="true"><use href="#f-lado"/></svg><svg class="lado d" aria-hidden="true"><use href="#f-lado"/></svg>
+      <svg class="esq" aria-hidden="true"><use href="#f-esq"/></svg><svg class="esq d" aria-hidden="true"><use href="#f-esq"/></svg><svg class="esq a" aria-hidden="true"><use href="#f-esq"/></svg><svg class="esq d a" aria-hidden="true"><use href="#f-esq"/></svg>
+      <div class="stage" id="stage">
+        <div class="screen" id="screen">
+          <canvas id="gl" width="384" height="240" aria-hidden="true"></canvas>
+          <canvas id="hud" width="384" height="240" tabindex="0" role="application" aria-label="Juego El Último de Moreno. Se juega con teclado y mouse. Flechas para elegir el nivel, Enter para empezar."></canvas>
+        </div>
+        <div class="touch" id="touch" hidden>
+          <div class="pad" id="pad" aria-label="Moverse"><i></i></div>
+          <div class="tb"><button type="button" id="tLuz">LUZ</button><button type="button" id="tSit" hidden>SENTAR</button><button type="button" id="tBack">ATRÁS</button><button type="button" id="tUse">USAR</button></div>
+        </div>
+      </div>
     </div>
-    <div class="touch" id="touch" hidden>
-      <div class="pad" id="pad" aria-label="Moverse"><i></i></div>
-      <div class="tb"><button type="button" id="tUse">USAR</button><button type="button" id="tLuz">LUZ</button><button type="button" id="tBack">ATRÁS</button></div>
+
+    <div class="bar">
+      <button type="button" id="bSnd" aria-pressed="true">Sonido: sí</button>
+      <button type="button" id="bFull">Pantalla completa <kbd>X</kbd></button>
+      <span class="hint" id="hint"><span class="raton">Hacé clic sobre el juego para que tome el mouse y el teclado. <kbd>Esc</kbd> los suelta y pone pausa.</span><span class="dedo">Tocá un nivel en la pantalla para empezar. La palanca camina y el dedo sobre el juego gira la vista.</span></span>
     </div>
-  </div>
 
-  <div class="bar">
-    <button type="button" id="bFull">Pantalla completa <kbd>X</kbd></button>
-    <button type="button" id="bSnd" aria-pressed="true">Sonido: sí</button>
-    <span class="hint">Hacé clic sobre el juego para que tome el mouse y el teclado. <kbd>Esc</kbd> los suelta y pone pausa.</span>
+    <ol class="recorrido" aria-label="Los cinco niveles">
+      <li><span>Nivel 1</span> La parada</li>
+      <li><span>Nivel 2</span> El recorrido</li>
+      <li><span>Nivel 3</span> El andén</li>
+      <li><span>Nivel 4</span> El tupper</li>
+      <li><span>Nivel 5</span> La tapa</li>
+    </ol>
   </div>
+</div>
 
-  <section class="ficha" aria-label="Ficha del juego">
-    <div>
+<section class="afiches" aria-label="Ficha del juego">
+  <p class="prohibido">Prohibido fijar carteles <small>Multa: 47 boletos</small></p>
+  <div class="ficha">
+    <article class="af af-est">
+      <canvas class="arte" data-t="c_linea" width="128" height="32" role="img" aria-label="Cartel de la línea: Once, Morón, Merlo, Paso del Rey y Moreno, tachado con birome"></canvas>
       <h2>Controles</h2>
       <dl class="teclas">
         <dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dt><dd>Caminar. Con las flechas también girás. En el nivel 4, quedarse quieto es soltar todas las teclas.</dd>
@@ -83,9 +221,12 @@ h2{font-family:var(--f-cartel);font-weight:700;font-size:1.5rem;letter-spacing:.
         <dt><kbd>H</kbd></dt><dd>Ver los últimos textos, por si alguno se fue antes de leerlo.</dd>
         <dt><kbd>↑</kbd><kbd>↓</kbd></dt><dd>Elegir el nivel en la pantalla de inicio. El juego recuerda hasta cuál llegaste, con cuántos boletos y cómo terminó, en este navegador.</dd>
         <dt><kbd>P</kbd></dt><dd>Pausa.</dd>
+        <dt><kbd>M</kbd><kbd>X</kbd></dt><dd>Sonido y pantalla completa.</dd>
+        <dt class="cel">Celular</dt><dd class="cel">La palanca camina y el dedo sobre el juego gira la vista. Los botones hacen de <kbd>E</kbd>, <kbd>F</kbd>, <kbd>Espacio</kbd> y <kbd>C</kbd>.</dd>
       </dl>
-    </div>
-    <div>
+    </article>
+    <article class="af af-fm">
+      <canvas class="arte" data-t="c_fm" width="96" height="40" role="img" aria-label="FM La Vuelta, 00.47. Lo que ya sonó"></canvas>
       <h2>El viaje</h2>
       <p>Salís de cursar, llegás al andén y el último tren a Once ya está cerrando las puertas. Queda La Perlita. La parada la mudaron por una obra y ahora está del otro lado de la vía.</p>
       <p>Son unos diez minutos a pie. Alguien más salió de la estación atrás tuyo.</p>
@@ -94,8 +235,10 @@ h2{font-family:var(--f-cartel);font-weight:700;font-size:1.5rem;letter-spacing:.
       <p>En el nivel 4 el reloj corre: 00:48, Paso del Rey. Mamá escribe por el tupper de tapa azul, que quedó arriba del 311. El galpón de la línea está derecho por esa calle. Adentro, los coches duermen en fila y el turno noche tiene una sola costumbre: cuando parpadea la luz, nadie se mueve.</p>
       <p>El nivel 5 es el último. Mamá preguntó por la tapa y estás otra vez frente al galpón, sin acordarte de haber vuelto caminando. Desde acá, todo lo que se lee lo piensa él. Conviene llegar sin saber más.</p>
       <p class="nota">Hecho para jugar con auriculares: los pasos se escuchan del lado por el que vienen.</p>
-    </div>
-    <div>
+    </article>
+    <article class="af af-chata">
+      <canvas class="arte" data-t="chata" width="92" height="46" role="img" aria-label="La chata del chatarrero, con el parlante en el techo"></canvas>
+      <p class="voz">Compro heladeras, baterías y horas sueltas. Las horas, sin uso.</p>
       <h2>Nivel 1: a pie</h2>
       <ul class="reglas">
         <li><b>Si lo mirás, no camina.</b> Cuando dejás de mirarlo, avanza. Si te alcanza, volvés al último tramo.</li>
@@ -103,8 +246,9 @@ h2{font-family:var(--f-cartel);font-weight:700;font-size:1.5rem;letter-spacing:.
         <li><b>La linterna lo hace retroceder</b> de cerca, y gasta la batería más rápido cuando lo alumbrás.</li>
         <li><b>Hay 8 boletos viejos escondidos.</b> El guarda te pica uno al subir. Los demás viajan con vos al nivel 2.</li>
       </ul>
-    </div>
-    <div>
+    </article>
+    <article class="af af-fondo">
+      <canvas class="arte" data-t="mur_fondo" width="128" height="56" role="img" aria-label="Los del fondo. Gira 47 años. Los tres miran de frente"></canvas>
       <h2>Nivel 2: arriba del 311</h2>
       <ul class="reglas">
         <li><b>Cuando el guarda mira por el espejo, sentate.</b> Los tubos parpadean dos segundos antes. Si te encuentra parado te pica un boleto, y sin boletos volvés al inicio del tramo.</li>
@@ -113,8 +257,10 @@ h2{font-family:var(--f-cartel);font-weight:700;font-size:1.5rem;letter-spacing:.
         <li><b>Cada boleto viejo es una segunda oportunidad.</b> Arriba hay tres más: uno te lo regalan y dos están escondidos.</li>
         <li><b>El timbre a vos no te lo toma.</b> Para bajar hace falta alguien a quien sí.</li>
       </ul>
-    </div>
-    <div>
+    </article>
+    <article class="af af-tito">
+      <canvas class="arte" data-t="mur_tito" width="128" height="56" role="img" aria-label="Pintada: Tito Conducción, 83, 99"></canvas>
+      <p class="voz">Tito cumplió: tren directo a Moreno. Sale de Moreno.</p>
       <h2>Nivel 3: la vuelta Moreno–Moreno</h2>
       <ul class="reglas">
         <li><b>Perder es dar otra vuelta.</b> Volvés a tu asiento, saliendo de Moreno. Lo que llevás en el bolsillo viaja con vos; los pasajeros no se acuerdan de nada.</li>
@@ -124,8 +270,10 @@ h2{font-family:var(--f-cartel);font-weight:700;font-size:1.5rem;letter-spacing:.
         <li><b>El coche sin luz se cruza sin frenar.</b> Ahí viajan los del fondo. Con la linterna en la cara se hacen los dormidos.</li>
         <li><b>Los boletos viejos también son plata.</b> La señora de la bolsa los compra. Abajo de un asiento del coche viejo aparece uno en cada vuelta.</li>
       </ul>
-    </div>
-    <div>
+    </article>
+    <article class="af af-fin">
+      <canvas class="arte" data-t="mur_fin" width="128" height="56" role="img" aria-label="Club Fin de Vía. Pasión que espera"></canvas>
+      <p class="voz">El domingo se juegan los 43 minutos que faltan. Se busca arquero.</p>
       <h2>Nivel 4: el galpón del 311</h2>
       <ul class="reglas">
         <li><b>Lo que anda adentro nota lo que se mueve.</b> Cuando parpadean los tubos, soltá las teclas y quedate quieto hasta que vuelva la luz.</li>
@@ -136,20 +284,23 @@ h2{font-family:var(--f-cartel);font-weight:700;font-size:1.5rem;letter-spacing:.
         <li><b>Por un boleto viejo, el guarda camina adelante.</b> Frena antes de cada parpadeo: cuando él frena, frenás. Cobra uno por parte.</li>
         <li><b>Rocco avisa.</b> Se echa con las orejas para atrás un momento antes de cada parpadeo.</li>
       </ul>
-    </div>
-    <div class="ultimo">
+    </article>
+    <article class="af af-santa">
+      <canvas class="arte" data-t="mur_santa" width="64" height="88" role="img" aria-label="Santa Espera, sentada, con una bolsa en la falda. Ya viene"></canvas>
+      <p class="voz">Santa Espera. Novena todas las noches a las 00:47. Traer silla.</p>
       <h2>Nivel 5: la tapa</h2>
       <ul class="reglas">
         <li><b>Lo que devolvés, se apaga.</b> Cada cosa que le devolvés a su dueño apaga una luz y un sonido, y el reloj del celular atrasa.</li>
         <li><b>En lo oscuro hay gente.</b> Aparece donde se apagó una luz. La linterna la borra, y al apagarla vuelve.</li>
         <li><b>Ya nadie te busca.</b> Las reglas de las otras noches ahora sirven para devolver: quedarte quieto, cerrar los ojos, sentarte. Si tardás, el juego te lo recuerda.</li>
         <li><b>Hay un solo momento para perder.</b> Cuando pase, no les saques la vista: caminá para atrás con <kbd>S</kbd> hasta la luz. Desviar la mirada un instante no pierde.</li>
-        <li><b>En la estación, el orden lo elegís vos.</b> Salvo el guarda, que cobra último.</li>
-        <li><b>El final se decide.</b> Son dos y ninguno está mal.</li>
+        <li><b>En la estación, el orden lo elegís vos.</b> Salvo el último, que ya está elegido.</li>
+        <li><b>Del final no se habla.</b> Si te cruzás con uno que llegó, cambiá de tema.</li>
       </ul>
-    </div>
-  </section>
-</div>
+    </article>
+  </div>
+</section>
+</main>
 <script>
 (()=>{
 "use strict";
@@ -1222,7 +1373,7 @@ function matMul(a,b){const o=new Float32Array(16);for(let c=0;c<4;c++)for(let r=
 const Snd=(()=>{
 let AC=null,master,dry,echoSend,mus,noiseB,muted=false,wind,hum,drone,whine,eng,engO=[],road,pad=null,lastStep=0,cumT=0,cumStep=0,padT=0;
 function init(){
-  if(AC){if(AC.state==='suspended')AC.resume();return true}
+  if(AC){if(AC.state==='suspended')try{const p=AC.resume();if(p&&p.catch)p.catch(()=>{})}catch(e){}return true}
   const C=window.AudioContext||window.webkitAudioContext;if(!C)return false;try{AC=new C()}catch(e){AC=null;return false}
   const comp=AC.createDynamicsCompressor();comp.threshold.value=-20;comp.knee.value=8;comp.ratio.value=10;comp.attack.value=.003;comp.release.value=.2;
   const out=AC.createGain();out.gain.value=1.7;comp.connect(out);
@@ -1348,7 +1499,7 @@ function tema(dt,lv){temaV+=(lv-temaV)*Math.min(1,dt*.5);if(lv<=0&&temaV<.02){te
   if(vuelta>0){const b=TEMA_BA[bar],k=[0,0,0,0,0,0,7,0,0,0,0,0,0,0,5,0][st];if(st===0||st===6||st===8||st===14)voice({t,f:hz(b+(st===0||st===8?0:k)),dur:.3,vol:.2*v,type:'triangle',lp:320,a:.01,r:.5,decay:1,dest:mus});
     if(st===4||st===12)noise(t,.07,.045*v,'bandpass',5200,1.2,mus);else if(st===10&&vuelta>1)noise(t,.04,.025*v,'bandpass',6000,1.5,mus)}}
 return{
- init,get ready(){return!!AC},get fx(){return Object.keys(FX)},tryFx(n){FX[n](AC.currentTime+.01,{})},get muted(){return muted},
+ init(){try{return init()}catch(e){AC=null;return false}},get ready(){return!!AC},get fx(){return Object.keys(FX)},tryFx(n){FX[n](AC.currentTime+.01,{})},get muted(){return muted},
  mute(b){muted=b;if(AC)master.gain.setTargetAtTime(b?0:1,AC.currentTime,.03)},
  sfx(n,o){if(!AC||muted)return;try{FX[n](AC.currentTime+.005,o||{})}catch(e){}},
  // estado continuo, una vez por cuadro
@@ -1592,13 +1743,16 @@ function update(dt){gt+=dt;stT+=dt;if(shake>0)shake=Math.max(0,shake-dt);if(objT
 
 // ---------- dibujo 3D
 const tmpC=[0,0,0],camO={},VELAS1=[[43.4,87.4,1],[44.05,87.48,.9],[44.85,87.42,.8]];
-function render(){if(!glOK)return;if(LEVEL>1)return LV().render();const eyeY=1.62+Math.sin(PL.bobT)*.035*PL.bobA,sh=shake>0?shake*.05:0,vy=viewYaw()+(sh?rnd(-sh,sh):0),pit=PL.pitch*(1-PL.look)+(sh?rnd(-sh,sh):0);
-  const V=viewMat(PL.x,eyeY,PL.z,vy,pit,camO),VP=matMul(PROJ,V);camRX=camO.r[0];camRZ=camO.r[2];
-  const dk=state==='intro'?clamp((stT-2.6)/.8,0,1):state==='ending'?clamp(1-stT/1.2,0,1):dark;
+// la portada mira el barrio desde arriba de la calle, con la antena de la radio en el horizonte. Se mueve muy despacio
+let CALMA=false;try{CALMA=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
+function camPortada(){const k=CALMA?0:1;return{x:83.6-Math.sin(gt*.045)*2.2*k,y:5.4+Math.sin(gt*.071)*.3*k,z:52.2,yaw:-1.79+Math.sin(gt*.06)*.03*k,pit:.285}}
+function render(){if(!glOK)return;if(LEVEL>1)return LV().render();const pc=state==='title'?camPortada():null,ox=pc?pc.x:PL.x,oz=pc?pc.z:PL.z,eyeY=pc?pc.y:1.62+Math.sin(PL.bobT)*.035*PL.bobA,sh=shake>0?shake*.05:0,vy=pc?pc.yaw:viewYaw()+(sh?rnd(-sh,sh):0),pit=pc?pc.pit:PL.pitch*(1-PL.look)+(sh?rnd(-sh,sh):0);
+  const V=viewMat(ox,eyeY,oz,vy,pit,camO),VP=matMul(PROJ,V);camRX=camO.r[0];camRZ=camO.r[2];
+  const dk=pc?1.4:state==='intro'?clamp((stT-2.6)/.8,0,1):state==='ending'?clamp(1-stT/1.2,0,1):dark;
   gl.clearColor(FOG[0]*dk,FOG[1]*dk,FOG[2]*dk,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
-  gl.uniformMatrix4fv(U.uVP,false,VP);gl.uniform3f(U.uCam,PL.x,eyeY,PL.z);gl.uniform2f(U.uSnap,VW/2,VH/2);gl.uniform3f(U.uFog,FOG[0]*dk,FOG[1]*dk,FOG[2]*dk);gl.uniform1f(U.uFogD,.0026);
+  gl.uniformMatrix4fv(U.uVP,false,VP);gl.uniform3f(U.uCam,ox,eyeY,oz);gl.uniform2f(U.uSnap,VW/2,VH/2);gl.uniform3f(U.uFog,FOG[0]*dk,FOG[1]*dk,FOG[2]*dk);gl.uniform1f(U.uFogD,.0026);
   gl.uniform3f(U.uDir,camO.f[0],camO.f[1],camO.f[2]);const fl=PL.flash&&PL.bat>0?(PL.bat<12?(Math.random()<.2?.3:.8):1):0;gl.uniform1f(U.uFlash,fl*dk);gl.uniform1f(U.uAff,.3);gl.uniform1f(U.uMode,0);gl.uniform1f(U.uDark,dk);gl.uniform1fv(U.uL,uLv);
-  horizonteGL(PL.x,eyeY,PL.z);drawBuf(BW);if(train.on)drawBuf(BT,train.x,0,79.5);if(bus.on)drawBuf(BB,bus.x,0,6.4);
+  horizonteGL(ox,eyeY,oz);drawBuf(BW);if(train.on)drawBuf(BT,train.x,0,79.5);if(bus.on)drawBuf(BB,bus.x,0,6.4);
   // objetos que miran a cámara
   for(const s of SPR){const c=lightAt(s.x,s.y+.5,s.z,tmpC);bill(REG[s.t==='vela0'?'vela'+(((gt*9+s.x*7+s.z*3)|0)&1):s.t],s.x,s.y,s.z,s.w,s.h,c)}
   if(GUARD.fin){bill(REG.flores,44.55,.5,87.45,.27,.44,[.95,.9,.8]);for(const[x,z,k]of VELAS1)bill(REG['vela'+(((gt*9+x*7)|0)&1)],x,.5,z,.1*k,.22*k,[1.25,1.1,.8])}
@@ -1611,7 +1765,7 @@ function render(){if(!glOK)return;if(LEVEL>1)return LV().render();const eyeY=1.6
   // halos de las luces
   gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);gl.depthMask(false);gl.uniform1f(U.uMode,1);const u=camO.u;
   for(const h of HALOS){const v=h.L.v;if(v<.06)continue;billC(REG.halo,h.x,h.y,h.z,h.s,[h.col[0]*v*.6,h.col[1]*v*.6,h.col[2]*v*.6],u[0],u[1],u[2])}
-  luzAntena(PL.x,eyeY,PL.z,u,.0026,dk);
+  luzAntena(ox,eyeY,oz,u,.0026,dk);
   if(kioskOn)billC(REG.halo,75,1.8,48.2,2.4,[.5,.42,.25],u[0],u[1],u[2]);
   if(GUARD.fin)for(const[x,z,k]of VELAS1)billC(REG.halo,x,.76,z,.55*k,[.5,.34,.14],u[0],u[1],u[2]);
   if(bus.on){for(const dz of[.5,2])billC(REG.halo,bus.x-.05,.85,6.4+dz,1.7,[.9,.85,.6],u[0],u[1],u[2])}
@@ -1648,7 +1802,7 @@ function drawHUD(){H.clearRect(0,0,VW,VH);
   else if(state==='caught'){H.fillStyle='rgba(20,0,2,'+clamp(stT*2,0,.92)+')';H.fillRect(0,0,VW,VH);const f=REG.guarda_cara.c,s=clamp(.6+stT*1.6,.6,2.1),w=96*s,j=stT<.5?rnd(-3,3):0;H.drawImage(f,(VW-w)/2+j,(VH-w)/2-18+j,w,w);
     if(stT>.9){text(H,'TE PICÓ EL BOLETO',VW/2,VH-58,C_RED,{align:'center',scale:2,outline:true});if(stT>1.6&&((gt*2.2|0)&1))text(H,'ENTER: VOLVER A '+CPS[PL.cp].name,VW/2,VH-30,C_TXT,{align:'center',outline:true})}}
   if(state==='pause'&&histOn)drawHist();
-  else if(state==='pause'){H.fillStyle='rgba(5,6,12,.9)';H.fillRect(0,0,VW,VH);plate('PAUSA',VW/2,LEVEL===5?40:56,2);
+  else if(state==='pause'){H.fillStyle='rgba(5,6,12,.9)';H.fillRect(0,0,VW,VH);plate('PAUSA',VW/2,LEVEL===5?36:50,2);if(LEVEL<5){const f=REG.fr_apuro.c;H.drawImage(f,(VW-f.width)/2|0,12)}
     [['MOVERSE','W A S D'],['MIRAR','MOUSE O FLECHAS'],['MIRAR HACIA ATRÁS','ESPACIO (MANTENER)'],['LINTERNA','F'],['USAR / LEER / HABLAR','E'],['SONIDO','M']].concat(LEVEL===2||LEVEL===3?[['SENTARSE / PARARSE','C']]:[]).concat(LEVEL===3?[['CERRAR LOS OJOS','ESPACIO, SENTADO']]:[]).concat(LEVEL===4?[['QUEDARSE QUIETO','SOLTAR LAS TECLAS']]:[]).concat(LEVEL===5?[['CAMINAR PARA ATRÁS','S'],['SENTARSE / PARARSE','C'],['CERRAR LOS OJOS','ESPACIO, SENTADO']]:[]).concat([['TEXTOS ANTERIORES','H']]).forEach(([a,b],i)=>{const y=(LEVEL===5?74:88)+i*11;text(H,a,VW/2-8,y,C_DIM,{align:'right'});text(H,b,VW/2+8,y,C_TXT)});
     if(objective)text(H,objective,VW/2,194,C_AMB,{align:'center'});if((gt*2.2|0)&1)text(H,'CLIC O ENTER PARA SEGUIR',VW/2,210,C_TXT,{align:'center'})}}
 function drawHist(){H.fillStyle='rgba(5,6,12,.95)';H.fillRect(0,0,VW,VH);text(H,'TEXTOS ANTERIORES',VW/2,9,C_AMB,{align:'center'});
@@ -1657,15 +1811,55 @@ function drawHist(){H.fillStyle='rgba(5,6,12,.95)';H.fillRect(0,0,VW,VH);text(H,
   if(!LOG.length)text(H,'TODAVÍA NO HAY NADA.',VW/2,110,C_DIM,{align:'center'});
   if((gt*2.2|0)&1)text(H,'H O ENTER: SEGUIR',VW/2,VH-10,C_TXT,{align:'center'})}
 // cartel de estación: letras blancas sobre celeste
-function plate(s,cx,y,sc,col){const w=textW(s,sc)+12*sc,h=7*sc+8*sc,x=Math.round(cx-w/2);R(H,x-2,y-2,w+4,h+4,'#f0f4f6');R(H,x,y,w,h,col||C_CEL);text(H,s,cx,y+4*sc,'#ffffff',{align:'center',scale:sc})}
+function plate(s,cx,y,sc,col){const w=textW(s,sc)+12*sc,h=7*sc+8*sc,x=Math.round(cx-w/2);if(sc>1&&x>50){const a=Math.round(y+h/2-18);H.drawImage(ADORNO,x+w+3,a);H.save();H.translate(x-3,0);H.scale(-1,1);H.drawImage(ADORNO,0,a);H.restore()}R(H,x-2,y-2,w+4,h+4,'#f0f4f6');R(H,x,y,w,h,col||C_CEL);text(H,s,cx,y+4*sc,'#ffffff',{align:'center',scale:sc})}
+// ---------- filete de la portada: rulos que se afinan, hojas y flores, con luz arriba y sombra abajo
+// rulo: arranca en (x,y) con rumbo a (0 es a la derecha, crece hacia abajo) y se cierra. k0 y k1: cuánto dobla al principio y al final
+const ORO=['#0b0d1c','#e0ae3a','#ffe9a8','#96551c'],ROJO=['#0b0d1c','#c8322a','#ff8a6a','#6a1420'],CELE=['#0b0d1c','#56a6d6','#d8f0ff','#2a5f8a'];
+function rulo(g,x,y,a,l,k0,k1,w0,w1,c){const p=[],n=Math.ceil(l*2);for(let i=0;i<=n;i++){const t=i/n;p.push([x,y,lerp(w0,w1,t),a]);a+=lerp(k0,k1,t*t)*l/n;x+=Math.cos(a)*l/n;y+=Math.sin(a)*l/n}
+  const q=(k,dx,dy,col)=>{for(const[u,v,w]of p){const r=Math.max(0,w+k);if(r<.75)P(g,Math.round(u+dx),Math.round(v+dy),col);else disc(g,Math.round(u+dx),Math.round(v+dy),Math.round(r),col)}};
+  q(1,0,0,c[0]);q(0,0,0,c[3]);for(const[u,v,w]of p)if(w>=.6)disc(g,Math.round(u-.3),Math.round(v-.5),Math.max(0,Math.round(w-.6)),c[1]);else P(g,Math.round(u),Math.round(v),c[1]);
+  for(const[u,v,w]of p)P(g,Math.round(u-w*.45),Math.round(v-w*.6),c[2]);return p[n]}
+function hoja(g,x,y,a,l,c){for(let i=0;i<=l;i++){const w=Math.sin(Math.pow(i/l,.7)*3.14)*l*.24;disc(g,Math.round(x+Math.cos(a)*i),Math.round(y+Math.sin(a)*i),Math.round(w)+1,'#0b0d1c')}
+  for(let i=0;i<=l;i++){const w=Math.sin(Math.pow(i/l,.7)*3.14)*l*.24;disc(g,Math.round(x+Math.cos(a)*i),Math.round(y+Math.sin(a)*i),Math.round(w),c||'#3f8a4a')}for(let i=1;i<l;i++)P(g,Math.round(x+Math.cos(a)*i),Math.round(y+Math.sin(a)*i),'#a8dc8a')}
+function flor(g,x,y,r,c){for(const[d,k]of[[1,0],[0,1]])for(let i=0;i<5;i++){const a=i/5*6.2832-1.571,q=Math.round(r*.52);disc(g,Math.round(x+Math.cos(a)*r*.62),Math.round(y+Math.sin(a)*r*.62),q+d,k?c[1]:c[0]);if(k)P(g,Math.round(x+Math.cos(a)*r*.75-1),Math.round(y+Math.sin(a)*r*.75-1),c[2])}
+  disc(g,x,y,Math.max(1,Math.round(r*.3)),'#ffe14a');P(g,x,y,'#96551c')}
+// letra de colectivo: dos tonos, luz arriba, bulto corrido abajo a la derecha
+function letrero(g,s,cx,y,sc){const w=textW(s,sc)+8,hh=10*sc,[c,q]=mk(w,hh);text(q,s,w/2,3*sc,'#ffffff',{align:'center',scale:sc});const[d,e]=mk(w,hh);e.drawImage(c,0,0);e.globalCompositeOperation='source-atop';
+  for(let j=0;j<hh;j++){const t=(j-3*sc)/(7*sc);R(e,0,j,w,1,t<.12?'#fffbe0':t<.45?'#ffe9a8':t<.52?'#ffd46a':t<.9?'#f0b83a':'#c98a2a')}
+  const x=Math.round(cx-w/2),y0=y-3*sc,neg=tinted(c,'#0b0d1c'),roj=tinted(c,'#b0241f'),ro2=tinted(c,'#7a1420');for(let i=-1;i<=sc;i++)for(const[a,b]of[[-1,0],[1,0],[0,-1],[0,1]])g.drawImage(neg,x+i+a,y0+i+b);
+  for(let i=sc-1;i>0;i--)g.drawImage(i>sc/2?ro2:roj,x+i,y0+i);g.drawImage(d,x,y0)}
+// el mismo rulo, chico, a los costados de los carteles grandes
+const ADORNO=(()=>{const[c,g]=mk(46,36);rulo(g,3,16,-.12,38,-.01,-.5,1.8,.4,ORO);rulo(g,3,20,.12,38,.01,.5,1.8,.4,ORO);hoja(g,12,18,0,13);flor(g,5,18,5,ROJO);return c})();
+const PORT=(()=>{const W=344,cx=172,[c,g]=mk(W,96),
+   // tablero de esquinas comidas, como el del costado del colectivo
+   tab=(x,y,w,h,q,col)=>{R(g,x+q,y,w-2*q,h,col);R(g,x,y+q,w,h-2*q,col)};
+  tab(6,1,W-12,56,6,'#0b0d1c');tab(7,2,W-14,54,6,'#e0ae3a');tab(8,3,W-16,52,6,'#96551c');tab(9,4,W-18,50,6,'#1c2b58');for(let y=31;y<54;y++)for(let x=15;x<W-15;x++)if((x*5+y*3)%7===0)P(g,x,y,'#16224a');
+  tab(12,7,W-24,44,6,'#c8322a');tab(13,8,W-26,42,6,'#1c2b58');
+  for(const d of[-1,1]){const X=v=>cx+d*v,f=(x,y,a,l,k0,k1,w0,w1,o)=>rulo(g,X(x),y,d>0?a:Math.PI-a,l,d*k0,d*k1,w0,w1,o),j=(x,y,a,l,o)=>hoja(g,X(x),y,d>0?a:Math.PI-a,l,o);
+    // a los costados del primer renglón
+    j(128,20,-.5,8);j(128,38,.5,8);f(118,29,-.55,60,0,-.42,2.5,.4,ORO);f(118,29,.55,60,0,.42,2.5,.4,ORO);j(134,29,0,17);flor(g,X(120),29,6,ROJO);
+    // abajo, abrazando el cartel de la estación
+    f(98,64,.12,66,.004,-.36,2.7,.4,ORO);f(98,72,.5,46,0,.4,2.1,.4,CELE);j(112,75,.35,14);flor(g,X(103),66,5,ROJO);P(g,X(150),72,'#ffe14a');P(g,X(154),70,'#ffe14a')}
+  letrero(g,'EL ULTIMO',cx,16,4);
+  // el acento, a pincel: en la grilla de la letra quedaba partido
+  {const x=cx-textW('EL ULTIMO',4)/2+3*24+9;for(let i=0;i<7;i++){R(g,x+6-i+2,8+i+1,6,2,'#0b0d1c');R(g,x+5-i,8+i-1,7,3,'#0b0d1c')}for(let i=0;i<6;i++){R(g,x+7-i,9+i,5,1,'#b0241f');R(g,x+6-i,8+i,5,1,i<3?'#fffbe0':'#ffe9a8')}}
+  const s='DE MORENO',w=textW(s,3)+28,x0=cx-w/2|0;R(g,x0-3,55,w+6,35,'#0b0d1c');R(g,x0-2,56,w+4,33,'#f0f4f6');R(g,x0,58,w,29,'#56a6d6');R(g,x0,58,w,1,'#8ac8ea');R(g,x0,86,w,1,'#2f7aa8');text(g,s,cx+2,64,'#2a5f8a',{align:'center',scale:3});text(g,s,cx,62,'#ffffff',{align:'center',scale:3});
+  for(const x of[x0+3,x0+w-4])for(const y of[60,84])P(g,x,y,'#2a5f8a');
+  return c})();
+// velo de la portada: apaga lo justo atrás del menú y de la ayuda, con el mismo tramado del 3D
+const VELO=(()=>{const[c,g]=mk(VW,VH),B=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];for(let y=0;y<VH;y++)for(let x=0;x<VW;x++){const m=clamp(1.3-Math.abs(x-192)/84,0,1)*clamp((y-84)/18,0,1)*.42,b=clamp((y-166)/18,0,1)*.6,q=Math.floor(Math.max(m,b)*6+B[(x&3)+((y&3)<<2)]/16)/6;if(q>0){g.fillStyle='rgba(5,6,12,'+q+')';g.fillRect(x,y,1,1)}}return c})();
 const MENU=['NIVEL 1 · LA PARADA','NIVEL 2 · EL RECORRIDO','NIVEL 3 · EL ANDÉN','NIVEL 4 · EL TUPPER','NIVEL 5 · LA TAPA'];
-function drawTitle(){H.fillStyle='rgba(5,6,12,.42)';H.fillRect(0,0,VW,VH);R(H,0,0,VW,14,'#05060c');R(H,0,VH-14,VW,14,'#05060c');
-  plate('EL ÚLTIMO',VW/2,17,3);plate('DE MORENO',VW/2,63,3);
-  MENU.forEach((m0,i)=>{const on=menuSel===i,y=116+i*11,m=m0+(i&&i+1===GUARD.lvl?' · GUARDADO':'');if(on)text(H,'→',VW/2-textW(m)/2-12,y,C_AMB,{outline:true});text(H,m,VW/2,y,on?C_AMB:C_DIM,{align:'center',outline:true})});
-  if((gt*2.2|0)&1)text(H,'ENTER O CLIC: EMPEZAR · ↑ ↓: ELEGIR NIVEL',VW/2,176,C_TXT,{align:'center',outline:true});
-  text(H,'W A S D: MOVERSE · MOUSE: MIRAR · E: USAR',VW/2,190,C_DIM,{align:'center',outline:true});text(H,'F: LINTERNA · ESPACIO: MIRAR HACIA ATRÁS',VW/2,202,C_DIM,{align:'center',outline:true});
-  if(GUARD.fin)text(H,GUARD.fin==='B'?'LA ÚLTIMA VEZ TE QUEDASTE EN EL ANDÉN':'LA ÚLTIMA VEZ SUBISTE AL TREN DE LA VÍA 2',VW/2,215,C_CEL,{align:'center',outline:true});
-  text(H,'CON AURICULARES Y A OSCURAS',VW/2,VH-10,'#55607a',{align:'center'})}
+function drawTitle(){H.drawImage(VELO,0,0);H.drawImage(PORT,(VW-PORT.width)/2|0,3);
+  const M0=menuPos();MENU.forEach((m0,i)=>{const on=menuSel===i,y=M0.y+i*M0.dy,m=m0+(i&&i+1===GUARD.lvl?' · GUARDADO':'');if(touchOn){R(H,VW/2-100,y-6,200,18,on?'#ffb347':'#2a3350');R(H,VW/2-99,y-5,198,16,'#0e1220')}
+    if(on)text(H,'→',VW/2-textW(m)/2-12,y,C_AMB,{outline:true});text(H,m,VW/2,y,on?C_AMB:touchOn?C_TXT:'#b4bacb',{align:'center',outline:true})});
+  if(touchOn){if((gt*2.2|0)&1)text(H,'TOCÁ UN NIVEL PARA EMPEZAR',VW/2,206,C_TXT,{align:'center',outline:true})}
+  else{if((gt*2.2|0)&1)text(H,'ENTER O CLIC: EMPEZAR · ↑ ↓: ELEGIR NIVEL',VW/2,175,C_TXT,{align:'center',outline:true});
+    text(H,'W A S D: MOVERSE · MOUSE: MIRAR · E: USAR',VW/2,189,'#b4bacb',{align:'center',outline:true});text(H,'F: LINTERNA · ESPACIO: MIRAR HACIA ATRÁS',VW/2,201,'#b4bacb',{align:'center',outline:true})}
+  if(GUARD.fin)text(H,GUARD.fin==='B'?'LA ÚLTIMA VEZ TE QUEDASTE EN EL ANDÉN':'LA ÚLTIMA VEZ SUBISTE AL TREN DE LA VÍA 2',VW/2,touchOn?217:215,C_CEL,{align:'center',outline:true});
+  text(H,'CON AURICULARES Y A OSCURAS',VW/2,VH-11,'#8f98b0',{align:'center',outline:true})}
+// dónde está el menú: con el dedo, los renglones son más altos
+const menuPos=()=>touchOn?{y:107,dy:19}:{y:106,dy:12};
+function menuAt(e){const r=hud.getBoundingClientRect(),y=(e.clientY-r.top)/r.height*VH,x=(e.clientX-r.left)/r.width*VW,m=menuPos(),i=Math.floor((y-m.y+(m.dy-8)/2+1)/m.dy);return i>=0&&i<5&&Math.abs(x-VW/2)<105?i:-1}
 function drawIntro(){const a=clamp(1-(stT-2.6)/.8,0,1);H.fillStyle='rgba(5,6,12,'+a+')';H.fillRect(0,0,VW,VH);if(stT<3){plate('MORENO',VW/2,70,3);if(stT>.7)text(H,'00:47 · ÚLTIMO TREN A ONCE',VW/2,128,C_AMB,{align:'center'});if(stT>1.5)text(H,'LAS PUERTAS YA ESTÁN CERRANDO',VW/2,144,C_TXT,{align:'center'})}}
 const ENDL=[[1.3,'SUBÍS. LAS PUERTAS SE CIERRAN ATRÁS TUYO.',C_TXT],[4.2,'EL COLECTIVO ARRANCA. NO HAY NADIE MÁS.',C_TXT],[7.1,'EL CHOFER NO TE PIDE LA SUBE.',C_TXT],[10,'-BOLETO, POR FAVOR.',C_RED]];
 function drawEnding(){H.fillStyle='rgba(5,6,12,'+clamp(stT/1.2,0,1)+')';H.fillRect(0,0,VW,VH);
@@ -1674,7 +1868,7 @@ function drawEnding(){H.fillStyle='rgba(5,6,12,'+clamp(stT/1.2,0,1)+')';H.fillRe
   else{const has=PL.boletos>0;text(H,has?'LE DAS UNO DE LOS BOLETOS VIEJOS.':'REVISÁS LOS BOLSILLOS. NO TENÉS BOLETO.',VW/2,84,C_TXT,{align:'center'});
     if(stT>16.4)text(H,has?'LO PICA. CLAC. TE DEJA SENTAR.':'EL COLECTIVO NO FRENA.',VW/2,104,has?C_AMB:C_RED,{align:'center'});
     if(stT>17.8)text(H,has?'TE QUEDAN '+(PL.boletos-1)+'. EL VIAJE ES LARGO.':'TODAVÍA NO.',VW/2,124,C_DIM,{align:'center'})}}
-function drawEnd(){R(H,0,0,VW,VH,'#05060c');plate('SUBISTE AL 311',VW/2,26,2);text(H,'SIGUE: NIVEL 2 · EL RECORRIDO',VW/2,70,C_AMB,{align:'center'});
+function drawEnd(){R(H,0,0,VW,VH,'#05060c');plate('SUBISTE AL 311',VW/2,22,2);{const f=REG.fr_seguis.c;H.drawImage(f,(VW-f.width)/2|0,211)}text(H,'SIGUE: NIVEL 2 · EL RECORRIDO',VW/2,70,C_AMB,{align:'center'});
   const e=ended||{b:0,c:0,t:0},m=Math.floor(e.t/60),s=Math.floor(e.t%60);
   [['BOLETOS VIEJOS',e.b+' DE '+BOL.length],['VECES QUE TE ALCANZÓ',String(e.c)],['TIEMPO',m+':'+String(s).padStart(2,'0')]].forEach(([a,b],i)=>{text(H,a,VW/2-8,104+i*14,C_DIM,{align:'right'});text(H,b,VW/2+8,104+i*14,C_TXT)});
   text(H,e.b===BOL.length?'JUNTASTE TODOS. EL GUARDA VA A TENER TRABAJO.':e.b>1?'UNO YA TE LO PICÓ. LOS DEMÁS VIAJAN CON VOS.':e.b?'ERA EL ÚNICO Y YA TE LO PICÓ. VIAJÁS SIN RED.':'SIN BOLETOS. ARRIBA NO VA A HABER SEGUNDA VEZ.',VW/2,160,C_AMB,{align:'center'});
@@ -1688,7 +1882,8 @@ function go(){Snd.init();if(state==='title'){start();return true}if(state==='cau
 function setPause(b){if(b&&(state==='play'||state==='dialog')){EV.wasDlg=state==='dialog';state='pause';for(const k in K)K[k]=0}else if(!b&&state==='pause'){histOn=false;state=EV.wasDlg&&dlg?'dialog':'play';lockMouse()}}
 function lockMouse(){try{const p=hud.requestPointerLock&&hud.requestPointerLock();if(p&&p.catch)p.catch(()=>{})}catch(e){}hud.focus({preventScroll:true})}
 const KEYMAP={KeyW:'up',ArrowUp:'up',KeyS:'down',ArrowDown:'down',KeyA:'left',KeyD:'right',ArrowLeft:'tl',ArrowRight:'tr',Space:'back',KeyQ:'back'};
-addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;const k=KEYMAP[e.code],c=e.code;if(k||c==='Enter'||c==='Tab')e.preventDefault();if(e.repeat)return;Snd.init();
+const enBoton=e=>(e.code==='Enter'||e.code==='NumpadEnter'||e.code==='Space')&&e.target&&e.target.closest&&!!e.target.closest('button,a,input,select,textarea,summary');
+addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey||e.code==='Tab'||enBoton(e))return;const k=KEYMAP[e.code],c=e.code;if(k||c==='Enter')e.preventDefault();if(e.repeat)return;Snd.init();
   if(c==='KeyM')return toggleMute();if(c==='KeyX')return toggleFull();
   if(c==='KeyH'){if(state==='play'||state==='dialog'){setPause(true);histOn=true}else if(state==='pause')histOn=!histOn;return}
   if(state==='title'){if(c==='ArrowUp'||c==='KeyW'||c==='ArrowDown'||c==='KeyS'){menuSel=(menuSel+(c==='ArrowUp'||c==='KeyW'?4:1))%5;Snd.sfx('ui');return}if(/^Digit[1-5]$/.test(c)){menuSel=+c[5]-1;start();return}}
@@ -1697,15 +1892,16 @@ addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;const k=
   if(k){K[k]=1;if(k==='back'&&state==='play')EV.usedBack=1}
   if(state==='play'){if(c==='KeyE'||c==='Enter'||c==='NumpadEnter')interact();else if(c==='KeyF')toggleFlash();else if(c==='KeyC'&&LEVEL>1)LV().sitKey();else if(c==='KeyP'||c==='Escape')setPause(true)}
   else if(c==='Enter'||c==='NumpadEnter'||c==='Space'||(state==='pause'&&c==='KeyP'))go()});
-addEventListener('keyup',e=>{const k=KEYMAP[e.code];if(k){K[k]=0;e.preventDefault()}});
+addEventListener('keyup',e=>{const k=KEYMAP[e.code];if(k){K[k]=0;if(!enBoton(e))e.preventDefault()}});
 addEventListener('blur',()=>{for(const k in K)K[k]=0;setPause(true)});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)setPause(true)});
 document.addEventListener('pointerlockchange',()=>{if(document.pointerLockElement!==hud&&lockedOnce&&(state==='play'||state==='dialog'))setPause(true);if(document.pointerLockElement===hud)lockedOnce=true});
 let lockedOnce=false,drag=null;
 addEventListener('mousemove',e=>{if(document.pointerLockElement===hud&&(state==='play'||state==='dialog')){PL.yaw+=e.movementX*.0026;PL.pitch=clamp(PL.pitch-e.movementY*.0022,-.55,.55)}});
 hud.addEventListener('contextmenu',e=>e.preventDefault());
+hud.addEventListener('pointermove',e=>{const t=state==='title'&&e.pointerType!=='touch'?menuAt(e):-1;if(t>=0&&t!==menuSel){menuSel=t;Snd.sfx('ui')}hud.style.cursor=t>=0?'pointer':''});
 hud.addEventListener('pointerdown',e=>{hud.focus({preventScroll:true});Snd.init();
-  if(state==='title'){const r=hud.getBoundingClientRect(),y=(e.clientY-r.top)/r.height*VH;if(y>112&&y<168)menuSel=clamp(Math.floor((y-112)/11),0,4)}
+  if(state==='title'){const i=menuAt(e);if(i>=0)menuSel=i}
   if(e.pointerType==='touch'){if(state!=='play'){if(state==='dialog')dlgTouch(e);else go();return}drag={id:e.pointerId,x:e.clientX,y:e.clientY};return}
   if(e.button===2){K.back=1;if(state==='play')EV.usedBack=1;return}
   if(state==='play'){if(document.pointerLockElement===hud)interact();else{lockMouse();drag={id:e.pointerId,x:e.clientX,y:e.clientY}}}else if(state==='dialog')dlgAdvance();else go()});
@@ -1714,28 +1910,61 @@ addEventListener('pointerup',e=>{if(e.button===2)K.back=0;if(drag&&e.pointerId==
 function dlgTouch(e){if(!dlg)return;if(dlg.lines)return dlgAdvance();const r=hud.getBoundingClientRect(),y=(e.clientY-r.top)/r.height*VH,bh=22+dlg.opts.length*11,y0=VH-bh-6+15,i=Math.floor((y-y0)/11);if(i>=0&&i<dlg.opts.length){dlg.sel=i;dlgAdvance()}}
 
 // ---------- página: tamaño, pantalla completa, sonido, táctil
-const bFull=document.getElementById('bFull'),bSnd=document.getElementById('bSnd');let touchOn=false;
-function fit(){const fs=document.fullscreenElement===stage,tall=touchOn&&innerWidth<innerHeight?150:0,aw=fs?innerWidth:stage.parentElement.clientWidth-4,ah=fs?innerHeight-tall:Math.max(VH,innerHeight-110);let s=Math.min(aw/VW,ah/VH);const dp=devicePixelRatio||1,q=Math.floor(s*dp)/dp;if(q/s>.9)s=q;s=Math.max(s,.4);screenEl.style.width=Math.round(VW*s)+'px';screenEl.style.height=Math.round(VH*s)+'px'}
-function toggleFull(){try{if(document.fullscreenElement)document.exitFullscreen();else{const p=stage.requestFullscreen&&stage.requestFullscreen();if(p&&p.catch)p.catch(()=>{})}}catch(e){}hud.focus({preventScroll:true})}
+const bFull=document.getElementById('bFull'),bSnd=document.getElementById('bSnd'),marco=document.getElementById('marco'),RAIZ=document.documentElement;let touchOn=false;
+// el juego lo más grande que entre sin desplazarse. Acostado y con el dedo, toda la altura: los controles van a los costados
+const enFull=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
+function fit(){const fs=enFull(),land=touchOn&&innerWidth>innerHeight,dock=touchOn&&!land;RAIZ.classList.toggle('acostado',land);RAIZ.style.setProperty('--alto',innerHeight+'px');
+  const pared=marco.parentElement.parentElement,ps=getComputedStyle(pared),b=2*(parseFloat(getComputedStyle(marco).paddingLeft)||0),an=pared.clientWidth-parseFloat(ps.paddingLeft)-parseFloat(ps.paddingRight);let aw,ah;
+  if(fs){aw=innerWidth-(land?224:0);ah=innerHeight-(dock?164:0)}else if(land){aw=an-224;ah=innerHeight}else{aw=an-b;ah=innerHeight-(marco.getBoundingClientRect().top+scrollY)-b-(dock?160:11)}
+  let s=Math.min(aw/VW,Math.max(ah,216)/VH);const dp=devicePixelRatio||1,q=Math.floor(s*dp)/dp;if(q/s>.92)s=q;s=Math.max(s,.4);const w=Math.round(VW*s);RAIZ.style.setProperty('--w',w+'px');screenEl.style.width=w+'px';screenEl.style.height=Math.round(VH*s)+'px';
+  marco.classList.toggle('sin-lados',innerWidth-w-b<150)}
+function toggleFull(){try{const p=enFull()?(document.exitFullscreen||document.webkitExitFullscreen).call(document):(stage.requestFullscreen||stage.webkitRequestFullscreen||(()=>{})).call(stage);if(p&&p.catch)p.catch(()=>{})}catch(e){}hud.focus({preventScroll:true})}
 function toggleMute(){Snd.mute(!Snd.muted);bSnd.textContent=Snd.muted?'Sonido: no':'Sonido: sí';bSnd.setAttribute('aria-pressed',String(!Snd.muted))}
 bFull.addEventListener('click',()=>{Snd.init();toggleFull()});bSnd.addEventListener('click',()=>{Snd.init();toggleMute();hud.focus({preventScroll:true})});
-addEventListener('resize',fit);document.addEventListener('fullscreenchange',()=>{fit();setTimeout(fit,120)});
-(()=>{const boxT=document.getElementById('touch');let coarse=false;try{coarse=matchMedia('(pointer: coarse)').matches}catch(e){}if(!coarse)return;touchOn=true;boxT.hidden=false;
-  const pad=document.getElementById('pad'),nub=pad.firstElementChild;let pid=null;
-  const set=e=>{const r=pad.getBoundingClientRect(),dx=(e.clientX-(r.left+r.width/2))/(r.width*.36),dy=(e.clientY-(r.top+r.height/2))/(r.height*.36),l=Math.hypot(dx,dy),m=l>1?1/l:1;stick.x=Math.abs(dx*m)<.18?0:dx*m;stick.y=Math.abs(dy*m)<.18?0:dy*m;nub.style.transform=`translate(${dx*m*r.width*.3}px,${dy*m*r.height*.3}px)`};
-  pad.addEventListener('pointerdown',e=>{e.preventDefault();Snd.init();pid=e.pointerId;pad.setPointerCapture(pid);set(e)});pad.addEventListener('pointermove',e=>{if(e.pointerId===pid)set(e)});
-  const end=e=>{if(e.pointerId!==pid)return;pid=null;stick.x=stick.y=0;nub.style.transform=''};pad.addEventListener('pointerup',end);pad.addEventListener('pointercancel',end);
+// si la página que lo contiene no deja usar la pantalla completa, el botón no promete nada
+if(!(document.fullscreenEnabled||document.webkitFullscreenEnabled))bFull.hidden=true;
+document.addEventListener('pointerlockerror',()=>{const r=document.querySelector('#hint .raton');if(r)r.textContent='Acá el navegador no presta el mouse: para mirar, arrastrá con el botón apretado o usá las flechas.'});
+addEventListener('resize',fit);for(const n of['fullscreenchange','webkitfullscreenchange'])document.addEventListener(n,()=>{fit();setTimeout(fit,120)});
+const tSit=document.getElementById('tSit');
+function tactil(){if(touchOn)return;touchOn=true;RAIZ.classList.add('tactil');document.getElementById('touch').hidden=false;
+  const pad=document.getElementById('pad'),nub=pad.firstElementChild;let pid=null,paso=0;
+  const set=e=>{const r=pad.getBoundingClientRect(),dx=(e.clientX-(r.left+r.width/2))/(r.width*.36),dy=(e.clientY-(r.top+r.height/2))/(r.height*.36),l=Math.hypot(dx,dy),m=l>1?1/l:1;stick.x=Math.abs(dx*m)<.18?0:dx*m;stick.y=Math.abs(dy*m)<.18?0:dy*m;nub.style.transform=`translate(${dx*m*r.width*.3}px,${dy*m*r.height*.3}px)`;
+    // en la portada la palanca elige el nivel, y USAR lo empieza
+    const q=state!=='title'?0:stick.y>.5?1:stick.y<-.5?-1:0;if(q&&q!==paso){menuSel=(menuSel+q+5)%5;Snd.sfx('ui')}paso=q};
+  pad.addEventListener('pointerdown',e=>{e.preventDefault();Snd.init();pid=e.pointerId;try{pad.setPointerCapture(pid)}catch(x){}set(e)});pad.addEventListener('pointermove',e=>{if(e.pointerId===pid)set(e)});
+  const end=e=>{if(e.pointerId!==pid)return;pid=null;paso=0;stick.x=stick.y=0;nub.style.transform=''};pad.addEventListener('pointerup',end);pad.addEventListener('pointercancel',end);
   const tU=document.getElementById('tUse'),tL=document.getElementById('tLuz'),tB=document.getElementById('tBack');
   tU.addEventListener('pointerdown',e=>{e.preventDefault();Snd.init();if(state==='play')interact();else if(state==='dialog')dlgAdvance();else go()});
   tL.addEventListener('pointerdown',e=>{e.preventDefault();Snd.init();toggleFlash()});
-  tB.addEventListener('pointerdown',e=>{e.preventDefault();K.back=1});const bu=()=>{K.back=0};tB.addEventListener('pointerup',bu);tB.addEventListener('pointercancel',bu);tB.addEventListener('pointerleave',bu)})();
+  tSit.addEventListener('pointerdown',e=>{e.preventDefault();Snd.init();if(state==='play'&&LEVEL>1)LV().sitKey()});
+  tB.addEventListener('pointerdown',e=>{e.preventDefault();K.back=1;if(state==='play')EV.usedBack=1});const bu=()=>{K.back=0};tB.addEventListener('pointerup',bu);tB.addEventListener('pointercancel',bu);tB.addEventListener('pointerleave',bu);fit()}
+try{if(matchMedia('(pointer: coarse)').matches)tactil()}catch(e){}
+addEventListener('pointerdown',e=>{if(e.pointerType==='touch')tactil()},true);
+// SENTAR aparece en los niveles que tienen dónde; el recuadro de foco, cuando no se está jugando
+let jug=false;
+function botonera(){const no=LEVEL<2||LEVEL===4||state==='title';if(tSit.hidden!==no)tSit.hidden=no;const j=state!=='title'&&state!=='pause'&&state!=='end';if(j!==jug){jug=j;stage.classList.toggle('jugando',j)}}
+
+// ---------- la pared y los afiches: las mismas texturas del juego, volcadas a la página
+(()=>{try{
+  const trama=(n,w,h,sc,f)=>{const[c,g]=mk(w,h);f(g,w,h,mulberry(w*7+h*13+n.length*101));const[d,e]=mk(w*sc,h*sc);e.drawImage(c,0,0,w*sc,h*sc);RAIZ.style.setProperty('--t-'+n,'url('+d.toDataURL()+')')};
+  trama('crema',96,96,4,(g,w,h,r)=>{R(g,0,0,w,h,'#d6cdb0');N(g,w,h,900,['#c9c0a4','#e0d8bc'],r);crack(g,r,w-12,h-18,'#a39a80',4)});
+  trama('celeste',96,48,4,(g,w,h,r)=>{R(g,0,0,w,h,'#5fa6cc');N(g,w,h,620,['#5598bc','#6fb4d8'],r);crack(g,r,w-12,h-18,'#4a86a6',2)});
+  trama('papel',96,96,3,(g,w,h,r)=>{N(g,w,h,420,['rgba(0,0,0,.05)','rgba(255,255,255,.07)'],r);});
+  // ladrillo con restos de cal y de afiches arrancados
+  trama('ladrillo',192,192,3,(g,w,h,r)=>{bricks(g,w,h,r,BR,'#4a3a36');for(const[x0,y0,l,a]of[[10,20,60,30],[104,96,72,44],[24,132,46,34]]){g.fillStyle='rgba(217,213,198,.5)';for(let y=0;y<a;y++){const i=r()*7|0,d=r()*9|0;for(let x=i;x<l-d;x++)if(r()<.82&&(y%6!==5||r()<.4))g.fillRect(x0+x,y0+y,1,1)}}
+    for(const[x0,y0,l,a,c]of[[128,18,34,46,'#b8ae98'],[84,60,16,20,'#a8848c'],[150,150,26,30,'#8fa4b0']])for(let y=0;y<a;y++){const i=r()*3|0,d=r()*3|0;R(g,x0+i,y0+y,l-i-d-(y>a*.7?r()*l*.5|0:0),1,shade(c,-.12*(y%9===0)))}N(g,w,h,500,['#5a2a25','#3f4a3a'],r)});
+  const ARTE={chata(g){g.drawImage(REG.chata.c,6,10);g.save();g.translate(44,0);g.scale(-1,1);g.drawImage(REG.bocina.c,0,0);g.restore();R(g,33,12,2,2,'#5a6068')}};
+  for(const c of document.querySelectorAll('canvas[data-t]')){const n=c.dataset.t,g=c.getContext('2d');g.imageSmoothingEnabled=false;if(ARTE[n])ARTE[n](g);else{const r=REG[n];c.width=r.w;c.height=r.h;g.drawImage(r.c,0,0)}}
+}catch(e){}
+  // las letras llegan después: si no llegan, quedan las del sistema
+  try{const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=IBM+Plex+Sans+Condensed:wght@400;600&display=swap';l.onload=()=>{fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit,()=>{})};document.head.appendChild(l)}catch(e){}
+})();
 
 // ---------- arranque
 reset();fit();
 const STEP=1/60;let last=0,acc=0;
-function frame(t){requestAnimationFrame(frame);const now=t/1000,dt=Math.min(.1,now-last);last=now;acc+=dt;let n=0;while(acc>=STEP&&n<5){if(!window.__frz)update(STEP);acc-=STEP;n++}if(n===5)acc=0;render();drawHUD()}
+function frame(t){requestAnimationFrame(frame);const now=t/1000,dt=Math.min(.1,now-last);last=now;acc+=dt;let n=0;while(acc>=STEP&&n<5){if(!window.__frz)update(STEP);acc-=STEP;n++}if(n===5)acc=0;render();drawHUD();botonera()}
 requestAnimationFrame(t=>{last=t/1000;frame(t)});
-if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
 
 // pruebas
 window.__stT=()=>stT;
