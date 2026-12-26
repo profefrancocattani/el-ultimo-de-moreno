@@ -2038,7 +2038,7 @@ function drawEnd(){R(H,0,0,VW,VH,'#05060c');plate('SUBISTE AL 311',VW/2,22,2);{c
 function start(){Snd.init();const n=menuSel+1;if(!subM&&GUARD.seg[n]){subM={n,sel:0,t:gt};Snd.sfx('ui');return}
   if(subM){const s=subM.sel;subM=null;if(s===2){Snd.sfx('ui');return}if(s===0&&seguir(n)){lockMouse();return}}empezar(n);lockMouse()}
 function go(){Snd.init();if(state==='title'){start();return true}if(state==='caught'&&stT>1.6){if(LEVEL>1)LV().restart();else respawn();lockMouse();return true}
-  if(state==='end'&&stT>(LEVEL===5?12:1.5)){const e=ended,n=LEVEL+1;if(e&&LEVEL<5){const b=LEVEL===1?Math.max(0,e.b-1):e.b;[0,0,L2,L3,L4,L5][n].begin(b,e);lockMouse()}else{LEVEL=1;reset();state='title';stT=0;menuSel=0}return true}
+  if(state==='end'&&stT>(LEVEL===5?9:1.5)){const e=ended,n=LEVEL+1;if(e&&LEVEL<5){const b=LEVEL===1?Math.max(0,e.b-1):e.b;[0,0,L2,L3,L4,L5][n].begin(b,e);lockMouse()}else{LEVEL=1;reset();state='title';stT=0;menuSel=0}return true}
   if(state==='pause'){if(histOn)cerrarHist();else pausaHace(pausaSel);return true}return false}
 function setPause(b){if(b&&(state==='play'||state==='dialog')){EV.wasDlg=state==='dialog';state='pause';pausaSel=0;pausaOk=false;for(const k in K)K[k]=0;if(document.pointerLockElement)document.exitPointerLock()}else if(!b&&state==='pause'){if(glCaido)return;histOn=false;state=EV.wasDlg&&dlg?'dialog':'play';lockMouse()}}
 // con el dedo no se captura el mouse: los toques siguientes llegarían sin posición
@@ -4489,8 +4489,8 @@ function drawEnd5(){R(H,0,0,VW,VH,'#05060c');const e=ended||{k:'A',c:0,t:0},a=cl
   plate('EL ÚLTIMO DE MORENO',VW/2,22,2);text(H,e.k==='B'?'ME QUEDÉ EN EL ANDÉN.':'ME SUBÍ AL TREN DE LA VÍA 2.',VW/2,70,C_AMB,{align:'center'});
   if(stT>3)wrap('EL TUPPER LLEGÓ A CASA. CON LA TAPA.\nLO LLEVÓ UN PERRO QUE EN CASA NADIE CONOCÍA.',52).forEach((l,i)=>text(H,l,VW/2,94+i*11,C_TXT,{align:'center'}));
   if(stT>6)text(H,'TIEMPO DEL ÚLTIMO TRAMO  '+m+':'+String(s).padStart(2,'0'),VW/2,130,C_DIM,{align:'center'});
-  if(stT>9)text(H,'PARA LOS QUE VUELVEN DE CURSAR EN EL ÚLTIMO.',VW/2,164,C_CEL,{align:'center'});H.globalAlpha=1;
-  if(stT>12&&((gt*2.2|0)&1))text(H,'ENTER: VOLVER AL INICIO',VW/2,208,C_DIM,{align:'center'})}
+  H.globalAlpha=1;
+  if(stT>9&&((gt*2.2|0)&1))text(H,'ENTER: VOLVER AL INICIO',VW/2,208,C_DIM,{align:'center'})}
 
 return{begin,restart,seguir,update:update5,render:render5,interact:interact5,sitKey:sitKey5,hud:hud5,drawIntro:drawIntro5,drawCaught:drawCaught5,drawEnding:drawEnding5,drawEnd:drawEnd5,mudo:()=>!!W&&W.mudo,
   clk:()=>W?HORA[W.pag]:HORA[0],
