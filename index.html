@@ -10,6 +10,12 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_AR">
 <meta property="og:title" content="El Último de Moreno">
+<meta property="og:url" content="https://profefrancocattani.github.io/el-ultimo-de-moreno/">
+<meta property="og:image" content="https://profefrancocattani.github.io/el-ultimo-de-moreno/compartir.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Una cuadra de Moreno de noche, con persianas bajas y un kiosco prendido. En el medio de la calle, un guarda de gorra, quieto.">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:description" content="Son las 00:47, el último tren a Once ya se fue y queda La Perlita. Diez minutos a pie. Alguien más salió de la estación atrás tuyo. Se juega en el navegador.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Cpath fill='%23e6e9ee' d='M1 2h14v12H1z'/%3E%3Cpath fill='%230e1014' d='M2 3h12v3H2zM2 13h12v2H2z'/%3E%3Cpath fill='%23ffb347' d='M4 4h2v1H4zM7 4h2v1H7zM10 4h2v1h-2z'/%3E%3Cpath fill='%235e8d86' d='M3 7h10v3H3z'/%3E%3Cpath fill='%2356a6d6' d='M1 11h14v1H1z'/%3E%3C/svg%3E">
 <style>
@@ -117,6 +123,13 @@ h2{font-family:var(--f-cartel);font-weight:900;font-size:1.75rem;line-height:1.0
 .teclas dd{margin:0}
 .tactil .cel{order:-1}
 .nota{font-size:.95rem}
+/* lo que todavía no jugaste está tapado con una faja de papel */
+.tapa{display:none}
+.af .tapa{margin:0;padding:12px 16px 13px;background:#f1e6c4;color:#1c1a18;border-top:3px solid #9c1c18;border-bottom:3px solid #9c1c18;font-family:var(--f-cartel);font-weight:700;font-size:1.2rem;line-height:1.2;letter-spacing:.03em;text-align:center;transform:rotate(-.6deg)}
+.tapa button{display:block;margin:8px auto 0;padding:9px 14px;min-height:44px;border:0;background:none;color:#7a1512;font:600 1rem/1.2 var(--f-texto,inherit);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.tapa button:focus-visible{outline:3px solid #1f5a7c;outline-offset:2px}
+.tapada .tapa{display:block}
+.af.tapada>h2,.af.tapada>.reglas,p.tapada{display:none}
 /* cada afiche con su imprenta */
 .af-est{--p:#f0f4f6;--t:#15181f;--a:#1f5a7c;--g:0deg;border:4px solid #24698f;padding-top:18px}
 .af-est::before{clip-path:none}
@@ -233,11 +246,12 @@ h2{font-family:var(--f-cartel);font-weight:900;font-size:1.75rem;line-height:1.0
         <dt><kbd>F</kbd></dt><dd>Prender y apagar la linterna del celular.</dd>
         <dt><kbd>E</kbd></dt><dd>Leer, usar, levantar, hablar.</dd>
         <dt><kbd>C</kbd></dt><dd>Sentarte y pararte, arriba del colectivo y del tren. En el nivel 5, en los bancos que te ofrecen.</dd>
+        <dt><kbd>1</kbd><kbd>2</kbd></dt><dd>Contestar un mensaje del celular sin dejar de caminar. No contestar también vale.</dd>
         <dt><kbd>H</kbd></dt><dd>Ver los últimos textos, por si alguno se fue antes de leerlo.</dd>
-        <dt><kbd>↑</kbd><kbd>↓</kbd></dt><dd>Elegir el nivel en la pantalla de inicio. El juego recuerda hasta cuál llegaste, con cuántos boletos y cómo terminó, en este navegador.</dd>
-        <dt><kbd>P</kbd></dt><dd>Pausa. Ahí, <kbd>I</kbd> vuelve al inicio para elegir otro nivel.</dd>
+        <dt><kbd>↑</kbd><kbd>↓</kbd></dt><dd>Elegir en la pantalla de inicio y en la pausa. El juego guarda solo en cada tramo, en este navegador: cuando volvés, te pregunta si seguís desde ahí.</dd>
+        <dt><kbd>P</kbd></dt><dd>Pausa. Ahí podés pedir textos más lentos, dejar fijas las ayudas o volver al inicio con <kbd>I</kbd>.</dd>
         <dt><kbd>M</kbd><kbd>X</kbd></dt><dd>Sonido y pantalla completa.</dd>
-        <dt class="cel">Celular</dt><dd class="cel">La palanca camina y el dedo sobre el juego gira la vista. Los botones hacen de <kbd>E</kbd>, <kbd>F</kbd>, <kbd>Espacio</kbd> y <kbd>C</kbd>.</dd>
+        <dt class="cel">Celular</dt><dd class="cel">La palanca camina y el dedo sobre el juego gira la vista. Los botones hacen de <kbd>E</kbd>, <kbd>F</kbd>, <kbd>Espacio</kbd> y <kbd>C</kbd>, y el redondo chico pone pausa. Con el celular parado, los textos y los menús salen más grandes debajo del juego. A los mensajes se les contesta tocándolos.</dd>
       </dl>
     </article>
     <article class="af af-fm">
@@ -245,25 +259,26 @@ h2{font-family:var(--f-cartel);font-weight:900;font-size:1.75rem;line-height:1.0
       <h2>El viaje</h2>
       <p>Salís de cursar, llegás al andén y el último tren a Once ya está cerrando las puertas. Queda La Perlita. La parada la mudaron por una obra y ahora está del otro lado de la vía.</p>
       <p>Son unos diez minutos a pie. Alguien más salió de la estación atrás tuyo.</p>
-      <p>En el nivel 2 ya subiste. El ramal 311 pasa por Trujui y termina en Cuartel V: cinco paradas, y la tuya es la tercera. El guarda maneja y cuenta pasajeros por el espejo.</p>
-      <p>En el nivel 3 son las 00:47 otra vez. Por la vía 2 entra un tren que no figura en la pizarra: sale de Moreno, pasa de largo Paso del Rey y Merlo, anuncia Padua y entra en Moreno. Para que el reloj avance hace falta el boleto de hoy, picado por el guarda.</p>
-      <p>En el nivel 4 el reloj corre: 00:48, Paso del Rey. Mamá escribe por el tupper de tapa azul, que quedó arriba del 311. El galpón de la línea está derecho por esa calle. Adentro, los coches duermen en fila y el turno noche tiene una sola costumbre: cuando parpadea la luz, nadie se mueve.</p>
-      <p>El nivel 5 es el último. Mamá preguntó por la tapa y estás otra vez frente al galpón, sin acordarte de haber vuelto caminando. Desde acá, todo lo que se lee lo piensa él. Conviene llegar sin saber más.</p>
-      <p class="nota">Hecho para jugar con auriculares: los pasos se escuchan del lado por el que vienen.</p>
+      <p data-n="2">En el nivel 2 ya subiste. El ramal 311 pasa por Trujui y termina en Cuartel V: cinco paradas, y la tuya es la tercera. El guarda maneja y cuenta pasajeros por el espejo.</p>
+      <p data-n="3">En el nivel 3 son las 00:47 otra vez. Por la vía 2 entra un tren que no figura en la pizarra: sale de Moreno, pasa de largo Paso del Rey y Merlo, anuncia Padua y entra en Moreno. Para que el reloj avance hace falta el boleto de hoy, picado por el guarda.</p>
+      <p data-n="4">En el nivel 4 el reloj corre: 00:48, Paso del Rey. Mamá escribe por el tupper de tapa azul, que quedó arriba del 311. El galpón de la línea está derecho por esa calle. Adentro, los coches duermen en fila y el turno noche tiene una sola costumbre: cuando parpadea la luz, nadie se mueve.</p>
+      <p data-n="5">El nivel 5 es el último. Mamá preguntó por la tapa y estás otra vez frente al galpón, sin acordarte de haber vuelto caminando. Desde acá, todo lo que se lee lo piensa él. Conviene llegar sin saber más.</p>
+      <p class="nota">Hecho para jugar con auriculares: los pasos se escuchan del lado por el que vienen, y los que vienen de atrás suenan más apagados.</p>
     </article>
     <article class="af af-chata">
       <canvas class="arte" data-t="chata" width="92" height="46" role="img" aria-label="La chata del chatarrero, con el parlante en el techo"></canvas>
       <p class="voz">Compro heladeras, baterías y horas sueltas. Las horas, sin uso.</p>
       <h2>Nivel 1: a pie</h2>
       <ul class="reglas">
-        <li><b>Si lo mirás, no camina.</b> Cuando dejás de mirarlo, avanza. Si te alcanza, volvés al último tramo.</li>
+        <li><b>Si lo mirás, no camina.</b> Cuando dejás de mirarlo, avanza, y en cada tramo camina un poco más rápido. Si te alcanza, volvés al último tramo.</li>
         <li><b>Apaga las luces por donde pasa.</b> La calle a oscuras detrás tuyo te dice dónde está.</li>
         <li><b>La linterna lo hace retroceder</b> de cerca, y gasta la batería más rápido cuando lo alumbrás.</li>
         <li><b>Hay 8 boletos viejos escondidos.</b> El guarda te pica uno al subir. Los demás viajan con vos al nivel 2.</li>
       </ul>
     </article>
-    <article class="af af-fondo">
+    <article class="af af-fondo" data-n="2">
       <canvas class="arte" data-t="mur_fondo" width="128" height="56" role="img" aria-label="Los del fondo. Gira 47 años. Los tres miran de frente"></canvas>
+      <p class="tapa">Las reglas del nivel 2 se leen cuando llegues. <button type="button">Leerlas igual</button></p>
       <h2>Nivel 2: arriba del 311</h2>
       <ul class="reglas">
         <li><b>Cuando el guarda mira por el espejo, sentate.</b> Los tubos parpadean dos segundos antes. Si te encuentra parado te pica un boleto, y sin boletos volvés al inicio del tramo.</li>
@@ -273,9 +288,10 @@ h2{font-family:var(--f-cartel);font-weight:900;font-size:1.75rem;line-height:1.0
         <li><b>El timbre a vos no te lo toma.</b> Para bajar hace falta alguien a quien sí.</li>
       </ul>
     </article>
-    <article class="af af-tito">
+    <article class="af af-tito" data-n="3">
       <canvas class="arte" data-t="mur_tito" width="128" height="56" role="img" aria-label="Pintada: Tito Conducción, 83, 99"></canvas>
       <p class="voz">Tito cumplió: tren directo a Moreno. Sale de Moreno.</p>
+      <p class="tapa">Las reglas del nivel 3 se leen cuando llegues. <button type="button">Leerlas igual</button></p>
       <h2>Nivel 3: la vuelta Moreno–Moreno</h2>
       <ul class="reglas">
         <li><b>Perder es dar otra vuelta.</b> Volvés a tu asiento, saliendo de Moreno. Lo que llevás en el bolsillo viaja con vos; los pasajeros no se acuerdan de nada.</li>
@@ -286,23 +302,25 @@ h2{font-family:var(--f-cartel);font-weight:900;font-size:1.75rem;line-height:1.0
         <li><b>Los boletos viejos también son plata.</b> La señora de la bolsa los compra. Abajo de un asiento del coche viejo aparece uno en cada vuelta.</li>
       </ul>
     </article>
-    <article class="af af-fin">
+    <article class="af af-fin" data-n="4">
       <canvas class="arte" data-t="mur_fin" width="128" height="56" role="img" aria-label="Club Fin de Vía. Pasión que espera"></canvas>
       <p class="voz">Se juegan los 43 minutos que faltan. Fecha a confirmar. Se busca arquero.</p>
+      <p class="tapa">Las reglas del nivel 4 se leen cuando llegues. <button type="button">Leerlas igual</button></p>
       <h2>Nivel 4: el galpón del 311</h2>
       <ul class="reglas">
         <li><b>Lo que anda adentro nota lo que se mueve.</b> Cuando parpadean los tubos, soltá las teclas y quedate quieto hasta que vuelva la luz.</li>
         <li><b>Atrás de un coche no te nota.</b> Si la pantalla dice «tapado», podés seguir caminando durante la mirada.</li>
-        <li><b>La linterna que gira también es movimiento.</b> Apagala o no gires mientras mira. Hacer ruido, como cerrar una puerta, lo llama.</li>
+        <li><b>La linterna que gira también es movimiento.</b> Apagala o no gires mientras mira. Hacer ruido, como cerrar una puerta, lo llama. El celular también vibra: se puede poner en silencio.</li>
         <li><b>Si te nota, quedate donde estás.</b> Va hasta el lugar donde te vio moverte, busca unos segundos y se va. Moverte con él al lado es perder.</li>
         <li><b>Perder es repetir la parte entera.</b> Son cuatro: la caminata, el galpón, el lavadero y la vuelta.</li>
         <li><b>Por un boleto viejo, el guarda camina adelante.</b> Frena antes de cada parpadeo: cuando él frena, frenás. Cobra uno por parte.</li>
         <li><b>Rocco avisa.</b> Se echa con las orejas para atrás un momento antes de cada parpadeo.</li>
       </ul>
     </article>
-    <article class="af af-santa">
+    <article class="af af-santa" data-n="5">
       <canvas class="arte" data-t="mur_santa" width="64" height="88" role="img" aria-label="Santa Espera, sentada, con una bolsa en la falda. Ya viene"></canvas>
       <p class="voz">Santa Espera. Novena todas las noches a las 00:47. Traer silla.</p>
+      <p class="tapa">Las reglas del nivel 5 se leen cuando llegues. <button type="button">Leerlas igual</button></p>
       <h2>Nivel 5: la tapa</h2>
       <ul class="reglas">
         <li><b>Lo que devolvés, se apaga.</b> Cada cosa que le devolvés a su dueño apaga una luz y un sonido, y el reloj del celular atrasa.</li>
@@ -1590,7 +1608,7 @@ let MEM={};
 let avisoT=0,avisoS='';const aviso=s=>{avisoS=s;avisoT=2.6};
 function tramo(t,d){GUARD.seg[LEVEL]={v:1,t,d:copia(d),b:PL.boletos,bat:Math.round(PL.bat),c:PL.caught,s:Math.round(PL.time),m:copia(MEM),o:objective};GUARD.ult=LEVEL;anotar();aviso('GUARDADO: '+t)}
 function seguir(n){const s=GUARD.seg[n];if(!s)return false;
-  try{LEVEL=n;reset();MEM=copia(s.m);Object.assign(PL,{boletos:s.b,bat:s.bat});const d=copia(s.d);if(n===1)seguir1(d);else LV().seguir(d);Object.assign(PL,{boletos:s.b,bat:Math.max(25,s.bat),caught:s.c,time:s.s});if(s.o){objective='';setObj(s.o)}GUARD.ult=n;aviso('SEGUÍS EN: '+s.t);return true}
+  try{LEVEL=n;reset();MEM=copia(s.m);Object.assign(PL,{boletos:s.b,bat:s.bat});const d=copia(s.d);if(n===1)seguir1(d);else LV().seguir(d);Object.assign(PL,{boletos:s.b,bat:Math.max(25,s.bat),caught:s.c,time:s.s});if(s.o&&n!==3){objective='';setObj(s.o)}GUARD.ult=n;aviso('SEGUÍS EN: '+s.t);return true}
   catch(e){console.error('tramo',e);delete GUARD.seg[n];anotar();return false}}
 // empezar un nivel desde el menú: con lo que traías la vez que llegaste, o con dos boletos si no llegaste nunca
 function empezar(n){const q=GUARD.niv[n];MEM=q?copia(q.m):{};ficha(n);GUARD.ult=n;anotar();if(n===1){LEVEL=1;reset();state='intro';stT=0}else[0,0,L2,L3,L4,L5][n].begin(q?q.b:2,q?{bat:q.bat}:null)}
@@ -1599,7 +1617,10 @@ function terminado(){delete GUARD.seg[LEVEL];if(ended&&LEVEL<5){const n=LEVEL+1,
 // al terminar el nivel 5 queda anotado el cierre: la pantalla de inicio lo dice y el andén del nivel 1 cambia
 function guardarFin(k){GUARD.fin=k;anotar()}
 // la página muestra la ficha de cada nivel recién cuando se llega
-function ficha(n){if(n>GUARD.fi)GUARD.fi=n;document.querySelectorAll('[data-n]').forEach(e=>{const v=+e.dataset.n<=GUARD.fi;e.classList.toggle('tapada',!v)})}
+function ficha(n){if(n>GUARD.fi)GUARD.fi=n;document.querySelectorAll('[data-n]').forEach(e=>{const v=+e.dataset.n<=GUARD.fi||e.dataset.leida;e.classList.toggle('tapada',!v)})}
+// la faja se puede despegar antes: hay quien prefiere leer las reglas primero
+document.querySelectorAll('.tapa button').forEach(b=>b.addEventListener('click',()=>{const a=b.closest('[data-n]');a.dataset.leida=1;a.classList.remove('tapada');const h=a.querySelector('h2');h.tabIndex=-1;h.focus({preventScroll:true})}));
+ficha(0);
 menuSel=(GUARD.ult||GUARD.lvl)-1;
 let subM=null,pausaSel=0,stAnt='title',guardaPend=false,state='title',stT=0,gt=0,objective='',objT=0,cap=null,notes=[],near=null,dlg=null,shake=0,dark=1,train={x:14,v:0,t:0,on:true},bus={x:130,on:false,stopped:false},
     app=null,kioskOn=true,gateOpen=false,blackT=0,preBlack=0,dogT=8,heartT=0,busTimer=-1,stingT=0,ended=null;
@@ -1640,8 +1661,8 @@ function reset(){Object.assign(PL,{x:52,z:85,yaw:-PI/2,pitch:0,look:0,bobT:0,bob
   Object.assign(G,{on:false,x:0,z:0,seen:false,lit:false,pose:0,grace:0,stepT:0,punchT:3});
   for(const k in EV)delete EV[k];for(const L of LIGHTS){L.on=L===BUSLIGHT?0:1;L.dieT=0;L.k=1}for(const b of BOL)b.got=false;
   kioskOn=true;gateOpen=false;gB[ix(30,23)]=1;gB[ix(31,23)]=1;const bi=COL.indexOf(BUSCOL);if(bi>=0)COL.splice(bi,1);buildNav();flowCell=-1;
-  train={x:14,v:0,t:0,on:true};bus={x:130,on:false,stopped:false};app=null;blackT=0;preBlack=0;cap=null;notes=[];dlg=null;dark=1;objective='';objT=0;busTimer=-1;shake=0;ended=null;LOG.length=0;histOn=false;capQ.length=0;CORREO.length=0;guardaPend=false;avisoT=0;G.pasoF=1}
-function checkpoint(n){EV['cp'+n]=1;if(n>PL.cp)PL.cp=n;guardaPend=true}
+  train={x:14,v:0,t:0,on:true};bus={x:130,on:false,stopped:false};app=null;blackT=0;preBlack=0;cap=null;notes=[];dlg=null;dark=1;objective='';objT=0;busTimer=-1;shake=0;ended=null;LOG.length=0;histOn=false;capQ.length=0;CORREO.length=0;guardaPend=false;avisoT=0;G.pasoF=1;G.aflo=0}
+function checkpoint(n){EV['cp'+n]=1;G.aflo=0;if(n>PL.cp)PL.cp=n;guardaPend=true}
 // el tramo del nivel 1: el punto, lo que llevás, lo que ya pasó y las luces que él apagó
 function tramo1(){const ev={};for(const k in EV)if(EV[k]&&k!=='wasDlg')ev[k]=1;tramo(CPS[PL.cp].name,{cp:PL.cp,got:BOL.map(b=>+b.got),key:PL.key,charger:PL.charger,saw:PL.sawGate,kiosk:kioskOn,gate:gateOpen,ev,off:LIGHTS.map((L,i)=>L.on?-1:i).filter(i=>i>=0)})}
 function abrirReja(){gateOpen=true;gB[ix(30,23)]=0;gB[ix(31,23)]=0;buildNav();flowCell=-1}
@@ -1649,7 +1670,7 @@ function seguir1(d){PL.cp=clamp(d.cp|0,0,7);PL.key=!!d.key;PL.charger=!!d.charge
   for(const i of d.off||[]){const L=LIGHTS[i];if(L&&L!==KIOSKLIGHT)L.on=0}if(!d.kiosk){kioskOn=false;KIOSKLIGHT.on=0}if(d.gate)abrirReja();respawn()}
 function spawnG(x,z,grace){G.on=true;G.x=x;G.z=z;G.grace=grace;G.seen=false;G.stepT=0}
 function respawn(){const c=CPS[PL.cp];PL.x=c.x;PL.z=c.z;PL.yaw=c.yaw;PL.pitch=0;PL.look=0;PL.flash=false;if(PL.bat<25)PL.bat=25;
-  if(c.g)spawnG(c.g[0],c.g[1],4.5);else G.on=false;for(const L of LIGHTS)if(L.zone>=c.zone&&L!==BUSLIGHT&&(L!==KIOSKLIGHT||kioskOn)){L.on=1;L.dieT=0}
+  if(c.g)spawnG(c.g[0],c.g[1],4.5+(G.aflo||0)*.7);else G.on=false;for(const L of LIGHTS)if(L.zone>=c.zone&&L!==BUSLIGHT&&(L!==KIOSKLIGHT||kioskOn)){L.on=1;L.dieT=0}
   blackT=0;preBlack=0;app=null;cap=null;flowCell=-1;shake=0;
   if(PL.cp===7&&!bus.stopped){bus.on=false;bus.x=130;busTimer=30;BUSLIGHT.on=0}
   state='play';stT=0}
@@ -1743,19 +1764,20 @@ function gStep(dt,speed){const cx=G.x/CS|0,cz=G.z/CS|0,d0=inG(cx,cz)?flow[ix(cx,
   const dx=tx-G.x,dz=tz-G.z,l=Math.hypot(dx,dz)||1,nx=G.x+dx/l*speed*dt,nz=G.z+dz/l*speed*dt;
   if(kioskOn){const a=Math.hypot(nx-75,nz-49.3);if(a<7.6&&a<Math.hypot(G.x-75,G.z-49.3))return false}
   G.x=nx;G.z=nz;return true}
-// lo que camina por segundo en cada tramo. Vos hacés 2,25: desde la calle, el que no mira atrás no llega
-const GVEL=[2,2,2.1,2.25,2.35,2.45,2.55,2.6];
+// lo que camina por segundo en cada tramo. Vos hacés 2,25: desde la calle, el que no mira atrás no llega.
+// Cada vez que te agarra en el mismo tramo afloja un poco, para que no se vuelva una pared
+const GVEL=[2,2,2.05,2.15,2.25,2.35,2.4,2.45],gvel=v=>Math.max(1.2,v-.2*(G.aflo||0));
 function updGuarda(dt){G.lit=false;if(!G.on){G.seen=false;return}if(G.grace>0)G.grace-=dt;if(stingT>0)stingT-=dt;
   const dx=G.x-PL.x,dz=G.z-PL.z,d=Math.hypot(dx,dz)||.001,vy=viewYaw(),fx=Math.sin(vy),fz=-Math.cos(vy),ca=(dx*fx+dz*fz)/d,dark2=blackT>0&&!PL.flash;
   const lit=PL.flash&&ca>.93&&d<13,seen=!dark2&&ca>.69&&d<(PL.flash&&ca>.9?31:25)&&los(PL.x,PL.z,G.x,G.z);
   if(seen&&!G.seen){G.pose=d>11?0:d>4.5?1:2;if(d<8&&stingT<=0){Snd.sfx('sting');stingT=14;shake=Math.max(shake,.25)}}
   G.seen=seen;G.lit=lit&&seen;
   if(seen){if(G.lit&&d<9){const nx=G.x+dx/d*1.15*dt,nz=G.z+dz/d*1.15*dt;if(!blocked(nx,nz)){G.x=nx;G.z=nz}}}
-  else if(G.grace<=0){const far=flow[ix(G.x/CS|0,G.z/CS|0)];const sp=blackT>0?3.8:far>13?3.3:GVEL[PL.cp];
+  else if(G.grace<=0){const far=flow[ix(G.x/CS|0,G.z/CS|0)];const sp=blackT>0?gvel(3.8):gvel(far>13?3.3:GVEL[PL.cp]);
     if(!(blackT>0&&d<5.5)&&gStep(dt,sp)){G.stepT-=dt*sp;if(G.stepT<=0){G.stepT=1.05;if(d<30){const pan=(dx*Math.cos(vy)+dz*Math.sin(vy))/d;Snd.sfx('gstep',{pan,c:ca,vol:Math.pow(clamp(1-d/30,0,1),1.4)})}}}
     G.punchT-=dt;if(G.punchT<=0){G.punchT=rnd(3.5,7);if(d<17){const pan=(dx*Math.cos(vy)+dz*Math.sin(vy))/d;Snd.sfx('punch',{pan,c:ca,vol:clamp(1-d/17,0,1)*.7})}}}
   for(const L of LIGHTS)if(L.kill&&L.on&&Math.hypot(L.x-G.x,L.z-G.z)<6.5){L.on=0;L.dieT=.55;const ld=Math.hypot(L.x-PL.x,L.z-PL.z);if(ld<34)Snd.sfx('buzz',{vol:clamp(1-ld/34,0,1)})}
-  if(d<1.05&&G.grace<=0&&state==='play'){state='caught';stT=0;PL.caught++;shake=.7;Snd.sfx('caught')}}
+  if(d<1.05&&G.grace<=0&&state==='play'){state='caught';stT=0;PL.caught++;G.aflo=Math.min(6,(G.aflo||0)+1);shake=.7;Snd.sfx('caught')}}
 
 // ---------- luces
 function updLights(dt){const pa=EV.pa?gt-EV.pa:-1;
@@ -1776,7 +1798,7 @@ function events(dt){const z=gZ[ix(PL.x/CS|0,PL.z/CS|0)];
     // después del cierre, a Mamá ya no le llega nada de lo que escribís
     if(GUARD.fin)notify('MAMÁ',GUARD.fin==='A'?'HOY APAGUÉ LA LUZ. NO TE ENOJES.':'DEJÉ LA LUZ PRENDIDA. DESDE ACÁ SE VE EL ANDÉN.',[['YA VOY, MA.'],['NO ME ESPERES LEVANTADA.']],true);
     else notify('MAMÁ','¿YA ESTÁS EN EL TREN? AVISÁ CUANDO LLEGUES.',[['LO PERDÍ. VOY EN COLECTIVO.',()=>{MEM.ma1='v';correo(9,'MAMÁ','A ESTA HORA NO HAY COLECTIVO. FIJATE BIEN CUÁL TOMÁS.')}],['SÍ, MA. YA SALÍ.',()=>{MEM.ma1='m';correo(9,'MAMÁ','BUENO. SENTATE CERCA DEL GUARDA.')}]])}
-  if(GUARD.fin==='B'&&!EV.yo){const dx=43.9-PL.x,dz=87.2-PL.z,d=Math.hypot(dx,dz),vy=viewYaw(),c=(dx*Math.sin(vy)-dz*Math.cos(vy))/d;if(d<3.4||(PL.flash&&d<11&&c>.93)){EV.yo=1;shake=.15;Snd.sfx('soft')}}
+  if(GUARD.fin==='B'&&!EV.yo){const dx=44.4-PL.x,dz=87.18-PL.z,d=Math.hypot(dx,dz),vy=viewYaw(),c=(dx*Math.sin(vy)-dz*Math.cos(vy))/d;if(d<3.4||(PL.flash&&d<11&&c>.93)){EV.yo=1;shake=.15;Snd.sfx('soft')}}
   if(!EV.gone&&train.x<-22){EV.gone=1;say('SE FUE. ERA EL ÚLTIMO. EN EL VIDRIO DE LA ÚLTIMA PUERTA SE VIO EL ANDÉN ENTERO. VACÍO.',5.4);setObj('SALÍ DE LA ESTACIÓN')}
   if(!EV.pa&&PL.x>57.8&&z===1){EV.pa=gt;Snd.sfx('pa');app={x:38,z:85.4,pose:0,kind:'anden',t:0}}
   if(EV.pa&&!EV.pa2&&gt-EV.pa>2.4){EV.pa2=1;say('POR EL ALTOPARLANTE, ENTRE RUIDO: "...EXHIBIR EL BOLETO AL PERSONAL". NO HAY PERSONAL.',5)}
@@ -1843,7 +1865,7 @@ function render(){if(!glOK||glCaido)return;if(LEVEL>1)return LV().render();const
   for(const s of SPR){const c=lightAt(s.x,s.y+.5,s.z,tmpC);bill(REG[s.t==='vela0'?'vela'+(((gt*9+s.x*7+s.z*3)|0)&1):s.t],s.x,s.y,s.z,s.w,s.h,c)}
   if(GUARD.fin)bill(REG.flores,GUARD.fin==='B'?45.15:44.55,.5,87.45,.27,.44,[.95,.9,.8]);
   // si te quedaste, hay alguien en tu banco, con tu mochila. Se va cuando te acercás o cuando lo alumbrás
-  if(GUARD.fin==='B'){if(!EV.yo&&!pc&&(state==='play'||state==='pause'||state==='intro')){const c=lightAt(43.9,1,87,tmpC);bill(REG.s_moch,43.9,0,87.2,1,1.36,[c[0]*.62+.03,c[1]*.62+.03,c[2]*.62+.05])}for(const[x,z,k]of VELAS1)bill(REG['vela'+(((gt*9+x*7)|0)&1)],x,.5,z,.1*k,.22*k,[1.25,1.1,.8])}
+  if(GUARD.fin==='B'){if(!EV.yo&&!pc&&(state==='play'||state==='pause'||state==='intro')){const c=lightAt(44.4,1,87,tmpC);bill(REG.s_moch,44.4,0,87.18,1,1.36,[c[0]*.62+.03,c[1]*.62+.03,c[2]*.62+.05])}for(const[x,z,k]of VELAS1)bill(REG['vela'+(((gt*9+x*7)|0)&1)],x,.5,z,.1*k,.22*k,[1.25,1.1,.8])}
   for(const b of BOL)if(!b.got){const c=lightAt(b.x,b.y+.3,b.z,tmpC);c[0]+=.25;c[1]+=.22;c[2]+=.15;bill(REG.boleto,b.x,b.y+.12+Math.sin(gt*3+b.x)*.03,b.z,.34,.34,c)}
   if(!gateOpen){const c=lightAt(62,1.5,48.6,tmpC);dynQuad([60,0,48],[62,0,48],[62,3,48],[60,3,48],REG.reja_c,c);dynQuad([62,0,48],[64,0,48],[64,3,48],[62,3,48],REG.reja,c)}
   if(kioskOn){dynQuad([74.25,1.25,48.05],[75.75,1.25,48.05],[75.75,2.25,48.05],[74.25,2.25,48.05],REG.kiosco_luz,[1,1,1]);dynQuad([73.8,3.05,48.05],[76.2,3.05,48.05],[76.2,3.65,48.05],[73.8,3.65,48.05],REG.c_kiosco,[.95,.95,.95])}
@@ -1877,16 +1899,18 @@ function drawNotes(){const act=notes.find(n=>n.op);let ny=6;for(const n of notes
 function notaAt(e){const n=notes.find(q=>q.op&&q.hit);if(!n)return-1;const r=hud.getBoundingClientRect(),y=(e.clientY-r.top)/r.height*VH,x=(e.clientX-r.left)/r.width*VW;return x>VW-152?n.hit.findIndex(h=>y>=h[0]&&y<h[1]):-1}
 // celular parado: abajo del juego hay lugar, y ahí van los textos con la letra al doble. Si algo no entra, vuelve a su lugar en la pantalla
 const letraC=document.getElementById('letra'),LT=letraC.getContext('2d'),LW=VW/2;let letraOn=false,LH=48,franja=null;
-function armarLetra(){let q=[],y=5;const nada=()=>{q=[];y=5},fila=(ls,c,fn,on)=>{const pd=fn?4:0,h=ls.length*10+pd*2;q.push({ls,c,y,h,pd,fn,on});y+=h+(fn?3:2)},cabe=(k,n)=>y<=LH+1?{k,q,n}:null;
+function armarLetra(){let q=[],y=5;const nada=()=>{q=[];y=5},fila=(ls,c,fn,on,pm,d)=>{const pd=fn?pm||4:0,h=ls.length*10+pd*2;q.push({ls,c,y,h,pd,fn,on,d});y+=h+(fn?3:2)},
+    menu=(l,sel,fn,n)=>l.forEach(([s,d],i)=>fila(wrap(s,29),i===sel?C_AMB:C_TXT,()=>fn(i),i===sel,clamp(Math.floor(((LH-4)/n-13)/2),2,4),d)),cabe=(k,n)=>y<=LH+1?{k,q,n}:null;
+  if(state==='title'){if(subM){fila([MENU[subM.n-1]],C_CEL);menu(subOps().map(m=>[m]),subM.sel,i=>{subM.sel=i;start()},4)}else menu(MENU.map((m,i)=>[m,hayTramo(i+1)?'SEGUIR':'']),menuSel,i=>{menuSel=i;start()},5);const r=cabe('menu');if(r)return r;nada()}
   if(state==='title'||state==='intro'){fila(wrap('LA PALANCA CAMINA. EL DEDO SOBRE EL JUEGO GIRA LA VISTA.',30),C_DIM);return{k:'ayuda',q}}
-  if(state==='pause')return{k:'pausa',q};
+  if(state==='pause'){if(histOn)return{k:'pausa',q};menu(PAUSA.map(([f])=>[f()]),pausaSel,pausaHace,6);const r=cabe('menu');if(r)return r;nada();return{k:'pausa',q}}
   if(state==='dialog'&&dlg){fila([dlg.who||'EL SERENO'],C_CEL);if(dlg.lines)fila(wrap(dlg.lines[dlg.li],30),C_TXT);else dlg.opts.forEach((o,i)=>fila(wrap(o[0],29),i===dlg.sel?'#ffffff':'#b4bacb',()=>{dlg.sel=i;dlgAdvance()},i===dlg.sel));return cabe('dlg')}
   if(state!=='play'&&state!=='ending')return null;
   const n=notes.find(v=>v.op);if(n&&state==='play'){fila([n.from],C_CEL);fila(wrap(n.s,30),C_TXT);n.op.forEach((o,i)=>fila(wrap(o.l,29),'#cfe6f5',()=>responder(i)));const r=cabe('op',n);if(r)return r;nada()}
   if(cap){fila(wrap(cap.s,30),C_TXT);const r=cabe('cap');if(r)return r;nada()}
   const m=notes[notes.length-1];if(m&&!m.op){fila([m.from],C_CEL);fila(wrap(m.s,30),C_TXT);if(m.vos)fila(wrap(m.vos.join(' '),30),m.no?C_DIM:'#cfe6f5');if(m.no&&m.vt>1.1)fila(['NO ENVIADO'],C_RED);const r=cabe('nota',m);if(r)return r;nada()}
   if(near&&state==='play')fila([rotulo()],C_AMB,()=>interact());return{k:'uso',q}}
-function drawLetra(){R(LT,0,0,LW,LH,'#0b0d1c');if(!franja)return;for(const f of franja.q){if(f.fn){R(LT,2,f.y,LW-4,f.h,f.on?'#ffb347':'#2a3350');R(LT,3,f.y+1,LW-6,f.h-2,'#141b30')}f.ls.forEach((l,i)=>text(LT,l,f.fn?8:6,f.y+f.pd+1+i*10,f.c))}
+function drawLetra(){R(LT,0,0,LW,LH,'#0b0d1c');if(!franja)return;for(const f of franja.q){if(f.fn){R(LT,2,f.y,LW-4,f.h,f.on?'#ffb347':'#2a3350');R(LT,3,f.y+1,LW-6,f.h-2,'#141b30')}f.ls.forEach((l,i)=>text(LT,l,f.fn?8:6,f.y+f.pd+1+i*10,f.c));if(f.d)text(LT,f.d,LW-8,f.y+f.pd+1,C_CEL,{align:'right'})}
   if(franja.k==='dlg'&&dlg&&dlg.lines&&(gt*2.5|0)&1)text(LT,'→',LW-12,LH-10,C_AMB)}
 const rotulo=()=>near.got===false?'LEVANTAR':(typeof near.label==='function'?near.label():near.label);
 function drawCap(){if(!cap||(franja&&franja.k==='cap'))return;const h=cap.lines.length*10+8,y=VH-h-50;H.fillStyle='rgba(5,6,12,.78)';H.fillRect(14,y,VW-28,h);cap.lines.forEach((l,i)=>text(H,l,VW/2,y+5+i*10,C_TXT,{align:'center'}))}
@@ -1918,19 +1942,20 @@ function dibujarHUD(){H.clearRect(0,0,VW,VH);
 const PAUSA=[[()=>'SEGUIR','P'],[()=>'TEXTOS ANTERIORES','H'],[()=>'TEXTOS: '+(GUARD.op.lento?'LENTOS':'NORMALES'),''],[()=>'AYUDAS: '+(GUARD.op.ayudas?'SIEMPRE':'SE RETIRAN'),''],[()=>'SONIDO: '+(Snd.muted?'NO':'SÍ'),'M'],[()=>pausaOk?'¿SEGURO? OTRA VEZ':'VOLVER AL INICIO','I']];
 let pausaOk=false,histDe='';const pausaPos=()=>touchOn?{x:92,y:62,dy:21,w:200}:{x:252,y:88,dy:15,w:128};
 function pausaHace(i){if(i!==5)pausaOk=false;pausaSel=i;Snd.sfx('ui');if(i===0)return setPause(false);if(i===1){histOn=true;histDe='pausa'}else if(i===2){GUARD.op.lento=!GUARD.op.lento;anotar()}else if(i===3){GUARD.op.ayudas=!GUARD.op.ayudas;anotar()}else if(i===4)toggleMute();else if(!pausaOk)pausaOk=true;else alInicio()}
-function pausaAt(e){const r=hud.getBoundingClientRect(),y=(e.clientY-r.top)/r.height*VH,x=(e.clientX-r.left)/r.width*VW,m=pausaPos(),i=Math.floor((y-m.y+(m.dy-8)/2)/m.dy);return x>m.x-6&&x<m.x+m.w?i>=0&&i<6?i:-1:-2}
+function pausaAt(e){if(franja&&franja.k==='menu')return-1;const r=hud.getBoundingClientRect(),y=(e.clientY-r.top)/r.height*VH,x=(e.clientX-r.left)/r.width*VW,m=pausaPos(),i=Math.floor((y-m.y+(m.dy-8)/2)/m.dy);return x>m.x-6&&x<m.x+m.w?i>=0&&i<6?i:-1:-2}
 function cerrarHist(){histOn=false;if(histDe==='juego')setPause(false)}
 // al inicio, con el nivel que estabas jugando elegido
 function alInicio(){const l=LEVEL;histOn=false;dlg=null;subM=null;LEVEL=1;reset();state='title';stT=0;menuSel=l-1;if(document.pointerLockElement)document.exitPointerLock()}
 function drawPausa(){H.fillStyle='rgba(5,6,12,.9)';H.fillRect(0,0,VW,VH);const m=pausaPos();if(!touchOn){const f=REG.fr_apuro.c;H.drawImage(f,(VW-f.width)/2|0,12)}plate('PAUSA',VW/2,touchOn?22:50,2);
   if(!touchOn){R(H,244,86,1,96,'#2a3350');[['MOVERSE','W A S D'],['MIRAR','MOUSE O FLECHAS'],['MIRAR HACIA ATRÁS','ESPACIO (MANTENER)'],['LINTERNA','F'],['USAR / LEER / HABLAR','E'],['CONTESTAR MENSAJES','1 Y 2']].concat(LEVEL===5?[['CAMINAR PARA ATRÁS','S']]:[]).concat(LEVEL===2||LEVEL===3||LEVEL===5?[['SENTARSE / PARARSE','C']]:[]).concat(LEVEL===3||LEVEL===5?[['CERRAR LOS OJOS','ESPACIO, SENTADO']]:[]).concat(LEVEL===4?[['QUEDARSE QUIETO','SOLTAR LAS TECLAS']]:[]).forEach(([a,b],i)=>{const y=88+i*11;text(H,a,125,y,C_DIM,{align:'right'});text(H,b,131,y,C_TXT)})}
-  PAUSA.forEach(([f,k],i)=>{const on=i===pausaSel,y=m.y+i*m.dy;if(touchOn){R(H,m.x,y-6,m.w,19,on?'#ffb347':'#2a3350');R(H,m.x+1,y-5,m.w-2,17,'#0e1220');text(H,f(),VW/2,y,on?C_AMB:C_TXT,{align:'center'})}else{if(on)R(H,m.x-4,y-3,m.w,13,'#1c2a44');text(H,f(),m.x,y,on?C_AMB:C_TXT);if(k)text(H,k,m.x+m.w-7,y,C_DIM,{align:'right'})}});
-  if(objective)text(H,objective,VW/2,200,C_AMB,{align:'center'});text(H,touchOn?'TOCÁ UNA OPCIÓN':'↑ ↓ Y ENTER, O CLIC',VW/2,217,C_DIM,{align:'center'})}
+  const abajo=!!franja&&franja.k==='menu';if(abajo)text(H,MENU[LEVEL-1],VW/2,110,C_CEL,{align:'center'});
+  if(!abajo)PAUSA.forEach(([f,k],i)=>{const on=i===pausaSel,y=m.y+i*m.dy;if(touchOn){R(H,m.x,y-6,m.w,19,on?'#ffb347':'#2a3350');R(H,m.x+1,y-5,m.w-2,17,'#0e1220');text(H,f(),VW/2,y,on?C_AMB:C_TXT,{align:'center'})}else{if(on)R(H,m.x-4,y-3,m.w,13,'#1c2a44');text(H,f(),m.x,y,on?C_AMB:C_TXT);if(k)text(H,k,m.x+m.w-7,y,C_DIM,{align:'right'})}});
+  if(objective)text(H,objective,VW/2,abajo?132:200,C_AMB,{align:'center'});if(!abajo)text(H,touchOn?'TOCÁ UNA OPCIÓN':'↑ ↓ Y ENTER, O CLIC',VW/2,217,C_DIM,{align:'center'})}
 function drawHist(){H.fillStyle='rgba(5,6,12,.95)';H.fillRect(0,0,VW,VH);text(H,'TEXTOS ANTERIORES',VW/2,9,C_AMB,{align:'center'});
   const rows=[];for(let i=LOG.length-1;i>=0&&rows.length<17;i--){const e=LOG[i],ls=wrap((e.from?e.from+': ':'')+e.t,58);for(let j=ls.length-1;j>=0;j--)rows.unshift({l:ls[j],c:e.from?C_CEL:C_TXT,gap:j===0})}
   let y=24;for(const r of rows.slice(-17)){if(r.gap&&y>24)y+=3;text(H,r.l,14,y,r.c);y+=10}
   if(!LOG.length)text(H,'TODAVÍA NO HAY NADA.',VW/2,110,C_DIM,{align:'center'});
-  if((gt*2.2|0)&1)text(H,histDe==='pausa'?'H O ENTER: VOLVER':'H O ENTER: SEGUIR',VW/2,VH-10,C_TXT,{align:'center'})}
+  if((gt*2.2|0)&1)text(H,(touchOn?'TOCÁ':'H O ENTER')+(histDe==='pausa'?': VOLVER':': SEGUIR'),VW/2,VH-10,C_TXT,{align:'center'})}
 // cartel de estación: letras blancas sobre celeste
 function plate(s,cx,y,sc,col){const w=textW(s,sc)+12*sc,h=7*sc+8*sc,x=Math.round(cx-w/2);if(sc>1&&x>50){const a=Math.round(y+h/2-18);H.drawImage(ADORNO,x+w+3,a);H.save();H.translate(x-3,0);H.scale(-1,1);H.drawImage(ADORNO,0,a);H.restore()}R(H,x-2,y-2,w+4,h+4,'#f0f4f6');R(H,x,y,w,h,col||C_CEL);text(H,s,cx,y+4*sc,'#ffffff',{align:'center',scale:sc})}
 // ---------- filete de la portada: rulos que se afinan, hojas y flores, con luz arriba y sombra abajo
@@ -1971,10 +1996,10 @@ const PORT=(()=>{const W=344,cx=172,[c,g]=mk(W,96),
 const VELO=(()=>{const[c,g]=mk(VW,VH),B=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];for(let y=0;y<VH;y++)for(let x=0;x<VW;x++){const m=clamp(1.3-Math.abs(x-192)/84,0,1)*clamp((y-84)/18,0,1)*.42,b=clamp((y-166)/18,0,1)*.6,q=Math.floor(Math.max(m,b)*6+B[(x&3)+((y&3)<<2)]/16)/6;if(q>0){g.fillStyle='rgba(5,6,12,'+q+')';g.fillRect(x,y,1,1)}}return c})();
 const MENU=['NIVEL 1 · LA PARADA','NIVEL 2 · EL RECORRIDO','NIVEL 3 · EL ANDÉN','NIVEL 4 · EL TUPPER','NIVEL 5 · LA TAPA'];
 function drawTitle(){H.drawImage(VELO,0,0);H.drawImage(PORT,(VW-PORT.width)/2|0,3);
-  const M0=menuPos(),fila=(m,y,on)=>{if(touchOn){R(H,VW/2-110,y-6,220,M0.dy-1,on?'#ffb347':'#2a3350');R(H,VW/2-109,y-5,218,M0.dy-3,'#0e1220')}
+  const M0=menuPos(),abajo=!!franja&&franja.k==='menu',fila=(m,y,on)=>{if(abajo)return;if(touchOn){R(H,VW/2-110,y-6,220,M0.dy-1,on?'#ffb347':'#2a3350');R(H,VW/2-109,y-5,218,M0.dy-3,'#0e1220')}
     if(on)text(H,'→',VW/2-textW(m)/2-12,y,C_AMB,{outline:true});text(H,m,VW/2,y,on?C_AMB:touchOn?C_TXT:'#b4bacb',{align:'center',outline:true})};
-  if(subM){text(H,MENU[subM.n-1],VW/2,M0.y,C_CEL,{align:'center',outline:true});subOps().forEach((m,i)=>fila(m,M0.y+(i+1)*M0.dy+3,i===subM.sel))}
-  else MENU.forEach((m0,i)=>fila(m0+(GUARD.seg[i+1]||(i&&i+1===GUARD.lvl)?' · GUARDADO':''),M0.y+i*M0.dy,menuSel===i));
+  if(subM){if(!abajo)text(H,MENU[subM.n-1],VW/2,M0.y,C_CEL,{align:'center',outline:true});subOps().forEach((m,i)=>fila(m,M0.y+(i+1)*M0.dy+3,i===subM.sel))}
+  else MENU.forEach((m0,i)=>fila(m0+(hayTramo(i+1)?' · GUARDADO':''),M0.y+i*M0.dy,menuSel===i));
   if(touchOn){if((gt*2.2|0)&1)text(H,subM?'TOCÁ UNA OPCIÓN':'TOCÁ UN NIVEL PARA EMPEZAR',VW/2,206,C_TXT,{align:'center',outline:true})}
   else{if((gt*2.2|0)&1)text(H,subM?'ENTER O CLIC: ELEGIR · ↑ ↓: CAMBIAR':'ENTER O CLIC: EMPEZAR · ↑ ↓: ELEGIR NIVEL',VW/2,175,C_TXT,{align:'center',outline:true});
     text(H,'W A S D: MOVERSE · MOUSE: MIRAR · E: USAR',VW/2,189,'#b4bacb',{align:'center',outline:true});text(H,'F: LINTERNA · ESPACIO: MIRAR HACIA ATRÁS',VW/2,201,'#b4bacb',{align:'center',outline:true})}
@@ -1982,8 +2007,10 @@ function drawTitle(){H.drawImage(VELO,0,0);H.drawImage(PORT,(VW-PORT.width)/2|0,
   text(H,'CON AURICULARES Y A OSCURAS',VW/2,VH-11,'#8f98b0',{align:'center',outline:true})}
 // dónde está el menú: con el dedo, los renglones son más altos
 const menuPos=()=>touchOn?{y:107,dy:19}:{y:106,dy:12};
+// hay algo guardado de ese nivel: un tramo, o haber llegado hasta ahí
+const hayTramo=n=>!!GUARD.seg[n]||(n>1&&n===GUARD.lvl);
 const subOps=()=>['SEGUIR EN '+GUARD.seg[subM.n].t,'EMPEZAR EL NIVEL','ELEGIR OTRO'];
-function menuAt(e){const r=hud.getBoundingClientRect(),y=(e.clientY-r.top)/r.height*VH,x=(e.clientX-r.left)/r.width*VW,m=menuPos(),n=subM?3:5,i=Math.floor((y-m.y-(subM?m.dy+3:0)+(m.dy-8)/2+1)/m.dy);return i>=0&&i<n&&Math.abs(x-VW/2)<112?i:-1}
+function menuAt(e){if(franja&&franja.k==='menu')return-1;const r=hud.getBoundingClientRect(),y=(e.clientY-r.top)/r.height*VH,x=(e.clientX-r.left)/r.width*VW,m=menuPos(),n=subM?3:5,i=Math.floor((y-m.y-(subM?m.dy+3:0)+(m.dy-8)/2+1)/m.dy);return i>=0&&i<n&&Math.abs(x-VW/2)<112?i:-1}
 const menuVa=d=>{if(subM)subM.sel=(subM.sel+d+3)%3;else menuSel=(menuSel+d+5)%5;Snd.sfx('ui')},menuPone=i=>{if(subM)subM.sel=i;else menuSel=i},menuEn=()=>subM?subM.sel:menuSel;
 function drawIntro(){const a=clamp(1-(stT-2.6)/.8,0,1);H.fillStyle='rgba(5,6,12,'+a+')';H.fillRect(0,0,VW,VH);if(stT<3){plate('MORENO',VW/2,70,3);if(stT>.7)text(H,'00:47 · ÚLTIMO TREN A ONCE',VW/2,128,C_AMB,{align:'center'});if(stT>1.5)text(H,'LAS PUERTAS YA ESTÁN CERRANDO',VW/2,144,C_TXT,{align:'center'})}}
 const ENDL=[[1.3,'SUBÍS. LAS PUERTAS SE CIERRAN ATRÁS TUYO.',C_TXT],[4.2,'EL COLECTIVO ARRANCA. NO HAY NADIE MÁS.',C_TXT],[7.1,'EL CHOFER NO TE PIDE LA SUBE.',C_TXT],[10,'-BOLETO, POR FAVOR.',C_RED]];
@@ -2007,7 +2034,9 @@ function go(){Snd.init();if(state==='title'){start();return true}if(state==='cau
   if(state==='end'&&stT>(LEVEL===5?12:1.5)){const e=ended,n=LEVEL+1;if(e&&LEVEL<5){const b=LEVEL===1?Math.max(0,e.b-1):e.b;[0,0,L2,L3,L4,L5][n].begin(b,e);lockMouse()}else{LEVEL=1;reset();state='title';stT=0;menuSel=0}return true}
   if(state==='pause'){if(histOn)cerrarHist();else pausaHace(pausaSel);return true}return false}
 function setPause(b){if(b&&(state==='play'||state==='dialog')){EV.wasDlg=state==='dialog';state='pause';pausaSel=0;pausaOk=false;for(const k in K)K[k]=0}else if(!b&&state==='pause'){histOn=false;state=EV.wasDlg&&dlg?'dialog':'play';lockMouse()}}
-function lockMouse(){try{const p=hud.requestPointerLock&&hud.requestPointerLock();if(p&&p.catch)p.catch(()=>{})}catch(e){}hud.focus({preventScroll:true})}
+// con el dedo no se captura el mouse: los toques siguientes llegarían sin posición
+let porDedo=false;addEventListener('pointerdown',e=>{porDedo=e.pointerType==='touch'},true);addEventListener('keydown',()=>{porDedo=false},true);
+function lockMouse(){try{const p=!porDedo&&hud.requestPointerLock&&hud.requestPointerLock();if(p&&p.catch)p.catch(()=>{})}catch(e){}hud.focus({preventScroll:true})}
 const KEYMAP={KeyW:'up',ArrowUp:'up',KeyS:'down',ArrowDown:'down',KeyA:'left',KeyD:'right',ArrowLeft:'tl',ArrowRight:'tr',Space:'back',KeyQ:'back'};
 const enBoton=e=>(e.code==='Enter'||e.code==='NumpadEnter'||e.code==='Space')&&e.target&&e.target.closest&&!!e.target.closest('button,a,input,select,textarea,summary');
 addEventListener('keydown',e=>{if(e.code==='Tab'&&(state==='play'||state==='dialog')){e.preventDefault();return}if(e.metaKey||e.ctrlKey||e.altKey||e.code==='Tab'||enBoton(e))return;const k=KEYMAP[e.code],c=e.code;if(k||c==='Enter')e.preventDefault();if(e.repeat)return;Snd.init();
@@ -2108,7 +2137,7 @@ requestAnimationFrame(t=>{last=t/1000;frame(t)});
 
 // pruebas
 window.__stT=()=>stT;
-window.Snd=Snd;window.__um={MEM,capQ,CORREO,LOG,endL1(b){LEVEL=1;state='end';stT=2;ended={b,c:1,t:300,bat:38}},get state(){return state},get level(){return LEVEL},L2:()=>L2.dbg,startL2(n){menuSel=1;L2.begin(n===undefined?2:n,null)},L3:()=>L3.dbg,startL3(n){menuSel=2;L3.begin(n===undefined?2:n,null)},L4:()=>L4.dbg,startL4(n){menuSel=3;L4.begin(n===undefined?2:n,null)},L5:()=>L5.dbg,startL5(n){menuSel=4;L5.begin(n===undefined?2:n,null)},endL4(b){LEVEL=4;state='end';stT=2;ended={b,c:2,t:600,bat:55}},get guard(){return GUARD},endL3(b){LEVEL=3;state='end';stT=2;ended={b,c:3,t:500,bat:60}},endL2(b){LEVEL=2;state='end';stT=2;ended={b,c:1,t:420,bat:52}},go(){return go()},setState(v){state=v;stT=0},key(c){dispatchEvent(new KeyboardEvent('keydown',{code:c}));dispatchEvent(new KeyboardEvent('keyup',{code:c}))},get dlg(){return dlg&&{who:dlg.who,line:dlg.lines&&dlg.lines[dlg.li],opts:dlg.opts&&dlg.opts.map(o=>o[0])}},get cap(){return cap&&cap.lines.join(' ')},get notes(){return notes.map(n=>n.from+': '+n.lines.join(' '))},PL,G,K,EV,get info(){return{state,cp:PL.cp,x:+PL.x.toFixed(1),z:+PL.z.toFixed(1),bat:Math.round(PL.bat),bol:PL.boletos,caught:PL.caught,g:G.on?[+G.x.toFixed(1),+G.z.toFixed(1),G.seen]:null,obj:objective,kiosk:kioskOn,gate:gateOpen,bus:[+bus.x.toFixed(1),bus.stopped],verts:WORLD.count,lights:LIGHTS.length,dyn:nDyn}},
+window.Snd=Snd;window.__um={get MEM(){return MEM},capQ,CORREO,LOG,endL1(b){LEVEL=1;state='end';stT=2;ended={b,c:1,t:300,bat:38}},get state(){return state},get level(){return LEVEL},L2:()=>L2.dbg,startL2(n){menuSel=1;L2.begin(n===undefined?2:n,null)},L3:()=>L3.dbg,startL3(n){menuSel=2;L3.begin(n===undefined?2:n,null)},L4:()=>L4.dbg,startL4(n){menuSel=3;L4.begin(n===undefined?2:n,null)},L5:()=>L5.dbg,startL5(n){menuSel=4;L5.begin(n===undefined?2:n,null)},endL4(b){LEVEL=4;state='end';stT=2;ended={b,c:2,t:600,bat:55}},get guard(){return GUARD},endL3(b){LEVEL=3;state='end';stT=2;ended={b,c:3,t:500,bat:60}},endL2(b){LEVEL=2;state='end';stT=2;ended={b,c:1,t:420,bat:52}},go(){return go()},setState(v){state=v;stT=0},key(c){dispatchEvent(new KeyboardEvent('keydown',{code:c}));dispatchEvent(new KeyboardEvent('keyup',{code:c}))},get dlg(){return dlg&&{who:dlg.who,line:dlg.lines&&dlg.lines[dlg.li],opts:dlg.opts&&dlg.opts.map(o=>o[0])}},get cap(){return cap&&cap.lines.join(' ')},get notes(){return notes.map(n=>n.from+': '+n.lines.join(' '))},PL,G,K,EV,get info(){return{state,cp:PL.cp,x:+PL.x.toFixed(1),z:+PL.z.toFixed(1),bat:Math.round(PL.bat),bol:PL.boletos,caught:PL.caught,g:G.on?[+G.x.toFixed(1),+G.z.toFixed(1),G.seen]:null,obj:objective,kiosk:kioskOn,gate:gateOpen,bus:[+bus.x.toFixed(1),bus.stopped],verts:WORLD.count,lights:LIGHTS.length,dyn:nDyn}},
  tp(x,z,yaw){PL.x=x;PL.z=z;if(yaw!==undefined)PL.yaw=yaw;flowCell=-1},begin(){reset();state='play';stT=0;Snd.sfx('train')},
  sim(sec,fn){for(let i=0;i<sec*60;i++){if(fn&&fn(i)===true)break;update(STEP)}render();drawHUD()},draw(){render();drawHUD()},
  atlas:()=>atlasC.toDataURL(),interact(){findNear();interact();return near&&(near.label||'boleto')},setBus(t){busTimer=t},
