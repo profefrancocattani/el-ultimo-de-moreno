@@ -38,16 +38,36 @@ El guarda y su picadora, el sereno del kiosco, la señora de la bolsa, el pibe d
 - `luzAntena(x,y,z,u,niebla,k)`: la luz roja de la antena, siempre al mismo rumbo.
 - `ruidos(dt,k)`: motos, cohetes y gallos lejanos. `k` 0 los calla.
 
-## Lo que sigue
-1. Pantalla más grande en celular: acostado y en ventanas chicas ya está; faltan el botón de pausa y los textos anteriores en táctil.
-2. Guardar por tramo, sin pisar el avance.
-3. Un guarda del nivel 1 que apure según el tramo.
-4. Carteles de ayuda que se retiran solos.
-5. Pasos que se oigan atrás. (El sonido ya se corta al cambiar de pestaña.)
-6. Más tiempo para leer, con opción "lento".
-7. Personajes que se acuerdan entre niveles.
-8. Un celular que se contesta.
-9. Una segunda vuelta distinta según el final.
-10. Imagen para compartir el enlace. (La página ya no cuenta el final.)
+## Lo que el barrio recuerda
+Lo que hacés queda en `MEM`, viaja de un nivel al otro y se guarda con cada tramo.
 
-Además: recuperar el juego si el navegador pierde el 3D. (Tab, Enter en los botones y volver al inicio desde la pausa ya están.)
+| Dato | Qué pasó | Dónde vuelve |
+|---|---|---|
+| `ma1` | N1: a Mamá le dijiste la verdad (`v`) o que ya habías salido (`m`). | Mensajes de Mamá en N1, N2 y N3. |
+| `mi` | Le contestaste a Mica (N1 a N3). | N4: ella tiene el celular sin batería desde las ocho. "¿Y a quién le contestaste?" |
+| `carg` | N2: el pibe te prestó el cargador, o no. | N3: te lo reclama igual, con otra frase. |
+| `bolsa` | N2: devolviste la bolsa (`dev`), te la quedaste (`q`) o siguió viaje (`no`). | N3: la linterna va de regalo si la devolviste. N4 y N5: de qué deuda habla la señora. |
+| `perd` | N3: le pediste perdón por la bolsa y te la perdonó. | N4: ya no te la cobra. |
+| `gd` | N4: el guarda caminó adelante por un boleto. | N5: cuando abre el galpón. |
+
+**El celular.** Los mensajes con dos respuestas se contestan sin frenar el juego, y no contestar también vale. En el nivel 4 la vibración se nota: adelanta el parpadeo. En el nivel 5 nada de lo que escribís sale: "NO ENVIADO".
+
+**La segunda vuelta** (`GUARD.fin`). Si te quedaste en el andén (`B`), en el nivel 1 hay alguien en tu banco, con tu mochila, velas y flores. Se va cuando te acercás o lo alumbrás, y no lleva texto. Si subiste (`A`), quedan las flores en el banco vacío. Los mensajes de Mamá y el afiche de Rocco cambian en los dos casos.
+
+## Cómo funciona lo que se sumó en la segunda tanda
+- `tramo(nombre,datos)` guarda y `seguir(n)` retoma. Cada nivel tiene su `seguir(d)`.
+- `say(texto,seg)` respeta un tiempo mínimo de lectura y hace fila. `ya(texto,seg)` es para lo urgente: no espera.
+- `notify(quién,texto,[[respuesta,fn],[respuesta,fn]],noSale)` y `correo(seg,quién,texto)` para lo que contestan después.
+- `pronto(texto,seg)` contesta a una tecla en el momento y después devuelve el texto que cortó. En las escenas que avanzan solas no hay fila: cada texto sale en su segundo.
+- `ayuda(clave)`: un cartel de ayuda se muestra dos veces y se retira. Si perdés, vuelve una vez.
+- `GVEL`: lo que camina el guarda del nivel 1 en cada tramo. Vos hacés 2,25.
+- `out({pan,c})`: de dónde viene un sonido. `c` 1 es adelante y -1 atrás.
+- `data-n` en la página: la ficha queda tapada hasta llegar a ese nivel.
+- `compartir.png` es la imagen del enlace. Se ve cuando el juego está publicado en su dirección.
+
+## Lo que sigue
+La lista de diez mejoras está completa. Falta lo que pide gente jugando:
+1. Probarlo en teléfonos de verdad, en Safari y en Firefox.
+2. Escucharlo con auriculares: que los pasos de atrás se ubiquen y que los ruidos del barrio no los tapen.
+3. Ver a cuántas personas alcanza el guarda del nivel 1 y ajustar `GVEL`.
+4. Revisar la voz de los textos nuevos: respuestas del celular, memoria de los personajes y segunda vuelta.

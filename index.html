@@ -355,7 +355,7 @@ function shade(hex,k){const n=parseInt(hex.slice(1),16);let r=n>>16,g=(n>>8)&255
 
 const GLY={A:[14,17,17,31,17,17,17],B:[30,17,17,30,17,17,30],C:[14,17,16,16,16,17,14],D:[30,17,17,17,17,17,30],E:[31,16,16,30,16,16,31],F:[31,16,16,30,16,16,16],G:[14,17,16,23,17,17,15],H:[17,17,17,31,17,17,17],I:[14,4,4,4,4,4,14],J:[7,2,2,2,2,18,12],K:[17,18,20,24,20,18,17],L:[16,16,16,16,16,16,31],M:[17,27,21,21,17,17,17],N:[17,25,21,19,17,17,17],O:[14,17,17,17,17,17,14],P:[30,17,17,30,16,16,16],Q:[14,17,17,17,21,18,13],R:[30,17,17,30,20,18,17],S:[15,16,16,14,1,1,30],T:[31,4,4,4,4,4,4],U:[17,17,17,17,17,17,14],V:[17,17,17,17,17,10,4],W:[17,17,17,21,21,27,17],X:[17,17,10,4,10,17,17],Y:[17,17,10,4,4,4,4],Z:[31,1,2,4,8,16,31],
 '0':[14,17,19,21,25,17,14],'1':[4,12,4,4,4,4,14],'2':[14,17,1,2,4,8,31],'3':[30,1,1,14,1,1,30],'4':[2,6,10,18,31,2,2],'5':[31,16,30,1,1,17,14],'6':[6,8,16,30,17,17,14],'7':[31,1,2,4,8,8,8],'8':[14,17,17,14,17,17,14],'9':[14,17,17,15,1,2,12],
-'.':[0,0,0,0,0,12,12],',':[0,0,0,0,12,4,8],'!':[4,4,4,4,4,0,4],'¡':[4,0,4,4,4,4,4],'?':[14,17,1,2,4,0,4],'¿':[4,0,4,8,16,17,14],':':[0,12,12,0,12,12,0],'-':[0,0,0,31,0,0,0],'+':[0,4,4,31,4,4,0],'/':[1,1,2,4,8,16,16],"'":[4,4,8,0,0,0,0],'"':[10,10,0,0,0,0,0],'(':[2,4,8,8,8,4,2],')':[8,4,2,2,2,4,8],'%':[24,25,2,4,8,19,3],'$':[4,15,20,14,5,30,4],'>':[8,4,2,1,2,4,8],'<':[2,4,8,16,8,4,2],'=':[0,0,31,0,31,0,0],'·':[0,0,0,4,0,0,0],'→':[0,4,2,31,2,4,0],'←':[0,4,8,31,8,4,0],'↑':[4,14,21,4,4,4,4],'↓':[4,4,4,4,21,14,4],'°':[6,9,6,0,0,0,0],' ':[0,0,0,0,0,0,0]};
+'.':[0,0,0,0,0,12,12],',':[0,0,0,0,12,4,8],'!':[4,4,4,4,4,0,4],'¡':[4,0,4,4,4,4,4],'?':[14,17,1,2,4,0,4],'¿':[4,0,4,8,16,17,14],':':[0,12,12,0,12,12,0],'-':[0,0,0,31,0,0,0],'—':[0,0,0,31,0,0,0],'+':[0,4,4,31,4,4,0],'/':[1,1,2,4,8,16,16],"'":[4,4,8,0,0,0,0],'"':[10,10,0,0,0,0,0],'(':[2,4,8,8,8,4,2],')':[8,4,2,2,2,4,8],'%':[24,25,2,4,8,19,3],'$':[4,15,20,14,5,30,4],'>':[8,4,2,1,2,4,8],'<':[2,4,8,16,8,4,2],'=':[0,0,31,0,31,0,0],'·':[0,0,0,4,0,0,0],'→':[0,4,2,31,2,4,0],'←':[0,4,8,31,8,4,0],'↑':[4,14,21,4,4,4,4],'↓':[4,4,4,4,21,14,4],'°':[6,9,6,0,0,0,0],' ':[0,0,0,0,0,0,0]};
 const ACC={'Á':'A','É':'E','Í':'I','Ó':'O','Ú':'U','Ñ':'N','Ü':'U'};
 const FCH=[...Object.keys(GLY),...Object.keys(ACC)],FIDX={};
 const fontBase=(()=>{const[c,g]=mk(FCH.length*6,10);g.fillStyle='#fff';FCH.forEach((ch,i)=>{FIDX[ch]=i;const rows=GLY[ACC[ch]||ch];for(let y=0;y<7;y++)for(let x=0;x<5;x++)if(rows[y]&(16>>x))g.fillRect(i*6+x,y+3,1,1);
@@ -1459,7 +1459,7 @@ const FX={
   if(k==='tierra'){noise(t,.1,.07*v,'bandpass',420+Math.random()*120,.9);noise(t+.02,.05,.03*v,'highpass',2500,.7)}
   else if(k==='asfalto'){noise(t,.06,.08*v,'lowpass',700,.8,d);voice({t,f:95,to:60,dur:.04,vol:.05*v,decay:1,dest:d})}
   else{noise(t,.045,.08*v,'bandpass',1100+Math.random()*300,1.2);voice({t,f:120,to:70,dur:.04,vol:.07*v,decay:1})}},
- gstep(t,o){const d=out(o),v=o.vol||.5;voice({t,f:210,to:95,dur:.035,vol:.3*v,decay:1,dest:d,type:'triangle'});noise(t,.025,.22*v,'bandpass',2100,2,d);noise(t+.04,.05,.05*v,'lowpass',500,.8,d)},
+ gstep(t,o){const d=out(o),v=o.vol||.5;voice({t,f:210,to:95,dur:.035,vol:.3*v,decay:1,dest:d,type:'triangle'});noise(t,.025,.22*v,'bandpass',2100,2,d);noise(t+.04,.05,.05*v,'lowpass',500,.8,d);noise(t+.05,.05,.3*v,'bandpass',4300,1,d)},
  punch(t,o){const d=out(o),v=o.vol||.6;for(const dt of[0,.11]){voice({t:t+dt,f:2500,dur:.012,vol:.16*v,type:'square',decay:1,dest:d});voice({t:t+dt,f:3350,dur:.012,vol:.1*v,type:'square',decay:1,dest:d});noise(t+dt,.03,.22*v,'highpass',2600,.8,d)}},
  heart(t,o){const v=o.vol||.5;voice({t,f:62,to:38,dur:.09,vol:.5*v,decay:1});voice({t:t+.17,f:54,to:34,dur:.1,vol:.36*v,decay:1})},
  sting(t){for(const[f,dt]of[[220,0],[233,0],[311,.01],[466,.02],[117,0]])voice({t:t+dt,f,dur:1.1,vol:.11,type:'sawtooth',a:.01,r:.5,lp:400,lp2:3200,vib:14,vr:7});noise(t,1.3,.22,'bandpass',900,.6,null,3800);voice({t,f:60,to:30,dur:.6,vol:.5,decay:1})},
@@ -1596,11 +1596,14 @@ let LEVEL=1,L2=null,L3=null,L4=null,L5=null,menuSel=0;const LV=()=>LEVEL===5?L5:
 // Cada nivel tiene lo suyo: volver a jugar uno no pisa a los demás. fi es la última ficha que se muestra en la página
 const esObj=o=>!!o&&typeof o==='object'&&!Array.isArray(o),copia=o=>JSON.parse(JSON.stringify(o)),numE=(v,a,b,d)=>typeof v==='number'&&isFinite(v)?clamp(v,a,b):d;
 const GUARD={v:2,lvl:1,bol:0,fin:'',niv:{},seg:{},ult:0,fi:1,op:{lento:false,ayudas:false},ay:{}};
-try{const g=JSON.parse(localStorage.getItem('umoreno')||'null');if(esObj(g)&&g.lvl>=1&&g.lvl<=5){GUARD.lvl=g.lvl|0;GUARD.bol=numE(g.bol,0,99,0)|0;GUARD.fin=g.fin==='A'||g.fin==='B'?g.fin:'';GUARD.ult=numE(g.ult,0,5,0)|0;GUARD.fi=Math.max(GUARD.lvl,numE(g.fi,1,5,1)|0);
+function leer(){try{const g=JSON.parse(localStorage.getItem('umoreno')||'null');if(esObj(g)&&g.lvl>=1&&g.lvl<=5){GUARD.lvl=g.lvl|0;GUARD.bol=numE(g.bol,0,99,0)|0;GUARD.fin=g.fin==='A'||g.fin==='B'?g.fin:'';GUARD.ult=numE(g.ult,0,5,0)|0;GUARD.fi=Math.max(GUARD.lvl,numE(g.fi,1,5,1)|0);GUARD.niv={};GUARD.seg={};
   for(let n=2;n<=5;n++){const q=esObj(g.niv)&&g.niv[n];if(esObj(q))GUARD.niv[n]={b:numE(q.b,0,99,2)|0,bat:numE(q.bat,0,100,70),m:esObj(q.m)?q.m:{}}}
   if(!g.v&&GUARD.lvl>1)GUARD.niv[GUARD.lvl]={b:GUARD.bol,bat:70,m:{}};
   for(let n=1;n<=5;n++){const s=esObj(g.seg)&&g.seg[n];if(esObj(s)&&s.v===1&&esObj(s.d)&&typeof s.t==='string')GUARD.seg[n]={v:1,t:s.t.slice(0,40),d:s.d,b:numE(s.b,0,99,0)|0,bat:numE(s.bat,0,100,50),c:numE(s.c,0,9999,0)|0,s:numE(s.s,0,1e6,0),m:esObj(s.m)?s.m:{},o:typeof s.o==='string'?s.o.slice(0,90):''}}
-  if(esObj(g.op)){GUARD.op.lento=!!g.op.lento;GUARD.op.ayudas=!!g.op.ayudas}if(esObj(g.ay))for(const k in g.ay)GUARD.ay[k]=numE(g.ay[k],0,9,0)|0}}catch(e){}
+  if(esObj(g.op)){GUARD.op.lento=!!g.op.lento;GUARD.op.ayudas=!!g.op.ayudas}if(esObj(g.ay))for(const k in g.ay)GUARD.ay[k]=numE(g.ay[k],0,9,0)|0}}catch(e){}}
+leer();
+// con el juego abierto en dos pestañas, cada una se entera de lo que guardó la otra
+addEventListener('storage',e=>{if(e.key==='umoreno'&&e.newValue){subM=null;leer();ficha(0)}});
 function anotar(){try{localStorage.setItem('umoreno',JSON.stringify(GUARD))}catch(e){}}
 // lo que los personajes recuerdan de vos: viaja de un nivel al otro y se guarda con cada tramo
 let MEM={};
@@ -1608,18 +1611,18 @@ let MEM={};
 let avisoT=0,avisoS='';const aviso=s=>{avisoS=s;avisoT=2.6};
 function tramo(t,d){GUARD.seg[LEVEL]={v:1,t,d:copia(d),b:PL.boletos,bat:Math.round(PL.bat),c:PL.caught,s:Math.round(PL.time),m:copia(MEM),o:objective};GUARD.ult=LEVEL;anotar();aviso('GUARDADO: '+t)}
 function seguir(n){const s=GUARD.seg[n];if(!s)return false;
-  try{LEVEL=n;reset();MEM=copia(s.m);Object.assign(PL,{boletos:s.b,bat:s.bat});const d=copia(s.d);if(n===1)seguir1(d);else LV().seguir(d);Object.assign(PL,{boletos:s.b,bat:Math.max(25,s.bat),caught:s.c,time:s.s});if(s.o&&n!==3){objective='';setObj(s.o)}GUARD.ult=n;aviso('SEGUÍS EN: '+s.t);return true}
+  try{LEVEL=n;reset();MEM=copia(s.m);Object.assign(PL,{boletos:s.b,bat:s.bat});const d=copia(s.d);d.obj=s.o;if(n===1)seguir1(d);else LV().seguir(d);Object.assign(PL,{boletos:s.b,bat:Math.max(25,s.bat),caught:s.c,time:s.s});if(s.o&&n!==3){objective='';setObj(s.o)}GUARD.ult=n;aviso('SEGUÍS EN: '+s.t);return true}
   catch(e){console.error('tramo',e);delete GUARD.seg[n];anotar();return false}}
 // empezar un nivel desde el menú: con lo que traías la vez que llegaste, o con dos boletos si no llegaste nunca
 function empezar(n){const q=GUARD.niv[n];MEM=q?copia(q.m):{};ficha(n);GUARD.ult=n;anotar();if(n===1){LEVEL=1;reset();state='intro';stT=0}else[0,0,L2,L3,L4,L5][n].begin(q?q.b:2,q?{bat:q.bat}:null)}
-// terminar un nivel: queda anotado cómo entrás al que sigue, y su tramo ya no hace falta
-function terminado(){delete GUARD.seg[LEVEL];if(ended&&LEVEL<5){const n=LEVEL+1,b=LEVEL===1?Math.max(0,ended.b-1):ended.b;GUARD.niv[n]={b,bat:Math.round(ended.bat||70),m:copia(MEM)};if(n>=GUARD.lvl){GUARD.lvl=n;GUARD.bol=b}delete GUARD.seg[n];GUARD.ult=n}else GUARD.ult=1;anotar()}
+// terminar un nivel: queda anotado cómo entrás al que sigue, y su tramo ya no hace falta. Si del que sigue había un tramo viejo, queda hasta que guardes otro
+function terminado(){delete GUARD.seg[LEVEL];if(ended&&LEVEL<5){const n=LEVEL+1,b=LEVEL===1?Math.max(0,ended.b-1):ended.b;GUARD.niv[n]={b,bat:Math.round(ended.bat||70),m:copia(MEM)};if(n>=GUARD.lvl){GUARD.lvl=n;GUARD.bol=b}GUARD.ult=n}else GUARD.ult=1;anotar()}
 // al terminar el nivel 5 queda anotado el cierre: la pantalla de inicio lo dice y el andén del nivel 1 cambia
 function guardarFin(k){GUARD.fin=k;anotar()}
 // la página muestra la ficha de cada nivel recién cuando se llega
 function ficha(n){if(n>GUARD.fi)GUARD.fi=n;document.querySelectorAll('[data-n]').forEach(e=>{const v=+e.dataset.n<=GUARD.fi||e.dataset.leida;e.classList.toggle('tapada',!v)})}
 // la faja se puede despegar antes: hay quien prefiere leer las reglas primero
-document.querySelectorAll('.tapa button').forEach(b=>b.addEventListener('click',()=>{const a=b.closest('[data-n]');a.dataset.leida=1;a.classList.remove('tapada');const h=a.querySelector('h2');h.tabIndex=-1;h.focus({preventScroll:true})}));
+document.querySelectorAll('.tapa button').forEach(b=>b.addEventListener('click',()=>{const a=b.closest('[data-n]');const y=b.getBoundingClientRect().top;a.dataset.leida=1;a.classList.remove('tapada');const h=a.querySelector('h2');h.tabIndex=-1;h.focus({preventScroll:true});scrollBy(0,h.getBoundingClientRect().top-y)}));
 ficha(0);
 menuSel=(GUARD.ult||GUARD.lvl)-1;
 let subM=null,pausaSel=0,stAnt='title',guardaPend=false,state='title',stT=0,gt=0,objective='',objT=0,cap=null,notes=[],near=null,dlg=null,shake=0,dark=1,train={x:14,v:0,t:0,on:true},bus={x:130,on:false,stopped:false},
@@ -1645,10 +1648,12 @@ function logTxt(from,t){if(!t||(LOG.length&&LOG[LOG.length-1].t===t))return;LOG.
 // Con TEXTOS LENTOS todo dura más, y en las escenas que avanzan solas lo que va más despacio es la escena
 let capQ=[],yaMismo=false;const escena=()=>state==='ending'||(LEVEL===4&&!!L4&&L4.escena()),lentoK=()=>GUARD.op.lento&&!escena()?1.6:1;
 function say(t,d){t=dedo(t);logTxt('',t);const k=lentoK(),m=(.5+t.length/20)*k,c={s:t,lines:wrap(t,58),t:Math.max((d||2.4+t.length*.05)*k,m+.4),m,e:0};
-  if(!cap)capQ.length=0;if(cap&&!yaMismo&&cap.e<cap.m){capQ.push(c);if(capQ.length>3)capQ.shift()}else cap=c}
+  const es=escena();if(!cap||es)capQ.length=0;if(cap&&!yaMismo&&!es&&cap.e<cap.m){capQ.push(c);if(capQ.length>3)capQ.shift()}else cap=c}
 // un mensaje del celular. op: hasta dos respuestas, [texto, qué pasa]. Se contesta con 1 y 2, o con el dedo, sin frenar el juego. no: la respuesta no sale
 const ya=(t,d)=>{yaMismo=true;say(t,d);yaMismo=false}; // lo urgente no espera
-function notify(from,t,op,no){const n={from,s:t,lines:wrap(t,22),t:Math.max(7.5,2+t.length/13)*lentoK(),a:0};if(op){n.op=op.map(([l,f])=>({l,f,w:wrap(l,touchOn?19:20)}));n.no=!!no;n.t=Math.max(n.t,16*lentoK())}notes.push(n);Snd.sfx('phone');logTxt(from,t);return n}
+// lo que contesta a una tecla sale en el momento, no se repite si insistís y le devuelve el turno al texto que cortó
+let prS='',prT=-9;const pronto=(t,d)=>{t=dedo(t);if(prS===t&&gt-prT<4&&gt>=prT)return;prS=t;prT=gt;const q=cap&&cap.e<cap.m?cap:null;ya(t,d);if(q){q.t=Math.max(q.t,q.m-q.e+.4);capQ.unshift(q)}};
+function notify(from,t,op,no){const n={from,s:t,lines:wrap(t,22),t:Math.max(7.5,2+t.length/13)*lentoK(),a:0};if(op){n.op=op.map(([l,f])=>({l,f,w:wrap(l,touchOn?19:20)}));n.no=!!no;n.t=Math.max(n.t,16*lentoK())}notes.push(n);if(!(LEVEL===4&&L4.callado()))Snd.sfx('phone');logTxt(from,t);return n}
 function responder(i){const n=notes.find(q=>q.op);if(!n||!n.op[i])return false;const o=n.op[i];n.op=null;n.vos=o.w;n.t=(n.no?4.6:3.6)*lentoK();n.vt=0;Snd.sfx(n.no?'nosale':'mando');logTxt(n.no?'VOS (NO ENVIADO)':'VOS',o.l);if(o.f)o.f();return true}
 // lo que te contestan llega un rato después
 const CORREO=[];const correo=(t,from,txt,op)=>CORREO.push({t,from,txt,op});
@@ -1755,7 +1760,7 @@ function findNear(){near=null;let best=9;const vy=viewYaw(),fx=Math.sin(vy),fz=-
 function interact(){yaMismo=true;try{interactuar()}finally{yaMismo=false}}
 function interactuar(){if(LEVEL>1)return LV().interact();if(!near)return;if(near.got===false){near.got=true;PL.boletos++;guardaPend=PL.cp>0;Snd.sfx('pick');say('BOLETO VIEJO DE CARTÓN. '+PL.boletos+' DE '+BOL.length+'.'+(PL.boletos===1?' HACE AÑOS QUE NO SE USAN.':''),3.2);return}
   Snd.sfx('ui');if(near.text)say(near.text);if(near.fn)near.fn()}
-function toggleFlash(){if(state!=='play')return;if(PL.bat<=0){say('SIN BATERÍA.',1.6);return}PL.flash=!PL.flash;Snd.sfx('flash')}
+function toggleFlash(){if(state!=='play')return;if(PL.bat<=0){pronto('SIN BATERÍA.',1.6);return}PL.flash=!PL.flash;Snd.sfx('flash')}
 
 // ---------- el guarda
 function gStep(dt,speed){const cx=G.x/CS|0,cz=G.z/CS|0,d0=inG(cx,cz)?flow[ix(cx,cz)]:-1;let tx=PL.x,tz=PL.z;
@@ -1799,7 +1804,7 @@ function events(dt){const z=gZ[ix(PL.x/CS|0,PL.z/CS|0)];
     if(GUARD.fin)notify('MAMÁ',GUARD.fin==='A'?'HOY APAGUÉ LA LUZ. NO TE ENOJES.':'DEJÉ LA LUZ PRENDIDA. DESDE ACÁ SE VE EL ANDÉN.',[['YA VOY, MA.'],['NO ME ESPERES LEVANTADA.']],true);
     else notify('MAMÁ','¿YA ESTÁS EN EL TREN? AVISÁ CUANDO LLEGUES.',[['LO PERDÍ. VOY EN COLECTIVO.',()=>{MEM.ma1='v';correo(9,'MAMÁ','A ESTA HORA NO HAY COLECTIVO. FIJATE BIEN CUÁL TOMÁS.')}],['SÍ, MA. YA SALÍ.',()=>{MEM.ma1='m';correo(9,'MAMÁ','BUENO. SENTATE CERCA DEL GUARDA.')}]])}
   if(GUARD.fin==='B'&&!EV.yo){const dx=44.4-PL.x,dz=87.18-PL.z,d=Math.hypot(dx,dz),vy=viewYaw(),c=(dx*Math.sin(vy)-dz*Math.cos(vy))/d;if(d<3.4||(PL.flash&&d<11&&c>.93)){EV.yo=1;shake=.15;Snd.sfx('soft')}}
-  if(!EV.gone&&train.x<-22){EV.gone=1;say('SE FUE. ERA EL ÚLTIMO. EN EL VIDRIO DE LA ÚLTIMA PUERTA SE VIO EL ANDÉN ENTERO. VACÍO.',5.4);setObj('SALÍ DE LA ESTACIÓN')}
+  if(!EV.gone&&train.x<-22){EV.gone=1;say('SE FUE. ERA EL ÚLTIMO. EN EL VIDRIO DE LA ÚLTIMA PUERTA SE VIO EL ANDÉN ENTERO. VACÍO.',5.4);if(!EV.cp1)setObj('SALÍ DE LA ESTACIÓN')}
   if(!EV.pa&&PL.x>57.8&&z===1){EV.pa=gt;Snd.sfx('pa');app={x:38,z:85.4,pose:0,kind:'anden',t:0}}
   if(EV.pa&&!EV.pa2&&gt-EV.pa>2.4){EV.pa2=1;say('POR EL ALTOPARLANTE, ENTRE RUIDO: "...EXHIBIR EL BOLETO AL PERSONAL". NO HAY PERSONAL.',5)}
   if(app&&app.kind==='anden'&&EV.pa&&gt-EV.pa>1.4+2*.85+.3)app=null;
@@ -1832,8 +1837,8 @@ function updPlay(dt){PL.time+=dt;movePlayer(dt);computeFlow();
 function update(dt){if(state!==stAnt){if(state==='end')terminado();else if(state==='caught')perdiste();else if(state==='intro')ficha(LEVEL);stAnt=state}
   if(GUARD.op.lento&&escena())dt*=.7;gt+=dt;stT+=dt;if(shake>0)shake=Math.max(0,shake-dt);if(avisoT>0)avisoT-=dt;
   // en pausa los textos esperan
-  if(state!=='pause'){if(objT>0)objT-=dt;if(cap){cap.t-=dt;cap.e+=dt;if(capQ.length?cap.e>=cap.m:cap.t<=0)cap=capQ.shift()||null}
-    for(const n of notes){if(!(n.op&&state==='dialog'))n.t-=dt;if(n.vos)n.vt+=dt;n.a+=((n.t>.5?1:0)-n.a)*Math.min(1,dt*7)}for(let i=notes.length-1;i>=0;i--)if(notes[i].t<=0)notes.splice(i,1);if(state==='play')cartero(dt)}
+  if(state!=='pause'){if(objT>0)objT-=dt;if(cap&&(state!=='dialog'||cap.e>=cap.m)){cap.t-=dt;cap.e+=dt;if(capQ.length?cap.e>=cap.m:cap.t<=0)cap=capQ.shift()||null}
+    const act=notes.find(n=>n.op);for(const n of notes){if(!(n.op&&(state==='dialog'||n!==act)))n.t-=dt;if(n.vos)n.vt+=dt;n.a+=((n.t>.5?1:0)-n.a)*Math.min(1,dt*7)}for(let i=notes.length-1;i>=0;i--)if(notes[i].t<=0)notes.splice(i,1);if(state==='play')cartero(dt)}
   if(ayS&&(state==='caught'||state==='pause'||(gt%20)<dt)){ayS=false;anotar()}
   if(LEVEL>1)return LV().update(dt);
   if(state==='title'){PL.yaw=-PI/2+Math.sin(gt*.13)*.5;PL.pitch=.02}
@@ -1891,8 +1896,8 @@ function drawPhone(){const x=VW-66,y=VH-45;box2(x,y,62,41,'#0e1220','#2a3350');t
   text(H,'LUZ',x+5,y+18,C_DIM);R(H,x+25,y+17,9,9,C_DIM);R(H,x+26,y+18,7,7,PL.flash?'#fff3c2':'#0e1220');text(H,b+'%',x+58,y+18,b>15?C_DIM:C_RED,{align:'right'});
   H.drawImage(REG.boleto.c,x+3,y+24);text(H,LEVEL>1?'X '+PL.boletos:PL.boletos+'/'+BOL.length,x+22,y+29,C_AMB)}
 // el celular: los mensajes van arriba a la derecha. Si se pueden contestar, las respuestas salen abajo, con su número
-function drawNotes(){const act=notes.find(n=>n.op);let ny=6;for(const n of notes){n.hit=null;if(franja&&franja.n===n)continue;const op=n===act,pd=touchOn?6:2;let h=14+n.lines.length*10;if(op)h+=3+n.op.reduce((a,o)=>a+o.w.length*10+pd*2,0);if(n.vos)h+=5+n.vos.length*10+(n.no?10:0);
-    const x=VW-150+Math.round((1-n.a)*160);box2(x,ny,144,h,'#122033','#56a6d6');text(H,n.from,x+5,ny+4,C_CEL);n.lines.forEach((l,i)=>text(H,l,x+5,ny+15+i*10-1,C_TXT));let y=ny+13+n.lines.length*10;
+function drawNotes(){const act=state==='play'?notes.find(n=>n.op):null;let ny=6;for(const n of notes){n.hit=null;if(franja&&franja.n===n)continue;const op=n===act,pd=touchOn?6:2,ls=n.vos&&act?[]:n.lines;let h=14+ls.length*10;if(op)h+=3+n.op.reduce((a,o)=>a+o.w.length*10+pd*2,0);if(n.vos)h+=5+n.vos.length*10+(n.no?10:0);
+    const x=VW-150+Math.round((1-n.a)*160);box2(x,ny,144,h,'#122033','#56a6d6');text(H,n.from,x+5,ny+4,C_CEL);ls.forEach((l,i)=>text(H,l,x+5,ny+15+i*10-1,C_TXT));let y=ny+13+ls.length*10;
     if(op){n.hit=[];R(H,x+4,y,136,1,'#2a4a6a');y+=2;n.op.forEach((o,i)=>{const hh=o.w.length*10+pd*2;if(touchOn)R(H,x+3,y+1,138,hh-2,'#1c3350');text(H,String(i+1),x+6,y+pd+1,C_AMB);o.w.forEach((l,j)=>text(H,l,x+17,y+pd+1+j*10,'#cfe6f5'));n.hit.push([y,y+hh]);y+=hh})}
     if(n.vos){R(H,x+4,y,136,1,'#2a4a6a');y+=4;const mal=n.no&&n.vt>1.1;n.vos.forEach((l,j)=>text(H,l,x+139,y+j*10,mal?C_DIM:'#cfe6f5',{align:'right'}));if(n.no)text(H,mal?'NO ENVIADO':'ENVIANDO...',x+139,y+n.vos.length*10,mal?C_RED:C_DIM,{align:'right'})}
     ny+=h+3}}
@@ -1920,7 +1925,7 @@ function dibujarHUD(){H.clearRect(0,0,VW,VH);
   if(!glOK){R(H,0,0,VW,VH,'#05060c');text(H,'ESTE NAVEGADOR NO PUDO INICIAR EL 3D',VW/2,100,C_TXT,{align:'center'});text(H,'PROBÁ CON OTRO NAVEGADOR O ACTIVÁ WEBGL',VW/2,116,C_DIM,{align:'center'});return}
   const two=LEVEL>1,LL=two?LV():null;
   if(state==='title')return drawTitle();if(state==='intro')return two?LL.drawIntro():drawIntro();if(state==='ending')return two?LL.drawEnding():drawEnding();if(state==='end')return two?LL.drawEnd():drawEnd();
-  if(two&&LL.mudo&&LL.mudo()){if(state==='caught')LL.drawCaught();return}
+  if(two&&LL.mudo&&LL.mudo()){if(state==='caught')LL.drawCaught();else if(state==='pause'){if(histOn)drawHist();else drawPausa()}return}
   // peligro: los bordes se cierran
   const dg=G.danger||0;if(dg>.08){H.fillStyle='rgba(60,0,6,.5)';const n=dg*90|0;for(let i=0;i<n;i++){const e=Math.random()*4|0,l=4+Math.random()*26*dg;if(e===0)H.fillRect(Math.random()*VW,0,3,l);else if(e===1)H.fillRect(Math.random()*VW,VH-l,3,l);else if(e===2)H.fillRect(0,Math.random()*VH,l,3);else H.fillRect(VW-l,Math.random()*VH,l,3)}}
   if(objT>0&&objective)text(H,objective,8,8,objT<1&&((gt*10|0)&1)?C_DIM:C_AMB,{outline:true});
@@ -1950,7 +1955,7 @@ function drawPausa(){H.fillStyle='rgba(5,6,12,.9)';H.fillRect(0,0,VW,VH);const m
   if(!touchOn){R(H,244,86,1,96,'#2a3350');[['MOVERSE','W A S D'],['MIRAR','MOUSE O FLECHAS'],['MIRAR HACIA ATRÁS','ESPACIO (MANTENER)'],['LINTERNA','F'],['USAR / LEER / HABLAR','E'],['CONTESTAR MENSAJES','1 Y 2']].concat(LEVEL===5?[['CAMINAR PARA ATRÁS','S']]:[]).concat(LEVEL===2||LEVEL===3||LEVEL===5?[['SENTARSE / PARARSE','C']]:[]).concat(LEVEL===3||LEVEL===5?[['CERRAR LOS OJOS','ESPACIO, SENTADO']]:[]).concat(LEVEL===4?[['QUEDARSE QUIETO','SOLTAR LAS TECLAS']]:[]).forEach(([a,b],i)=>{const y=88+i*11;text(H,a,125,y,C_DIM,{align:'right'});text(H,b,131,y,C_TXT)})}
   const abajo=!!franja&&franja.k==='menu';if(abajo)text(H,MENU[LEVEL-1],VW/2,110,C_CEL,{align:'center'});
   if(!abajo)PAUSA.forEach(([f,k],i)=>{const on=i===pausaSel,y=m.y+i*m.dy;if(touchOn){R(H,m.x,y-6,m.w,19,on?'#ffb347':'#2a3350');R(H,m.x+1,y-5,m.w-2,17,'#0e1220');text(H,f(),VW/2,y,on?C_AMB:C_TXT,{align:'center'})}else{if(on)R(H,m.x-4,y-3,m.w,13,'#1c2a44');text(H,f(),m.x,y,on?C_AMB:C_TXT);if(k)text(H,k,m.x+m.w-7,y,C_DIM,{align:'right'})}});
-  if(objective)text(H,objective,VW/2,abajo?132:200,C_AMB,{align:'center'});if(!abajo)text(H,touchOn?'TOCÁ UNA OPCIÓN':'↑ ↓ Y ENTER, O CLIC',VW/2,217,C_DIM,{align:'center'})}
+  if(glCaido)text(H,'SE CORTÓ EL 3D. ESPERÁ UN MOMENTO.',VW/2,abajo?132:200,C_RED,{align:'center'});else if(objective)text(H,objective,VW/2,abajo?132:200,C_AMB,{align:'center'});if(!abajo)text(H,touchOn?'TOCÁ UNA OPCIÓN':'↑ ↓ Y ENTER, O CLIC',VW/2,217,C_DIM,{align:'center'})}
 function drawHist(){H.fillStyle='rgba(5,6,12,.95)';H.fillRect(0,0,VW,VH);text(H,'TEXTOS ANTERIORES',VW/2,9,C_AMB,{align:'center'});
   const rows=[];for(let i=LOG.length-1;i>=0&&rows.length<17;i--){const e=LOG[i],ls=wrap((e.from?e.from+': ':'')+e.t,58);for(let j=ls.length-1;j>=0;j--)rows.unshift({l:ls[j],c:e.from?C_CEL:C_TXT,gap:j===0})}
   let y=24;for(const r of rows.slice(-17)){if(r.gap&&y>24)y+=3;text(H,r.l,14,y,r.c);y+=10}
@@ -2010,6 +2015,8 @@ const menuPos=()=>touchOn?{y:107,dy:19}:{y:106,dy:12};
 // hay algo guardado de ese nivel: un tramo, o haber llegado hasta ahí
 const hayTramo=n=>!!GUARD.seg[n]||(n>1&&n===GUARD.lvl);
 const subOps=()=>['SEGUIR EN '+GUARD.seg[subM.n].t,'EMPEZAR EL NIVEL','ELEGIR OTRO'];
+// el segundo toque de un doble clic no elige en el menú que se acaba de abrir
+const recien=()=>state==='title'&&!!subM&&gt-subM.t<.4;
 function menuAt(e){if(franja&&franja.k==='menu')return-1;const r=hud.getBoundingClientRect(),y=(e.clientY-r.top)/r.height*VH,x=(e.clientX-r.left)/r.width*VW,m=menuPos(),n=subM?3:5,i=Math.floor((y-m.y-(subM?m.dy+3:0)+(m.dy-8)/2+1)/m.dy);return i>=0&&i<n&&Math.abs(x-VW/2)<112?i:-1}
 const menuVa=d=>{if(subM)subM.sel=(subM.sel+d+3)%3;else menuSel=(menuSel+d+5)%5;Snd.sfx('ui')},menuPone=i=>{if(subM)subM.sel=i;else menuSel=i},menuEn=()=>subM?subM.sel:menuSel;
 function drawIntro(){const a=clamp(1-(stT-2.6)/.8,0,1);H.fillStyle='rgba(5,6,12,'+a+')';H.fillRect(0,0,VW,VH);if(stT<3){plate('MORENO',VW/2,70,3);if(stT>.7)text(H,'00:47 · ÚLTIMO TREN A ONCE',VW/2,128,C_AMB,{align:'center'});if(stT>1.5)text(H,'LAS PUERTAS YA ESTÁN CERRANDO',VW/2,144,C_TXT,{align:'center'})}}
@@ -2028,18 +2035,18 @@ function drawEnd(){R(H,0,0,VW,VH,'#05060c');plate('SUBISTE AL 311',VW/2,22,2);{c
 
 // ---------- entradas
 // si el nivel tiene un tramo guardado, pregunta: seguir desde ahí o empezarlo
-function start(){Snd.init();const n=menuSel+1;if(!subM&&GUARD.seg[n]){subM={n,sel:0};Snd.sfx('ui');return}
+function start(){Snd.init();const n=menuSel+1;if(!subM&&GUARD.seg[n]){subM={n,sel:0,t:gt};Snd.sfx('ui');return}
   if(subM){const s=subM.sel;subM=null;if(s===2){Snd.sfx('ui');return}if(s===0&&seguir(n)){lockMouse();return}}empezar(n);lockMouse()}
 function go(){Snd.init();if(state==='title'){start();return true}if(state==='caught'&&stT>1.6){if(LEVEL>1)LV().restart();else respawn();lockMouse();return true}
   if(state==='end'&&stT>(LEVEL===5?12:1.5)){const e=ended,n=LEVEL+1;if(e&&LEVEL<5){const b=LEVEL===1?Math.max(0,e.b-1):e.b;[0,0,L2,L3,L4,L5][n].begin(b,e);lockMouse()}else{LEVEL=1;reset();state='title';stT=0;menuSel=0}return true}
   if(state==='pause'){if(histOn)cerrarHist();else pausaHace(pausaSel);return true}return false}
-function setPause(b){if(b&&(state==='play'||state==='dialog')){EV.wasDlg=state==='dialog';state='pause';pausaSel=0;pausaOk=false;for(const k in K)K[k]=0}else if(!b&&state==='pause'){histOn=false;state=EV.wasDlg&&dlg?'dialog':'play';lockMouse()}}
+function setPause(b){if(b&&(state==='play'||state==='dialog')){EV.wasDlg=state==='dialog';state='pause';pausaSel=0;pausaOk=false;for(const k in K)K[k]=0;if(document.pointerLockElement)document.exitPointerLock()}else if(!b&&state==='pause'){if(glCaido)return;histOn=false;state=EV.wasDlg&&dlg?'dialog':'play';lockMouse()}}
 // con el dedo no se captura el mouse: los toques siguientes llegarían sin posición
 let porDedo=false;addEventListener('pointerdown',e=>{porDedo=e.pointerType==='touch'},true);addEventListener('keydown',()=>{porDedo=false},true);
 function lockMouse(){try{const p=!porDedo&&hud.requestPointerLock&&hud.requestPointerLock();if(p&&p.catch)p.catch(()=>{})}catch(e){}hud.focus({preventScroll:true})}
 const KEYMAP={KeyW:'up',ArrowUp:'up',KeyS:'down',ArrowDown:'down',KeyA:'left',KeyD:'right',ArrowLeft:'tl',ArrowRight:'tr',Space:'back',KeyQ:'back'};
 const enBoton=e=>(e.code==='Enter'||e.code==='NumpadEnter'||e.code==='Space')&&e.target&&e.target.closest&&!!e.target.closest('button,a,input,select,textarea,summary');
-addEventListener('keydown',e=>{if(e.code==='Tab'&&(state==='play'||state==='dialog')){e.preventDefault();return}if(e.metaKey||e.ctrlKey||e.altKey||e.code==='Tab'||enBoton(e))return;const k=KEYMAP[e.code],c=e.code;if(k||c==='Enter')e.preventDefault();if(e.repeat)return;Snd.init();
+addEventListener('keydown',e=>{if(e.code==='Tab'&&(state==='play'||state==='dialog')){e.preventDefault();return}if(e.metaKey||e.ctrlKey||e.altKey||e.code==='Tab'||enBoton(e))return;if(state==='title'&&hud.getBoundingClientRect().bottom<0)return;const k=KEYMAP[e.code],c=e.code;if(k||c==='Enter')e.preventDefault();if(e.repeat)return;Snd.init();
   if(c==='KeyI'&&state==='pause')return alInicio();
   if(c==='KeyM')return toggleMute();if(c==='KeyX')return toggleFull();
   if(c==='KeyH'){if(state==='play'||state==='dialog'){setPause(true);histOn=true;histDe='juego'}else if(state==='pause'){if(histOn)cerrarHist();else pausaHace(1)}return}
@@ -2060,7 +2067,7 @@ addEventListener('mousemove',e=>{if(document.pointerLockElement===hud&&(state===
 hud.addEventListener('contextmenu',e=>e.preventDefault());
 hud.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;let t=-1;if(state==='title'){t=menuAt(e);if(t>=0&&t!==menuEn()){menuPone(t);Snd.sfx('ui')}}else if(state==='pause'&&!histOn){t=pausaAt(e);if(t>=0&&t!==pausaSel){pausaSel=t;pausaOk=false;Snd.sfx('ui')}}hud.style.cursor=t>=0?'pointer':''});
 hud.addEventListener('pointerdown',e=>{hud.focus({preventScroll:true});Snd.init();
-  if(state==='title'){const i=menuAt(e);if(i>=0)menuPone(i);else if(e.pointerType==='touch'||subM){if(subM)subM=null;return}}
+  if(recien())return;if(state==='title'){const i=menuAt(e);if(i>=0)menuPone(i);else if(e.pointerType==='touch'||subM){if(subM)subM=null;return}}
   // en pausa: un toque elige. El primer clic para volver al juego no puede caer en VOLVER AL INICIO: esa pide dos
   if(state==='pause'){if(histOn)return cerrarHist();const i=pausaAt(e);if(i>=0)pausaHace(i);else if(i===-2&&e.pointerType!=='touch')setPause(false);return}
   if(e.pointerType==='touch'){if(state==='play'){const i=notaAt(e);if(i>=0){responder(i);return}}if(state!=='play'){if(state==='dialog')dlgTouch(e);else go();return}drag={id:e.pointerId,x:e.clientX,y:e.clientY};return}
@@ -2068,7 +2075,7 @@ hud.addEventListener('pointerdown',e=>{hud.focus({preventScroll:true});Snd.init(
   if(state==='play'){if(document.pointerLockElement===hud)interact();else{lockMouse();drag={id:e.pointerId,x:e.clientX,y:e.clientY}}}else if(state==='dialog')dlgAdvance();else go()});
 addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id||document.pointerLockElement===hud)return;const k=e.pointerType==='touch'?.007:.005;PL.yaw+=(e.clientX-drag.x)*k;PL.pitch=clamp(PL.pitch-(e.clientY-drag.y)*k*.7,-.55,.55);drag.x=e.clientX;drag.y=e.clientY});
 addEventListener('pointerup',e=>{if(e.button===2)K.back=0;if(drag&&e.pointerId===drag.id)drag=null});
-function dlgTouch(e){if(!dlg)return;if(dlg.lines)return dlgAdvance();const r=hud.getBoundingClientRect(),y=(e.clientY-r.top)/r.height*VH,fr=DLR(),bh=22+dlg.opts.length*fr,y0=VH-bh-6+15,i=Math.floor((y-y0)/fr);if(i>=0&&i<dlg.opts.length){dlg.sel=i;dlgAdvance()}}
+function dlgTouch(e){if(!dlg)return;if(dlg.lines)return dlgAdvance();if(franja&&franja.k==='dlg')return;const r=hud.getBoundingClientRect(),y=(e.clientY-r.top)/r.height*VH,fr=DLR(),bh=22+dlg.opts.length*fr,y0=VH-bh-6+15,i=Math.floor((y-y0)/fr);if(i>=0&&i<dlg.opts.length){dlg.sel=i;dlgAdvance()}}
 
 // ---------- página: tamaño, pantalla completa, sonido, táctil
 const bFull=document.getElementById('bFull'),bSnd=document.getElementById('bSnd'),marco=document.getElementById('marco'),RAIZ=document.documentElement;let touchOn=false;
@@ -2099,7 +2106,7 @@ function tactil(){if(touchOn)return;touchOn=conDedo=true;RAIZ.classList.add('tac
   pad.addEventListener('pointerdown',e=>{e.preventDefault();Snd.init();pid=e.pointerId;try{pad.setPointerCapture(pid)}catch(x){}set(e)});pad.addEventListener('pointermove',e=>{if(e.pointerId===pid)set(e)});
   const end=e=>{if(e.pointerId!==pid)return;pid=null;paso=0;stick.x=stick.y=0;nub.style.transform=''};pad.addEventListener('pointerup',end);pad.addEventListener('pointercancel',end);
   // la franja de textos también se toca: una respuesta, una opción, o seguir leyendo
-  letraC.addEventListener('pointerdown',e=>{e.preventDefault();Snd.init();if(!franja)return;const r=letraC.getBoundingClientRect(),y=(e.clientY-r.top)/r.height*LH,f=franja.q.find(q=>q.fn&&y>=q.y-2&&y<q.y+q.h+2);if(f)f.fn();else if(franja.k==='dlg'&&dlg&&dlg.lines)dlgAdvance()});
+  letraC.addEventListener('pointerdown',e=>{e.preventDefault();Snd.init();if(!franja||recien())return;const r=letraC.getBoundingClientRect(),y=(e.clientY-r.top)/r.height*LH,f=franja.q.find(q=>q.fn&&y>=q.y-2&&y<q.y+q.h+2);if(f)f.fn();else if(franja.k==='dlg'&&dlg&&dlg.lines)dlgAdvance()});
   document.getElementById('tPau').addEventListener('pointerdown',e=>{e.preventDefault();Snd.init();if(state==='pause'){if(histOn)cerrarHist();else setPause(false)}else setPause(true)});
   const tU=document.getElementById('tUse'),tL=document.getElementById('tLuz'),tB=document.getElementById('tBack');
   tU.addEventListener('pointerdown',e=>{e.preventDefault();Snd.init();if(state==='play')interact();else if(state==='dialog')dlgAdvance();else go()});
@@ -2348,7 +2355,7 @@ const fresh=()=>({s:0,v:0,seg:0,ph:'wait',phT:2.6,dw:0,segT:0,kickT:0,bump:0,bum
   ev:{},caughtBy:'',caughtWho:'',end:null});
 const BOL2=[{x:1.9,y:.6,z:2.05},{x:9.9,y:.04,z:2.12}];
 function snap(t){W.obj=objective;SNAP={w:copia(W),bol:PL.boletos,bat:PL.bat};if(t)tramo(t,{w:SNAP.w})}
-function seguir(d){SNAP={w:d.w,bol:PL.boletos,bat:PL.bat};restart()}
+function seguir(d){SNAP={w:Object.assign(fresh(),d.w),bol:PL.boletos,bat:PL.bat};restart()}
 function begin(bol,carry){const bat=carry&&carry.bat?carry.bat:70;LEVEL=2;reset();
   Object.assign(PL,{boletos:bol,bat:Math.max(45,bat),x:1.8,z:1.1,yaw:PI/2,pitch:0,time:0});
   W=fresh();W.carry=!!carry;G.danger=0;state='intro';stT=0;near=null;snap()}
@@ -2364,7 +2371,7 @@ function freeNear(x,z){let b=-1,bd=99;for(let i=0;i<SEATS.length;i++){if(occ(i))
 function nearSeat(){let b=-1,bd=1.15;for(let i=0;i<SEATS.length;i++){if(occ(i))continue;const d=Math.hypot(SEATS[i].x-PL.x,SEATS[i].z-PL.z);if(d<bd){bd=d;b=i}}return b}
 function sitDown(i){W.sit=i;PL.x=SEATS[i].x-.05;PL.z=SEATS[i].z;Snd.sfx('sit');if(!W.ev.sat){W.ev.sat=1;if(W.seg===0&&W.gaze.n===0)setObj('QUEDATE SENTADO CUANDO EL GUARDA MIRE POR EL ESPEJO')}}
 function standUp(){const s=SEATS[W.sit];W.sit=-1;if(s.k==='B'){PL.x=10.05;PL.z=clamp(s.z,1,1.5)}else{PL.x=clamp(s.x-.25,2.15,10.05);PL.z=s.k==='R'?1.02:1.48}Snd.sfx('sit')}
-function sitKey(){if(state!=='play')return;if(W.sit>=0)standUp();else{const i=nearSeat();if(i>=0)sitDown(i);else say('NO HAY ASIENTO LIBRE A MANO.',1.6)}}
+function sitKey(){if(state!=='play')return;if(W.sit>=0)standUp();else{const i=nearSeat();if(i>=0)sitDown(i);else pronto('NO HAY ASIENTO LIBRE A MANO.',1.6)}}
 
 // ---------- quien juega
 const walkable=(x,z)=>{for(const r of WALK)if(x>=r[0]&&x<=r[2]&&z>=r[1]&&z<=r[3])return true;return W.exitOpen&&x>=5.95&&x<=7.05&&z>=-1.3&&z<=.5};
@@ -2426,7 +2433,7 @@ function finalStop(dt){W.dw+=dt;const t=W.dw,p=W.pibe;
 
 // ---------- la mirada del guarda
 function punched(){const g=W.gaze;if(PL.boletos>0){PL.boletos--;W.susp=0;g.imm=8;g.ph='idle';g.n++;g.next=gazeGap()+3;W.stare=false;shake=.35;Snd.sfx('punch',{vol:1.1});
-    say('SIN SOLTAR EL VOLANTE, EL GUARDA LEVANTA LA PICADORA. CLAC. '+(PL.boletos===0?'ERA TU ÚLTIMO BOLETO.':PL.boletos===1?'TE QUEDA 1 BOLETO.':'TE QUEDAN '+PL.boletos+' BOLETOS.'),4.6)}
+    ya('SIN SOLTAR EL VOLANTE, EL GUARDA LEVANTA LA PICADORA. CLAC. '+(PL.boletos===0?'ERA TU ÚLTIMO BOLETO.':PL.boletos===1?'TE QUEDA 1 BOLETO.':'TE QUEDAN '+PL.boletos+' BOLETOS.'),4.6)}
   else fail('mirada')}
 function gazeStep(dt){const g=W.gaze,rem=S2[W.seg]-W.s;if(g.imm>0)g.imm-=dt;
   if(W.ph!=='run'&&g.ph!=='idle'){g.ph='idle';g.n++;g.next=gazeGap();W.stare=false}   // frenado en una parada, mira la calle
@@ -2495,14 +2502,14 @@ function script(dt){const e=W.ev,rem=S2[W.seg]-W.s,g=W.gaze;W.segT+=dt;if(W.kick
     if(!e.c2&&rem<64){e.c2=1;Snd.sfx('soft');say('EL COLECTIVO AFLOJA. EN LA PARADA DE TRUJUI HAY TRES ESPERANDO. LOS TRES CON GORRA.',5.2)}}
   else if(W.seg===3){
     if(!e.d1&&W.segT>1.7){e.d1=1;notify('MAMÁ',MEM.ma1==='m'?'¿NO IBAS EN EL TREN? TE VIERON SUBIR AL 311. EL ÚLTIMO PASÓ A LAS ONCE.':'TE LLAMO Y NO DA TONO. EL ÚLTIMO 311 PASÓ A LAS ONCE.',[['ESTOY LLEGANDO, MA.',()=>correo(10,'MAMÁ','ESO DIJISTE HACE UN RATO. ¿O FUE AYER?')],['NO SÉ POR DÓNDE ESTOY.',()=>correo(10,'MAMÁ','BUSCÁ LA LUZ ROJA DE LA ANTENA. PARA ESE LADO ESTÁ CASA.')]]);
-      if(W.bag.st==='floor'&&W.dona.st==='sit'){say('—¡AY, LA BOLSA! ¡NENE, SE ME FUE AL FONDO!',4);setObj('ALCANZALE LA BOLSA A LA SEÑORA: RODÓ AL FONDO')}}
+      if(W.bag.st==='floor'&&W.dona.st==='sit'){say('—¡AY, LA BOLSA! ¡NENE, SE ME FUE AL FONDO!',4);setObj('LLEVALE LA BOLSA: RODÓ AL FONDO')}}
     if(!e.d2&&rem<230){e.d2=1;say('SE ACABARON LAS CASAS. DE ACÁ EN MÁS, ALAMBRADO Y CAMPO.')}}
   // los tramos se repiten y él se da cuenta: la sede del club pasa cada tres
   const calmo=!cap&&g.ph==='idle'&&g.next>3&&(G.danger||0)<.15&&W.v>5;
   if(calmo&&!e.sede&&(W.seg===1||W.seg===2)){const n=Math.round((W.s-49)/TILE),x=W.s-49-n*TILE;if(n%3===0&&n>8&&x>-10&&x<-2){e.sede=1;say('OTRA VEZ LA SEDE DE FIN DE VÍA. VAN '+['CUATRO','CINCO','SEIS','SIETE'][n/3-3]+'. EL 311 NO DOBLÓ EN TODO EL VIAJE.',4.8)}}
   if(calmo&&g.next>6&&!e.chata&&W.seg===3){const n=Math.round((W.s-82)/TILE),x=W.s-82-n*TILE;if(!(n&1)&&x>-18&&x<-8){e.chata=1;Snd.sfx('chatarra',{vol:.3,pan:rel(x,-2).pan})}}
   if(W.seg===4){const d=W.s-S2[3];
-    if(!e.e1&&W.segT>2.2){e.e1=1;say('LA SEÑORA BAJÓ. QUEDAN EL PIBE DORMIDO, VOS Y LOS DEL FONDO.');notify('MICA UNM','EN CUARTEL V EL 311 TERMINA EN CRUCE DERQUI. BAJATE AHÍ. NO SIGAS.')}
+    if(!e.e1&&W.segT>2.2){e.e1=1;say('LA SEÑORA BAJÓ. QUEDAN EL PIBE'+(W.pibe.awake?'':' DORMIDO')+', VOS Y LOS DEL FONDO.');notify('MICA UNM','EN CUARTEL V EL 311 TERMINA EN CRUCE DERQUI. BAJATE AHÍ. NO SIGAS.')}
     if(!e.e2&&d>300){e.e2=1;killTube(3)}
     if(!e.e3&&d>470){e.e3=1;W.tubeFl[2]=1}
     if(!e.e4&&rem<270&&!W.pibe.awake){e.e4=1;say('EL PIBE SIGUE DORMIDO. SI NADIE TOCA EL TIMBRE, ESTE NO PARA.',4.6)}
@@ -2962,7 +2969,7 @@ function occ(i){if(W.sit===i)return 1;for(const k in NPC)if(NPC[k].seat===i)retu
 function nearSeat(){let b=-1,bd=1.15;for(let i=0;i<SEATS.length;i++){const s=SEATS[i];if(s.k==='S'||occ(i))continue;const d=Math.hypot(s.x-PL.x,s.z-PL.z);if(d<bd){bd=d;b=i}}return b}
 function sitDown(i){const s=SEATS[i];W.sit=i;PL.x=s.x-(s.k==='V'?.05:0);PL.z=s.z;PL.yaw=s.yaw;PL.pitch=0;Snd.sfx('sit')}
 function standUp(){const s=SEATS[W.sit];W.sit=-1;if(s.k==='F'){PL.x=s.ex;PL.z=s.ez}else if(s.k==='V'){PL.x=clamp(s.x-.25,12.15,21.85);PL.z=s.side?1.72:1.08}else{PL.x=s.x;PL.z=s.side?2.02:.78}Snd.sfx('sit')}
-function sitKey(){if(state!=='play'||W.out||W.fin)return;if(W.sit>=0)return standUp();const i=nearSeat();if(i>=0)sitDown(i);else say(coach(PL.x)==='S'?'ASIENTOS RESERVADOS PARA LOS DEL FONDO. NO INSISTÍS.':'NO HAY ASIENTO LIBRE A MANO.',2.4)}
+function sitKey(){if(state!=='play'||W.out||W.fin)return;if(W.sit>=0)return standUp();const i=nearSeat();if(i>=0)sitDown(i);else pronto(coach(PL.x)==='S'?'ASIENTOS RESERVADOS PARA LOS DEL FONDO. NO INSISTÍS.':'NO HAY ASIENTO LIBRE A MANO.',2.4)}
 
 // ---------- quien juega
 const doorOK=()=>W.ph==='stop'&&W.doorO&&W.door>.5;
@@ -3026,9 +3033,9 @@ function script(){if(W.ph==='open')return opening();if(W.lap<1||W.out)return;con
   // es siempre el mismo mensaje. Las dos primeras vueltas todavía se lo contestás
   if(W.t>6&&on('ma'))notify('MAMÁ','¿YA ESTÁS EN EL TREN? AVISÁ CUANDO LLEGUES.',l===1?[[MEM.ma1==='m'?'AHORA SÍ, MA.':'SÍ, MA.',()=>correo(9,'MAMÁ','TE ESPERO LEVANTADA.')],['CREO QUE SÍ.',()=>correo(9,'MAMÁ','¿CÓMO QUE CREÉS? ¿ESTÁS O NO ESTÁS?')]]:l===2?[['YA TE DIJE QUE SÍ.',()=>correo(9,'MAMÁ','NO ME DIJISTE NADA. ESTOY MIRANDO EL TELÉFONO DESDE HOY.')],['¿QUÉ HORA TENÉS VOS?',()=>correo(9,'MAMÁ','LAS CUATRO Y PICO. ¿POR?')]]:null);
   if(l===1&&W.t>10&&on('g1'))goal();
-  if(l===2&&W.t>3&&on('carg'))say('REVISÁS LA MOCHILA. EL CARGADOR DEL PIBE ESTÁ OTRA VEZ AHÍ. EL TREN NO SE ACUERDA DE NADA.',5);
+  if(l===2&&W.t>3&&on('carg'))say(MEM.carg===false&&!W.p.gave&&!W.ev.pib?'REVISÁS LA MOCHILA. HAY UN CARGADOR QUE NO ES TUYO.':'REVISÁS LA MOCHILA. EL CARGADOR DEL PIBE ESTÁ OTRA VEZ AHÍ. EL TREN NO SE ACUERDA DE NADA.',5);
   if(l===2&&W.t>42&&on('sube'))notify('SUBE','TU SALDO ES -$480. CARGÁ PARA SEGUIR VIAJANDO.');
-  if(l===3&&W.t>42&&on('mica'))notify('MICA UNM','¿LLEGASTE?',[['NO.',()=>{MEM.mi=1;correo(6,'MICA UNM','AH.')}],['ESTOY LLEGANDO.',()=>{MEM.mi=1;correo(6,'MICA UNM','SIEMPRE ESTÁS LLEGANDO.')}]]);
+  if(l===3&&W.t>22&&on('mica'))notify('MICA UNM','¿LLEGASTE?',[['NO.',()=>{MEM.mi=1;correo(6,'MICA UNM','AH.')}],['ESTOY LLEGANDO.',()=>{MEM.mi=1;correo(6,'MICA UNM','SIEMPRE ESTÁS LLEGANDO.')}]]);
   if(l>=4&&W.t>42&&on('tp'))notify('GRUPO TP FINAL','YO PUEDO HACER LA CARÁTULA.');
   if(l===1&&u>190&&on('dem'))pa('"...CIRCULA CON DEMORA. LA DEMORA ES DE CERO MINUTOS, DESDE HACE BASTANTE".',5.6);
   if(u>330&&on('pdr'))pa('"ESTACIÓN PASO DEL REY. ESTA FORMACIÓN NO SE DETIENE EN PASO DEL REY'+(l>=3?'. TAMPOCO EN LAS DEMÁS".':'".'),5.4);
@@ -3042,11 +3049,11 @@ function script(){if(W.ph==='open')return opening();if(W.lap<1||W.out)return;con
 // ---------- la ronda del guarda: de la cola a la cabeza, picando
 const PUNCH_X=[37.9,20.6,16.4,13.45,11.4,7.7,2.63];
 function punched(why){const r=W.Rd;r.passed=true;r.ph='walk';r.pause=1.2;shake=.45;W.peek=.9;
-  if(PL.boletos>0){PL.boletos--;Snd.sfx('punch',{vol:1.2});say((why==='p'?'TE ENCUENTRA PARADO.':why==='d'?'TE VE DESPIERTO.':'ABRISTE LOS OJOS ANTES DE TIEMPO.')+' CLAC. TE PICA UN BOLETO VIEJO. '+(PL.boletos===0?'ERA EL ÚLTIMO.':PL.boletos===1?'TE QUEDA 1.':'TE QUEDAN '+PL.boletos+'.'),4.8)}
+  if(PL.boletos>0){PL.boletos--;Snd.sfx('punch',{vol:1.2});ya((why==='p'?'TE ENCUENTRA PARADO.':why==='d'?'TE VE DESPIERTO.':'ABRISTE LOS OJOS ANTES DE TIEMPO.')+' CLAC. TE PICA UN BOLETO VIEJO. '+(PL.boletos===0?'ERA EL ÚLTIMO.':PL.boletos===1?'TE QUEDA 1.':'TE QUEDAN '+PL.boletos+'.'),4.8)}
   else loop('CLAC.',why==='p'?'PARADO Y SIN BOLETO NO SE VIAJA.':why==='d'?'DESPIERTO Y SIN BOLETO NO SE VIAJA.':'ESPIASTE. Y NO TENÍAS CON QUÉ PAGARLO.')}
 const STAND_EV=[
  [[1.5,()=>{Snd.sfx('punch',{vol:.35,pan:.3});say('(LA PICADORA HACE CLAC, CLAC, EN EL AIRE.)',2.2)}]],
- [[1.2,()=>{Snd.sfx('vibra');say('(VIBRA EL CELULAR.)',1.5);W.queue.push(['MAMÁ','EL DE TAPA AZUL. NO EL OTRO.'])}],[2.5,()=>{Snd.sfx('vibra');say('(VIBRA OTRA VEZ.)',1.2);W.queue.push(['GRUPO TP FINAL','¿ALGUIEN ARRANCÓ? (VISTO POR 3)'])}],[3.6,()=>{Snd.sfx('vibra');W.queue.push(['MICA UNM','AUDIO (4:12)'])}],
+ [[1.2,()=>{Snd.sfx('vibra');say('(VIBRA EL CELULAR.)',1.5);W.queue.push(['MAMÁ','EL DE TAPA AZUL. NO EL OTRO.'])}],[2.5,()=>{Snd.sfx('vibra');W.queue.push(['GRUPO TP FINAL','¿ALGUIEN ARRANCÓ? (VISTO POR 3)'])}],[3.6,()=>{Snd.sfx('vibra');W.queue.push(['MICA UNM','AUDIO (4:12)'])}],
   [4.6,()=>{Snd.sfx('sit');Snd.sfx('breath',{pan:.7});say('(ALGUIEN SE SIENTA AL LADO. RESPIRA POR LA BOCA.)',2.8);W.lev.hund=1}],[7,()=>{Snd.sfx('punch',{pan:-.8,vol:.5});say('(LA PICADORA SE ABRE Y SE CIERRA AL LADO DE TU OREJA.)',2.4)}]],
  [[1.4,()=>{Snd.sfx('sit');say('(ALGO TE CAE EN LA RODILLA.)',2.2);W.lev.rod=1}]],
  [[1.3,()=>{Snd.sfx('vibra');say('(VIBRA EL CELULAR.)',1.5);W.queue.push(['MAMÁ','¿COMISTE?'])}]]];
@@ -3070,11 +3077,11 @@ function roundStep(dt){const r=W.Rd,p=W.p;if(W.fin||W.lap<1)return;
       else if(dxp<3.2&&dxp>-.4){
         if(!closed){r.awake+=dt;if(r.awake>.9)return punched('d')}
         else if(!r.near&&dxp>1.4){r.near=1;say('(PASOS. CADA VEZ MÁS CERCA.)',2)}
-        else if(dxp<=1){r.ph='stand';r.dur=p.rounds===0?3.6:p.rounds===1?8.4:rnd(3.4,6);r.stand=0;r.evi=0;say('(LOS PASOS SE FRENAN DELANTE TUYO.)',2.4)}}}
+        else if(dxp<=1){r.ph='stand';r.dur=p.rounds===0?3.6:p.rounds===1?8.4:rnd(3.4,6);r.stand=0;r.evi=0;ya('(LOS PASOS SE FRENAN DELANTE TUYO.)',2.4)}}}
     return}
   if(r.ph==='stand'){r.stand+=dt;if(W.sit<0||W.eyes<.5)return punched('e');
     const evs=STAND_EV[p.rounds<2?p.rounds:2+(p.rounds&1)];while(r.evi<evs.length&&r.stand>=evs[r.evi][0]&&r.stand<r.dur-.3)evs[r.evi++][1]();
-    if(r.stand>=r.dur){r.ph='walk';r.passed=true;p.rounds++;r.pause=.3;say('(LOS PASOS SIGUEN DE LARGO. YA PASÓ.)',2.8)}}}
+    if(r.stand>=r.dur){r.ph='walk';r.passed=true;p.rounds++;r.pause=.3;capQ.length=0;ya('(LOS PASOS SIGUEN DE LARGO. YA PASÓ.)',2.8)}}}
 // lo que quedó para cuando abrís los ojos
 function wake(dt){if(W.eyes>.3||W.Rd.ph==='stand')return;const e=W.lev;
   if(e.hund===1){e.hund=2;say('AL LADO NO HAY NADIE. EL ASIENTO QUEDÓ HUNDIDO.',3.6)}
@@ -3157,7 +3164,7 @@ function donaOpts(){const o=[],p=W.p;
   if(p.plata===0&&!p.boleto&&PL.boletos>0)o.push(['LE VENDO UN BOLETO VIEJO.',()=>{PL.boletos--;p.plata=500;Snd.sfx('coin');return['COMPRO ORO. Y BOLETOS. QUINIENTOS TE DOY.','ES UN BILLETE SOLO. CAMBIO NO ME PIDAS.']}]);
   if(p.plata===500){o.push(['NECESITO $480 JUSTOS.',()=>['PARA DAR VUELTO NO TENGO.','PARA COBRARTE, SÍ. EL ALFAJOR SALE VEINTE.','ES DE CUANDO SALÍA VEINTE.']]);
     o.push(['DEME UN ALFAJOR.',()=>{p.plata=480;p.alfajor=true;Snd.sfx('coin');if(p.tram)goalSoon();return['TOMÁ. ESTÁ VENCIDO, PERO POCO.','Y AHÍ TENÉS TUS CUATROCIENTOS OCHENTA. JUSTOS.']}])}
-  if(MEM.bolsa==='q'&&!p.once.perd)o.push(['PERDÓN POR LA BOLSA.',()=>{p.once.perd=1;return['EL TEJIDO ERA PARA VOS. TE FALTABA UNA MANGA.','YA ESTÁ. DE ESO NO SE COBRA.']}]);
+  if(MEM.bolsa==='q'&&!p.once.perd)o.push(['PERDÓN POR LA BOLSA.',()=>{p.once.perd=1;MEM.perd=1;return['EL TEJIDO ERA PARA VOS. TE FALTABA UNA MANGA.','YA ESTÁ. DE ESO NO SE COBRA.']}]);
   o.push(['¿QUÉ VENDE?',()=>[W.lap<2?'HOY, NADA. EMPIEZO EN LA SEGUNDA VUELTA. ES POR CONVENIO.':'LO QUE HAYA. SE LO DEJO EN LA RODILLA SIN COMPROMISO.','BOLETOS VIEJOS COMPRO SIEMPRE.']]);
   o.push(['¿POR QUÉ SIEMPRE SON LAS 00:47?',()=>['PORQUE NADIE TOCA EL TIMBRE.','-ES UN TREN. NO TIENE TIMBRE.','POR ESO.']]);
   o.push(['CHAU.',()=>null]);return o}
@@ -3319,7 +3326,7 @@ function trainDyn(F){const p=W.p,u=W.s-W.base,r=W.Rd,v=W.Vd,E=W.end;
   // el guarda en la ronda
   if(r.ph==='walk'||r.ph==='stand'){const d=Math.abs(r.x-PL.x);bill(REG['guarda'+(d>9?0:d>3.5?1:2)],F+r.x,0,1.4,.86,2.12,dim(litAt(r.x,1.2,1.4,t3),.6))}
   // Rocco, los boletos sueltos y los ventiladores
-  {const k=W.rk,c=pers(k.x,k.z),rd=W.Rd;if(W.p.rocco&&!W.out&&(rd.ph==='warn'||rd.ph==='walk')&&!rd.passed)bill(REG.t_rocco_al,F+k.x,0,k.z,.95,.66,c,(rd.ph==='warn'?41.5:rd.x)>k.x);else if(k.lie)bill(REG.perro,F+k.x,0,k.z,1.05,.52,c,k.dir>0);else bill(REG.t_rocco,F+k.x,Math.abs(Math.sin(gt*9))*(k.mv?.04:0),k.z,.95,.66,c,k.dir>0)}
+  {const k=W.rk,c=pers(k.x,k.z),rd=W.Rd;if(W.p.rocco&&!W.out&&(rd.ph==='warn'||rd.ph==='walk')&&!rd.passed)bill(REG.t_rocco_al,F+k.x,0,k.z,.95,.66,c,((rd.ph==='warn'?41.5:rd.x)-k.x)*camRX>0);else if(k.lie)bill(REG.perro,F+k.x,0,k.z,1.05,.52,c,k.dir>0);else bill(REG.t_rocco,F+k.x,Math.abs(Math.sin(gt*9))*(k.mv?.04:0),k.z,.95,.66,c,k.dir>0)}
   const bol=(x,y,z)=>{const c=litAt(x,y+.3,z,t3);c[0]+=.25;c[1]+=.22;c[2]+=.15;bill(REG.boleto,F+x,y+Math.sin(gt*3+x)*.02,z,.3,.3,c)};
   if(!W.lapTicket)bol(17.05,.05,.95);if(!p.once.f1)bol(34.3,.05,2.35);
   for(const x of[15.9,18.4])bill(REG['t_venti'+((gt*14|0)&1)],F+x,1.82,1.4,.5,.5,dim(litAt(x,1.9,1.4,t3),.8))}
@@ -3585,7 +3592,7 @@ const fresh=()=>({part:1,t:0,ev:{},in:false,key:false,gate:false,tup:false,mv:0,
   rk:{x:-156.2,z:1.4,dir:1,lie:false,mv:false,stay:0},gd:{on:false,x:0,z:0,i:0,hired:false,stop:false},
   tu:{st:'surt',x:11.9,z:7,pi:0,arm:false},fore:null,sc:null,eng:false,engT:-1,rad:14,dogT:6,gotaT:3,end:null,dawn:false,tv:1});
 const snap=t=>{SNAP={w:copia(W),x:PL.x,z:PL.z,yaw:PL.yaw,bol:PL.boletos,bat:PL.bat,obj:objective};if(t)tramo(t,{w:SNAP.w,x:PL.x,z:PL.z,yaw:PL.yaw})};
-function seguir(d){for(let i=1;i<NL;i++)uL4[i]=0;uL4[1]=1;uL4[6]=d.w.part>1?0:1;SNAP={w:d.w,x:d.x,z:d.z,yaw:d.yaw,bol:PL.boletos,bat:PL.bat,obj:''};restart()}
+function seguir(d){for(let i=1;i<NL;i++)uL4[i]=0;uL4[1]=1;uL4[6]=d.w.part>1?0:1;SNAP={w:Object.assign(fresh(),d.w),x:d.x,z:d.z,yaw:d.yaw,bol:PL.boletos,bat:PL.bat,obj:d.obj||''};restart()}
 function begin(bol,carry){const bat=carry&&carry.bat?carry.bat:70;LEVEL=4;reset();
   Object.assign(PL,{boletos:bol,bat:Math.max(50,bat),x:-155,z:0,yaw:PI/2,pitch:0,time:0});
   W=fresh();W.lastYaw=PL.yaw;G.danger=0;for(let i=1;i<NL;i++)uL4[i]=0;uL4[1]=1;uL4[6]=1;state='intro';stT=0;near=null;snap()}
@@ -3683,7 +3690,7 @@ function tucuTalk(){const u=W.tu;mirarA(u.x,u.z);openDlg('EL TUCU',[W.ev.tucu?'�
     o.push(['CHAU.',()=>null]);return o},()=>{if(W.ev.tucuT&&u.st==='surt'){u.st='walk';u.pi=0;say('EL TUCU CUELGA EL MATE DEL SURTIDOR Y SALE CAMINANDO PARA EL FONDO.',3.4);setObj(listo()?'ANDÁ AL PORTÓN DEL ALAMBRADO: EL TUCU TE ABRE':'CERRÁ LOS DOS COCHES QUE TIENEN LUZ ADENTRO')}});W.ev.tucu=1}
 function donaTalk(){mirarA(23,15,1);openDlg('LA SEÑORA DE LA BOLSA',[W.ev.dona?'DEJAME DORMIR, NENE.':'(ABRE UN OJO.) VOS. ACÁ DUERMO MEJOR QUE EN CASA: ACÁ NADIE SE MUEVE.'],()=>{const o=[];
     o.push(['¿QUÉ ES LO QUE ANDA POR EL GALPÓN?',()=>['ESO NO MIRA. ESO NOTA.','LA LUZ QUE SE MUEVE TAMBIÉN ES MOVIMIENTO. APAGÁ ESO O NO GIRES.','SI TE NOTA, QUEDATE DURO. VIENE, BUSCA Y SE VA.']]);
-    if(!W.ev.donaB)o.push(['¿LE QUEDA ALGÚN BOLETO VIEJO?',()=>{W.ev.donaB=1;PL.boletos++;Snd.sfx('pick');return[MEM.bolsa==='q'?'VENDER, VENDO. Y VOS ME DEBÉS UNA BOLSA. UNA DEUDA MÁS NO SE NOTA.':'VENDER, VENDO. PERO A VOS TE DEBO UNA BOLSA.','TOMÁ. AL DE LA PICADORA LE GUSTAN. POR UNO TE CAMINA ADELANTE.']}]);
+    if(!W.ev.donaB)o.push(['¿LE QUEDA ALGÚN BOLETO VIEJO?',()=>{W.ev.donaB=1;PL.boletos++;Snd.sfx('pick');return[MEM.perd?'VENDER, VENDO. LO DE LA BOLSA YA ESTÁ.':MEM.bolsa==='q'?'VENDER, VENDO. Y VOS ME DEBÉS UNA BOLSA. UNA DEUDA MÁS NO SE NOTA.':'VENDER, VENDO. PERO A VOS TE DEBO UNA BOLSA.','TOMÁ. AL DE LA PICADORA LE GUSTAN. POR UNO TE CAMINA ADELANTE.']}]);
     o.push(['CHAU.',()=>null]);return o},null);W.ev.dona=1}
 function guardAct(){const g=W.gd;if(g.hired)return say('CAMINA ADELANTE. CUANDO ÉL FRENA, FRENÁS.',3);
   if(W.part===2&&!W.ev.tucuT)return say('EL GUARDA. DE CIVIL, SIN GORRA, CON LA PICADORA COLGADA DEL CINTO. NO AGARRA NADA TODAVÍA: MIRA PARA EL SURTIDOR.',4.6);
@@ -3762,7 +3769,7 @@ function script(dt){const p=W.part,x=PL.x,c=W.cr;W.t+=dt;
   else if(p===2){
     at('p2',W.t>2&&x>17,()=>{c.next=Math.min(c.next,.1)});
     // el celular vibra, y lo que se mueve se nota. Se puede silenciar
-    at('m5',x>24&&c.st==='roam'&&c.next>3,()=>{notify('MAMÁ','¿LO ENCONTRASTE? TIENE MILANESAS. SON PARA MAÑANA.',[['(PONERLO EN SILENCIO.)',()=>{W.ev.sil=1;say('EL CELULAR, EN SILENCIO. SI ESCRIBEN, NO VA A VIBRAR.',3)}],['AHORA NO PUEDO, MA.',()=>correo(7,'MAMÁ','¿POR QUÉ NO PODÉS?')]]);vibra()});
+    at('m5',x>24&&c.st==='roam'&&c.next>3&&!cap&&!capQ.length,()=>{notify('MAMÁ','¿LO ENCONTRASTE? TIENE MILANESAS. SON PARA MAÑANA.',[['(PONERLO EN SILENCIO.)',()=>{W.ev.sil=1;say('EL CELULAR, EN SILENCIO. SI ESCRIBEN, NO VA A VIBRAR.',3)}],['AHORA NO PUEDO, MA.',()=>correo(7,'MAMÁ','¿POR QUÉ NO PODÉS?')]]);vibra()});
     if(!W.ev.sil&&W.ev.m5&&notes.some(n=>n.s==='¿POR QUÉ NO PODÉS?'&&!n.vb&&(n.vb=1)))vibra();
     if(listo()&&!W.ev.scene&&!W.sc&&x>56.7&&x<59.9&&Math.abs(PL.z)>=9)at('nz',true,()=>say('EL TUCU CHIFLA DESDE EL LAVADERO: -¡POR EL PORTÓN DEL MEDIO, PIBE!',3.6));
     if(listo()&&W.tu.st==='wait'&&x>56.7&&x<59.9&&Math.abs(PL.z)<9&&!W.ev.scene&&!W.sc){W.sc={t:0,ph:0,e:{}};W.lock=true;PL.flash=false;Object.assign(W.tu,{st:'scene',x:68.5,z:-8,arm:false});Object.assign(c,{st:'roam',x:75.2,z:15.2,y:-3.1,lurk:0,wake:0,spr:'b'});W.rk.stay=0;if(W.gd.on){W.gd.x=56.2;W.gd.z=4.4;W.gd.i=99}W.rk.x=56;W.rk.z=-2.6;mirarA(62.5,-1,1.5);cap=null}}
@@ -3898,7 +3905,7 @@ function drawEnd4(){R(H,0,0,VW,VH,'#05060c');plate('¿Y LA TAPA?',VW/2,20,3);tex
   wrap('MICA DICE QUE LA TAPA QUEDÓ EN EL GALPÓN.\nMICA TENÍA EL CELULAR SIN BATERÍA.',52).forEach((l,i)=>text(H,l,VW/2,150+i*11,C_TXT,{align:'center'}));
   text(H,'SIGUE: NIVEL 5 · LA TAPA',VW/2,184,C_AMB,{align:'center'});if(stT>1.5&&((gt*2.2|0)&1))text(H,'ENTER: SEGUIR VIAJE',VW/2,206,C_TXT,{align:'center'})}
 
-return{kit:{get BWM(){return BWK},COLS,RECTS,R_CANT,BUSES,CARAS,HAL,LI,PROJ4},begin,restart,seguir,escena:()=>!!W&&!!W.sc,update:update4,render:render4,interact:interact4,sitKey(){},hud:hud4,drawIntro:drawIntro4,drawCaught:drawCaught4,drawEnding:drawEnding4,drawEnd:drawEnd4,
+return{kit:{get BWM(){return BWK},COLS,RECTS,R_CANT,BUSES,CARAS,HAL,LI,PROJ4},begin,restart,seguir,escena:()=>!!W&&!!W.sc,callado:()=>!!W&&!!W.ev.sil,update:update4,render:render4,interact:interact4,sitKey(){},hud:hud4,drawIntro:drawIntro4,drawCaught:drawCaught4,drawEnding:drawEnding4,drawEnd:drawEnd4,
   clk:()=>W&&(state==='end'||W.end&&stT>14.1)?'06:20':W&&W.end&&stT>9.2?'04:12':HORA[W?W.part-1:0],
   dbg:{get W(){return W},get SNAP(){return SNAP},NODES,COLS,BUSES,los,free,snap,setPart,tp(x,z,yaw){PL.x=x;PL.z=z;if(yaw!==undefined)PL.yaw=yaw;W.lastYaw=viewYaw()},look(x,z){mirarA(x,z);W.lastYaw=viewYaw()},
     get info(){const c=W.cr;return{state,part:W.part,x:+PL.x.toFixed(1),z:+PL.z.toFixed(1),in:W.in,key:W.key,tup:W.tup,bol:PL.boletos,bat:Math.round(PL.bat),caught:PL.caught,cr:c.on?c.st+(c.lurk>0?'~':'')+'@'+c.x.toFixed(0)+','+c.z.toFixed(0)+(c.y<-.5?'v':'')+' n='+c.next.toFixed(1)+(c.see?' ve':''):'-',not:+c.notice.toFixed(2),
@@ -4045,7 +4052,7 @@ const fresh=()=>({zone:'G',t:0,ev:{},q:[],in:false,pag:0,chapa:false,tapa:false,
   fin:null,tr:{st:'off',x:70,t:0,luz:0,ab:0},mica:{on:false,arm:true},pz:0,otro:null,end:null,heart:0});
 const snap=t=>{SNAP={w:copia(W),x:PL.x,z:PL.z,yaw:PL.yaw,bol:PL.boletos,bat:PL.bat,obj:objective};if(t)tramo(t,{w:SNAP.w,x:PL.x,z:PL.z,yaw:PL.yaw})};
 const luces0=()=>{for(let i=1;i<NL;i++){uG[i]=0;uM[i]=0}uG[1]=1;for(let i=2;i<6;i++)uG[i]=1;uG[6]=.9;for(let i=1;i<=10;i++)uM[i]=1};
-function seguir(d){luces0();SNAP={w:d.w,x:d.x,z:d.z,yaw:d.yaw,bol:PL.boletos,bat:PL.bat,obj:''};restart()}
+function seguir(d){luces0();SNAP={w:Object.assign(fresh(),d.w),x:d.x,z:d.z,yaw:d.yaw,bol:PL.boletos,bat:PL.bat,obj:d.obj||''};restart()}
 function begin(bol,carry){const bat=carry&&carry.bat?carry.bat:70;LEVEL=5;reset();
   Object.assign(PL,{boletos:bol,bat:Math.max(50,bat),x:-6,z:0,yaw:PI/2,pitch:0,time:0});
   W=fresh();G.danger=0;luces0();state='intro';stT=0;near=null;snap()}
@@ -4055,7 +4062,7 @@ function caught(){if(state!=='play')return;state='caught';stT=0;PL.caught++;shak
 const at=(n,cond,fn)=>{if(cond&&!W.ev[n]){W.ev[n]=1;fn()}};
 const luego=(t,s,d,n)=>W.q.push({t,s,d:d||0,n:n||''});
 // contestar, contesta. Salir, no sale
-const nosale=()=>{MEM.ne=(MEM.ne||0)+1;if(!W.ev.ne){W.ev.ne=1;luego(2.2,'NO SALE. SERÁ LA SEÑAL.',2.6)}},NS=(...a)=>a.map(s=>[s,nosale]);
+const nosale=()=>{MEM.ne=(MEM.ne||0)+1;if(!W.ev.ne&&!cap&&!capQ.length){W.ev.ne=1;luego(2.2,'NO SALE. SERÁ LA SEÑAL.',2.6)}},NS=(...a)=>a.map(s=>[s,nosale]);
 const cola=dt=>{for(let i=W.q.length-1;i>=0;i--){const e=W.q[i];e.t-=dt;if(e.t<=0){W.q.splice(i,1);if(e.n==='>')setObj(e.s);else if(e.n)notify(e.n,e.s,e.s==='¿DÓNDE ESTÁS?'?NS('EN MORENO.','YA VOY, MA.'):null,true);else say(e.s,e.d||undefined)}}};
 function mirarA(x,z,h,k){const dx=x-PL.x,dz=z-PL.z,ty=Math.atan2(dx,-dz),tp=clamp(Math.atan2((h||1.4)-(EYE-.62*W.sitK),Math.hypot(dx,dz)),-.6,.35);if(k===undefined){PL.yaw=ty;PL.pitch=tp}else{const d=ty-PL.yaw;PL.yaw+=Math.atan2(Math.sin(d),Math.cos(d))*k;PL.pitch+=(tp-PL.pitch)*k}}
 // cada deuda saldada apaga algo y atrasa el reloj
@@ -4124,7 +4131,7 @@ function fondoStep(dt){const sc=W.sc;
     if(f.p<2&&Math.abs(PL.x-f.x)<3)tz=PL.z+(PL.z>0?-1.5:1.5)*(f.i===1?1:f.i?1.5:.6);
     const dx=tx-f.x,dz=tz-f.z,d=Math.hypot(dx,dz),sp=2.4*dt;f.mv=true;if(d<=sp||(f.p<CAM.length&&Math.abs(dx)<.3)){f.p++;if(f.p>CAM.length){f.st='sent';f.x=T[0];f.z=T[1];f.mv=false}}else{f.x+=dx/d*sp;f.z+=dz/d*sp}}}
 function susto(){W.sc='retro';W.rt=0;W.away=0;W.gap=1.25;W.gx=PL.x+1.25;W.lock=false;W.turn=null;PL.yaw=PI/2;PL.look=0;PL.pitch=0;W.F.forEach((f,i)=>{f.st='tras';f.x=PL.x+1.25+(i===1?0:.28);f.z=PL.z+(i-1)*.62});
-  Snd.sfx('sting');shake=.7;notes=[];setObj('');snap('LA CALLE');ya('NO LES SAQUES LA VISTA. CAMINÁ PARA ATRÁS (S), HASTA LA LUZ.',6)}
+  Snd.sfx('sting');shake=.7;notes=[];capQ.length=0;setObj('');snap('LA CALLE');ya('NO LES SAQUES LA VISTA. CAMINÁ PARA ATRÁS (S), HASTA LA LUZ.',6)}
 
 // ---------- el tren de la vía 2
 const MICA=[-22,-9.5];
@@ -4135,7 +4142,7 @@ function trenStep(dt){const T=W.tr;
   T.t+=dt;
   if(T.st==='entra'){const u=clamp(T.t/13,0,1);T.x=70-(70-FRENTE)*(1-(1-u)*(1-u));at('rl',T.t>3,()=>Snd.sfx('riel'));at('rl2',T.t>6,()=>Snd.sfx('riel'));
     // la cámara gira sola hacia Mica y se acerca. El nombre es lo único que no piensa él
-    at('mcam',T.t>1.3,()=>{W.mc={t:0,fin:-1};W.lock=true;PL.flash=false;near=null});
+    at('mcam',T.t>1.3,()=>{notes=[];cap=null;capQ.length=0;W.q=W.q.filter(e=>e.n);W.mc={t:0,fin:-1};W.lock=true;PL.flash=false;near=null});
     at('mb',T.t>2.7,()=>{W.mica.arm=false});at('mn',T.t>3.4,()=>say('-'+NOMBRE+'.',3.4));
     if(u>=1){T.st='parado';T.t=0}}
   else if(T.st==='parado'){
@@ -4175,7 +4182,7 @@ function gestos(dt){
         luego(12,W.ev.tucu?'LLEVALE LA TAPA A MAMÁ':'DEVOLVÉ LAS LLAVES AL TUCU: EL 38, PASANDO EL ALAMBRADO',0,'>')}}}
   const b=W.gdo;if(b&&W.seat&&W.seat.k==='dona'){b.t+=dt;
     if(!b.hecho){if(W.eyes>.8){b.c+=dt;if(Math.floor(b.c/.42)!==Math.floor((b.c-dt)/.42))Snd.sfx('coin');if(b.c>=3.6){b.hecho=1;Snd.sfx('pick')}}
-      else{if(b.c>.4)Snd.sfx('ui');b.c=0;at('hdo',b.t>10,()=>setObj('CERRÁ LOS OJOS: MANTENÉ ESPACIO HASTA QUE TERMINE DE CONTAR'))}}
+      else{if(b.c>.4)Snd.sfx('ui');b.c=0;at('hdo',b.t>10,()=>setObj('CERRÁ LOS OJOS: MANTENÉ ESPACIO HASTA QUE TERMINE'))}}
     else if(W.eyes<.3&&!W.ev.dona){W.ev.dona=1;W.ev.hdo=1;W.bolsa=true;pagar();W.off.hall=W.t;setObj('');
       say(MEM.bolsa==='q'?'ABRO LOS OJOS Y TENGO UNA BOLSA EN LA RODILLA. ES LA DEL 311, VACÍA. AGUANTA UN TUPPER.':'ABRO LOS OJOS Y TENGO UNA BOLSA EN LA RODILLA. ES LA QUE ME DEBÍA. AGUANTA UN TUPPER.',5.4);luego(6,'ELLA YA DUERME. ESTA VEZ, DE VERDAD. SE APAGAN LOS TUBOS DEL HALL.',4.6);deudas()}}
   const g=W.gw;if(g){g.t+=dt;at('hgw',g.t>10,()=>setObj('SENTATE EN EL ÚLTIMO BANCO: NO LE PICA A NADIE PARADO'));
@@ -4278,14 +4285,14 @@ function script(dt){W.t+=dt;const x=PL.x;cola(dt);if(W.gu&&!W.lock&&!W.seat&&!W.
     at('a0',W.t>1.2,()=>say('MAMÁ ESCRIBIÓ POR LA TAPA. ESTOY FRENTE AL GALPÓN OTRA VEZ. LAS MANOS ME DUELEN COMO SI HUBIERA ESTADO CAMINANDO MUCHO RATO, PERO NO ME ACUERDO DEL CAMINO.'));
     at('a1',W.t>7.4,()=>{notify('MICA UNM','LA TAPA QUEDÓ EN EL GALPÓN. LA TIENE ÉL.',NS('¿QUIÉN ES ÉL?','YA ESTOY ACÁ.'),true);setObj('BUSCÁ LA TAPA EN EL GALPÓN')});
     const listo=W.tapa&&W.ev.tucu;
-    if(!W.ev.entro){if(!W.gate&&x>-3.6){W.gate=1;Snd.sfx('gate');W.gd.tx=3.2;W.gd.tz=3.5;say(MEM.gd?'EL GUARDA ABRE DESDE ADENTRO. ANOCHE CAMINÓ ADELANTE MÍO POR UN BOLETO. HOY NO ME PIDE NADA. TODAVÍA.':'EL GUARDA ABRE DESDE ADENTRO Y NO ME PIDE NADA. TODAVÍA.',MEM.gd?5.4:3.6)}
-      if(x>4){W.ev.entro=1;W.gate=0;Snd.sfx('gate');W.gd.tx=1.7;W.gd.tz=.4;luego(.8,'LA REJA SE CIERRA ATRÁS MÍO. LOS CUATRO COCHES DE ANOCHE SIGUEN EN MARCHA. ALGUIEN VA A TENER QUE PAGAR ESE GASOIL.',5.6)}}
+    if(!W.ev.entro){if(!W.gate&&x>-3.6){W.gate=1;Snd.sfx('gate');W.gd.tx=3.2;W.gd.tz=3.5;say(MEM.gd?'EL GUARDA ABRIÓ DESDE ADENTRO. ANOCHE CAMINÓ ADELANTE MÍO POR UN BOLETO. HOY NO ME PIDIÓ NADA. TODAVÍA.':'EL GUARDA ABRIÓ DESDE ADENTRO Y NO ME PIDIÓ NADA. TODAVÍA.',MEM.gd?5.4:3.6)}
+      if(x>4){W.ev.entro=1;W.gate=0;Snd.sfx('gate');W.gd.tx=1.7;W.gd.tz=.4;luego(.8,'LA REJA SE CERRÓ ATRÁS MÍO. LOS CUATRO COCHES DE ANOCHE SIGUEN EN MARCHA. ALGUIEN VA A TENER QUE PAGAR ESE GASOIL.',5.6)}}
     else if(!W.in&&x<4.2){if(listo){if(!W.gate){W.gate=1;Snd.sfx('gate');W.gd.tx=3.2;W.gd.tz=3.5}}else if(x<2.9)at('noabre'+W.pag,true,()=>say(W.tapa?'EL GUARDA NO ABRE. ME MIRA EL BOLSILLO: TODAVÍA TENGO LAS LLAVES DEL TUCU.':'EL GUARDA NO ABRE. TODAVÍA NO TENGO LA TAPA.',4))}
     at('m1',W.ev.entro&&x>20,()=>notify('MAMÁ','DEJÁ LA TAPA. TE GUARDÉ MILANESAS EN EL HORNO.',NS('GUARDAME DOS.','AGARRO LA TAPA Y VOY.'),true));
     at('p1',W.ev.entro&&x>50&&!W.in&&!W.g47&&!cap,()=>say('EL JUEVES ENTREGO EL DOMICILIARIO. VOY POR LA PÁGINA DOS, Y LA UNO ES LA CARÁTULA.',5));
     if(listo&&W.gate&&x<-.3&&!W.cut){W.cut={t:0};W.lock=true;Snd.sfx('apaga');cap=null;W.q=[]}}
   else{
-    if(W.sc==='pre'&&x<70){W.sc='steps';Snd.sfx('growl',{vol:.5});say('ROCCO SE ECHA EN EL MEDIO DE LA CALLE. EL ASFALTO ESTÁ FRÍO. A CADA PASO MÍO SUENA OTRO, ATRÁS, COMO SI ALGUIEN CAMINARA CON LOS MISMOS ZAPATOS.')}
+    if(W.sc==='pre'&&x<70){W.sc='steps';Snd.sfx('growl',{vol:.5});ya('ROCCO SE ECHA EN EL MEDIO DE LA CALLE. EL ASFALTO ESTÁ FRÍO. A CADA PASO MÍO SUENA OTRO, ATRÁS, COMO SI ALGUIEN CAMINARA CON LOS MISMOS ZAPATOS.')}
     at('m2',x<39&&W.sc==='pasan',()=>notify('MAMÁ','TE LLAMÉ. NO DA TONO. LA LLAVE ESTÁ DONDE SIEMPRE.',NS('ESTOY EN LA ESTACIÓN, MA.'),true));
     at('d14',x<37&&W.sc==='pasan',()=>{say('LA DÁRSENA 14. EL BANCO DE MADERA TIENE LA MARCA DE ALGUIEN QUE SE SENTÓ MUCHO RATO. DE ACÁ SALGO TODOS LOS DÍAS. HOY EL AIRE SE SIENTE MÁS PESADO.');setObj('DEVOLVÉ LO QUE DEBÉS');W.gu='LA DÁRSENA 14'});
     at('m3',x<13&&!W.fin&&!W.gw,()=>notify('MAMÁ','TU HERMANA DEJÓ LA BICI EN EL PASILLO. NO TE LA LLEVES PUESTA.'));
