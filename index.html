@@ -4339,7 +4339,7 @@ function script(dt){W.t+=dt;const x=PL.x;cola(dt);if(W.gu&&!W.lock&&!W.seat&&!W.
     // mientras decide: su voz y mamá, alternados y lentos
     if(W.dw>=0){W.dw+=dt;at('w1',W.dw>10,()=>say('EL VAGÓN ESTÁ VACÍO. JUSTO HOY HABÍA ASIENTO DEL LADO DE LA VENTANILLA.',4.6));
       at('w2',W.dw>21,()=>notify('MAMÁ','YA TE CALENTÉ LA COMIDA DOS VECES. TE LA DEJO TAPADA.'));
-      at('w3',W.dw>33,()=>say('MAÑANA ENTREGABA EL DOMICILIARIO. QUE LO ENTREGUE MICA, SI TOTAL LO TIENE EN SU MOCHILA DESDE EL MARTES.',5.6));
+      at('w3',W.dw>33,()=>say('MAÑANA ENTREGABA EL DOMICILIARIO. QUE LO ENTREGUE MICA ASÍ COMO ESTÁ. LA CARÁTULA, POR LO MENOS, QUEDÓ LINDA.',5.6));
       at('w4',W.dw>46,()=>notify('MAMÁ','NO TE ENOJES, PERO ABRÍ EL TUPPER. ESTABA LIMPIO.'))}
     at('roc',W.rk.go>=4&&W.rk.on&&x>4,()=>say('ROCCO CONOCE LA SALIDA. HACE MESES QUE HAY UN AFICHE CON SU CARA. NADIE LLAMÓ.',4.8));
     if(W.mica.on)uM[12]+=(((W.tr.st==='entra'&&W.tr.t<1.5)?(Math.random()<.5?.2:1):.85)-uM[12])*Math.min(1,dt*9)}}
